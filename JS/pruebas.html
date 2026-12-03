@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn_home_settings">conf</button>
+
+    <script type="module" src="./vistas/VistaInicio.js"></script>
+
+      <!-- 2. Usar la clase (otro script type=module) -->
+      <script type="module">
+          import VistaInicio from './vistas/VistaInicio.js';
+
+          // Mock controlador para probar
+          const mockControlador = {
+              cogerId: () => 'user-123'
+          };
+
+          const vista = new VistaInicio(mockControlador);
+          //console.log('Vista instanciada:', vista);
+      </script>
+</body>
+</html>
