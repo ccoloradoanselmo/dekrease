@@ -21,7 +21,7 @@
 
             $c= new $controlador();
 
-            $resultado=$controlador->$metodo();
+            $resultado=$c->$metodo();
 
             include __DIR__.'/Vistas/'.$c->vista;
         }

@@ -8,17 +8,28 @@
 
     <h1>Añadir problema</h1>
 
-    <form method="post" action="index.php?c=CProblemas&m=insertar">
+    <form method="post" action="../index.php?c=CProblemas&m=insertar" enctype="multipart/form-data">
 
-        <label for="descp">Descripción del problema:</label>
+    <label>Descripción del problema:</label>
+    <textarea name="descp" required></textarea>
+    <br>
+    <br>
+    <br>
 
-        <textarea name="descp" id="descp" required></textarea>
+    <label>Imágenes del problema:</label>
+    <input type="file" name="imagenes[]" multiple accept="image/*">
+    <br>
+    <br>
+    <br>
 
-        <input type="submit" value="Añadir problema">
+    <input type="submit" value="Añadir problema">
 
     </form>
 
-    <a href="index.php">Volver al listado</a>
+    <!-- el multiple permite seleccionar varios a la vez y las enivas en un array-->
+     <br>
+
+    <a href="../index.php?c=CProblemas&m=listar">Volver al listado</a>
 
 </body>
 </html>

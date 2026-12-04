@@ -20,21 +20,35 @@ class problemas extends conexion
 
     public function modificar($id,$desc)
     {
-        $mod="UPDATE problemas SET descp='$desc' WHERE id='$id'";
+        $mod="UPDATE problemas SET descp='$desc' WHERE idProblema='$id'";
 
         return $this->conx->query($mod);
     }
 
     public function eliminar($id)
     {
-        $eli="DELETE FROM problemas WHERE id='$id'";
+        $borrar="DELETE FROM problemas WHERE idProblema=$id";
 
-        return $this->conx->query($eli);
+        $resultado=$this->conx->query($borrar);
+
+        if($resultado==false)
+        {
+            if($this->conx->errno==1451)
+            {
+                return "No se puede eliminar el problema porque está asociado a una partida";
+            }
+
+            return "Error al eliminar el problema";
+        
+
+        return true;
+
+        }
     }
 
     public function cogerId($id)
     {
-        $mostrar="SELECT * FROM problemas WHERE id=$id";
+        $mostrar="SELECT * FROM problemas WHERE idProblema=$id";
         $resultado=$this->conx->query($mostrar);
         return $resultado->fetch_array();
     }

@@ -27,7 +27,7 @@ class CProblemas extends conexion
 
         $resultado=$problemas->insertar($descripcion);
 
-        $this->vista="confirmarProblema.php";
+        $this->vista="resultado.php";
 
         return $resultado;
     }
@@ -41,6 +41,8 @@ class CProblemas extends conexion
         $resultado=$problema->cogerId($id);
 
         $this->vista="FModificar.php";
+
+        return $resultado;
     }
 
     public function modificar()
@@ -52,7 +54,7 @@ class CProblemas extends conexion
 
         $resultado=$problema->modificar($id,$descripcion);
 
-        $this->vista="confirmarMod.php";
+        $this->vista="resultado.php";
 
         return $resultado;
     }
@@ -77,7 +79,7 @@ class CProblemas extends conexion
         $problema=new problemas();
         $resultado=$problema->eliminar($id);
 
-        $this->vista="confirmarB.php";
+        $this->vista="resultado.php";
 
         return $resultado;
     }
