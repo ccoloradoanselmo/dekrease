@@ -15,7 +15,7 @@ class problemas extends conexion
     {
         $insertar="INSERT INTO problemas(descripcion) VALUES ('$desc')";
 
-        return $this->conx->query($desc);
+        return $this->conx->query($insertar);
     }
 
     public function modificar($id,$desc)
@@ -39,11 +39,10 @@ class problemas extends conexion
             }
 
             return "Error al eliminar el problema";
-        
-
-        return true;
 
         }
+
+        return true;
     }
 
     public function cogerId($id)
