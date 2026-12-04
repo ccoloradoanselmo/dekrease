@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dekrease</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="./resources/videos/background_home.mp4" type="video/mp4">
+    </video>
+    <main>
+        <img id="img_logo" src="./resources/img/logo.png" alt="DEKREASE">
+        <button class="btn_home" id="btn_home_start"> ▶ Empezar partida</button>
+        <button class="btn_home" id="btn_home_settings"> Ajustes</button>
+        <button class="btn_home" id="btn_home_logout"> Salir</button>
+
+        <div class="config-overlay">
+            <section class="config-panel">
+
+                <header class="config-header">
+                    <span class="config-icon">⚙️</span>
+                    <h1>CONFIGURACIÓN</h1>
+                    <div class="config-divider"></div>
+                </header>
+
+                <section class="config-section">
+                    <h2>SONIDO</h2>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🔊</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_general">Volumen general</label>
+                                <span>100%</span>
+                            </div>
+                            <input type="range" id="vol_general" min="0" max="100" value="100" style="--progress: 100%">
+                        </div>
+                    </div>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🎵</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_musica">Volumen de la música</label>
+                                <span>70%</span>
+                            </div>
+                            <input type="range" id="vol_musica" min="0" max="100" value="70" style="--progress: 70%">
+                        </div>
+                    </div>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🔉</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_efectos">Volumen de los efectos</label>
+                                <span>80%</span>
+                            </div>
+                            <input type="range" id="vol_efectos" min="0" max="100" value="80" style="--progress: 80%">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="config-section">
+                    <h2>JUGABILIDAD</h2>
+
+                    <div class="config-row">
+                        <span class="setting-icon">💬</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vel_texto">Velocidad de texto</label>
+                                <span>Normal</span>
+                            </div>
+
+                            <input type="range" id="vel_texto" min="0" max="2" step="1" value="1"
+                                style="--progress: 50%">
+
+                            <div class="range-labels">
+                                <span>Lenta</span>
+                                <span>Normal</span>
+                                <span>Rápida</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="config-footer">
+                    <button class="btn_config" id="btn_config_reset">
+                        ↺ Restablecer valores
+                    </button>
+
+                    <button class="btn_config" id="btn_config_back">
+                        ⬅ Volver al menú
+                    </button>
+                </footer>
+
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

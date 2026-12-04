@@ -1,0 +1,476 @@
+:root {
+    --verde-petroleo: #142E2C;
+    --verde-petroleo-brillo: #1a3d39;
+    --verde-apagado: #365653;
+    --verde-apagado-brillo: #4a6f6b;
+    --rojo-burdeos: #842E35;
+    --rojo-burdeos-brillo: #a83a45;
+    --dorado-ocre: #D5A34B;
+    --dorado-ocre-brillo: #e8c06b;
+    --crema: #EDE0BB;
+    --marron-madera: #845638;
+}
+
+/* ESTILOS GENERALES */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: "Pixelify Sans", monospace;
+}
+
+/* PANTALLA DE INICIO */
+
+main {
+    height: 100%;
+    position: relative;
+    padding-left: 40px;
+}
+
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+#img_logo {
+    position: absolute;
+    top: 160px;
+    left: 40px;
+    width: 450px;
+    height: auto;
+}
+
+/* BOTONES PANTALLA DE INICIO */
+
+.btn_home {
+    position: absolute;
+    left: 106px;
+    width: 320px;
+    height: 60px;
+
+    font-family: inherit;
+    font-size: 20px;
+    color: var(--crema);
+
+    background: var(--verde-apagado);
+    border: 3px solid var(--marron-madera);
+
+    transition: transform 0.08s;
+    cursor: pointer;
+}
+
+.btn_home:hover {
+    transform: translateY(-4px);
+}
+
+.btn_home:active {
+    transform: translateY(2px);
+}
+
+#btn_home_start {
+    top: 320px;
+    background: var(--rojo-burdeos);
+}
+
+#btn_home_start:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+#btn_home_settings {
+    top: 390px;
+}
+
+#btn_home_logout {
+    top: 460px;
+}
+
+#btn_home_logout:hover,
+#btn_home_settings:hover {
+    background: var(--verde-apagado-brillo);
+}
+
+
+/* ========================================
+   MENÚ DE CONFIGURACIÓN
+======================================== */
+
+/* FONDO OSCURECIDO */
+
+.config-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.45),
+        rgba(0, 0, 0, 0.85)
+    );
+}
+
+/* PANEL PRINCIPAL */
+
+.config-panel {
+    width: 720px;
+    max-width: 100%;
+    max-height: 100%;
+
+    padding: 20px 25px;
+
+    background: linear-gradient(
+        var(--verde-petroleo-brillo),
+        var(--verde-petroleo)
+    );
+
+    color: var(--crema);
+    border: 4px solid var(--marron-madera);
+
+    box-shadow:
+        0 0 0 3px #101c1b,
+        inset 0 0 0 2px var(--dorado-ocre),
+        8px 8px 0 rgba(0, 0, 0, 0.5);
+
+    overflow-y: auto;
+}
+
+/* ENCABEZADO */
+
+.config-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.config-icon {
+    font-size: 32px;
+}
+
+.config-header h1 {
+    font-size: 34px;
+    margin: 0;
+    text-shadow: 3px 3px 0 #101c1b;
+}
+
+/* SEPARADOR DECORATIVO */
+
+.config-divider {
+    position: relative;
+    width: 85%;
+    height: 3px;
+    margin: auto;
+
+    background: var(--dorado-ocre);
+}
+
+.config-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    background: var(--dorado-ocre);
+    border: 3px solid var(--verde-petroleo);
+
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* SECCIONES: SONIDO Y JUGABILIDAD */
+
+.config-section {
+    position: relative;
+    padding: 22px 15px 15px;
+    margin-bottom: 22px;
+
+    border: 2px solid var(--verde-apagado);
+    border-bottom-color: var(--marron-madera);
+
+    background: rgba(54, 86, 83, 0.25);
+}
+
+.config-section h2 {
+    position: absolute;
+    top: -15px;
+    left: 15px;
+
+    padding: 3px 18px;
+    font-size: 22px;
+
+    color: var(--dorado-ocre);
+    background: var(--verde-petroleo);
+    border: 2px solid var(--marron-madera);
+}
+
+/* OPCIONES DE CONFIGURACIÓN */
+
+.config-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.config-row:last-child {
+    margin-bottom: 0;
+}
+
+.setting-icon {
+    width: 45px;
+    flex-shrink: 0;
+
+    font-size: 28px;
+    text-align: center;
+}
+
+.setting-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.setting-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 6px;
+
+    font-size: 20px;
+}
+
+.setting-label span {
+    color: var(--dorado-ocre);
+    flex-shrink: 0;
+}
+
+/* BARRAS DE DESPLAZAMIENTO - INPUT RANGE */
+
+.setting-content input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+    width: 100%;
+    height: 14px;
+
+    background: linear-gradient(
+        to right,
+        var(--dorado-ocre) 0%,
+        var(--dorado-ocre) var(--progress, 50%),
+        #0c201e var(--progress, 50%),
+        #0c201e 100%
+    );
+
+    border: 3px solid #101c1b;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+
+    cursor: pointer;
+}
+
+/* INDICADOR DEL RANGE - CHROME, EDGE Y SAFARI */
+
+.setting-content input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 23px;
+    height: 25px;
+
+    background: var(--crema);
+    border: 3px solid var(--marron-madera);
+
+    box-shadow:
+        inset -3px -3px 0 var(--dorado-ocre),
+        2px 3px 0 #101c1b;
+
+    cursor: pointer;
+}
+
+/* INDICADOR DEL RANGE - FIREFOX */
+
+.setting-content input[type="range"]::-moz-range-thumb {
+    width: 17px;
+    height: 19px;
+
+    background: var(--crema);
+    border: 3px solid var(--marron-madera);
+    border-radius: 0;
+
+    box-shadow:
+        inset -3px -3px 0 var(--dorado-ocre),
+        2px 3px 0 #101c1b;
+
+    cursor: pointer;
+}
+
+/* ETIQUETAS VELOCIDAD DE TEXTO */
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+/* BOTONES INFERIORES */
+
+.config-footer {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.btn_config {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+
+    font-family: inherit;
+    font-size: 20px;
+    color: var(--crema);
+
+    background: var(--verde-apagado);
+    border: 3px solid var(--marron-madera);
+
+    box-shadow:
+        inset 0 2px 0 var(--verde-apagado-brillo),
+        0 4px 0 #101c1b;
+
+    cursor: pointer;
+    transition: transform 0.08s;
+}
+
+.btn_config:hover {
+    background: var(--verde-apagado-brillo);
+    transform: translateY(-2px);
+}
+
+.btn_config:active {
+    transform: translateY(2px);
+}
+
+/* BOTÓN VOLVER AL MENÚ */
+
+#btn_config_back {
+    background: var(--rojo-burdeos);
+
+    box-shadow:
+        inset 0 2px 0 var(--rojo-burdeos-brillo),
+        0 4px 0 #101c1b;
+}
+
+#btn_config_back:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+/* PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 650px) {
+    .config-panel {
+        padding: 15px 20px;
+    }
+
+    .config-header {
+        margin-bottom: 20px;
+        gap: 8px;
+    }
+
+    .config-header h1 {
+        font-size: 28px;
+    }
+
+    .config-section {
+        padding: 20px 15px 12px;
+        margin-bottom: 18px;
+    }
+
+    .config-row {
+        margin-bottom: 12px;
+    }
+
+    .setting-label {
+        font-size: 18px;
+    }
+
+    .btn_config {
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+/* PANTALLAS ESTRECHAS */
+
+@media (max-width: 600px) {
+    .config-overlay {
+        padding: 15px;
+    }
+
+    .config-panel {
+        padding: 20px 15px;
+    }
+
+    .config-header h1 {
+        font-size: 26px;
+    }
+
+    .config-icon {
+        font-size: 26px;
+    }
+
+    .config-section {
+        padding: 25px 12px 15px;
+    }
+
+    .config-section h2 {
+        font-size: 18px;
+    }
+
+    .setting-label {
+        font-size: 17px;
+    }
+
+    .setting-icon {
+        width: 30px;
+        font-size: 25px;
+    }
+
+    .config-footer {
+        flex-direction: column;
+    }
+
+    .btn_config {
+        flex: auto;
+        width: 100%;
+        height: 45px;
+        font-size: 18px;
+    }
+}
