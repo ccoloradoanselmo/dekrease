@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+    <video id="background_video" class="bg-video" autoplay muted loop playsinline>
+        <source src="./resources/videos/background_home.mp4" type="video/mp4">
+    </video>
+
+    <div id="ranking_box" class="ranking-box">
+        <h2>🏆 TOP 10</h2>  
+
+        <table id="ranking_table" class="ranking-table">
+            <thead id="ranking_head">
+                <tr>
+                    <th>Pos.</th>
+                    <th>Jugador</th>
+                    <th>Puntos</th>
+                </tr>
+            </thead>
+            <tbody id="ranking_entries">
+                <tr>
+                    <td>1</td>
+                    <td>Shadow</td>
+                    <td>9850</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Ghost</td>
+                    <td>9420</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Morgan</td>
+                    <td>8760</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Raven</td>
+                    <td>8120</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Alex</td>
+                    <td>7540</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Hunter</td>
+                    <td>7200</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Daniel</td>
+                    <td>6890</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Zero</td>
+                    <td>6350</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Victor</td>
+                    <td>5980</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Phoenix</td>
+                    <td>5420</td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="ranking_personal" class="ranking-personal">
+            <h3>TU POSICIÓN</h3>
+
+            <div id="ranking_position" class="ranking-position">
+                <span>24</span>
+                <span>Tú</span>
+                <span>3250</span>
+            </div>
+        </div>
+        <button id="btn_ranking_back" class="btn_ranking">⬅ Volver al menú</button>
+    </div>
+
+</body>

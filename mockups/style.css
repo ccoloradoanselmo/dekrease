@@ -1,3 +1,4 @@
+/* ===== Variables de color ===== */
 :root {
     --verde-petroleo: #142E2C;
     --verde-petroleo-brillo: #1a3d39;
@@ -11,7 +12,10 @@
     --marron-madera: #845638;
 }
 
-/* ESTILOS GENERALES */
+/* ===== Estilos base ===== */
+html {
+    font-size: 100%;
+}
 
 * {
     box-sizing: border-box;
@@ -19,19 +23,17 @@
     padding: 0;
 }
 
-html, body {
+html,
+body {
     height: 100%;
     font-family: "Pixelify Sans", monospace;
 }
 
-/* PANTALLA DE INICIO */
-
-main {
-    height: 100%;
-    position: relative;
-    padding-left: 40px;
+body {
+    background: var(--verde-petroleo);
 }
 
+/* ===== Estilos compartidos ===== */
 .bg-video {
     position: fixed;
     inset: 0;
@@ -41,43 +43,65 @@ main {
     z-index: -1;
 }
 
-#img_logo {
-    position: absolute;
-    top: 160px;
-    left: 40px;
-    width: 450px;
-    height: auto;
-}
-
-/* BOTONES PANTALLA DE INICIO */
-
-.btn_home {
-    position: absolute;
-    left: 106px;
-    width: 320px;
-    height: 60px;
-
+.btn_home,
+.btn_config,
+.btn_ranking {
     font-family: inherit;
-    font-size: 20px;
     color: var(--crema);
-
-    background: var(--verde-apagado);
-    border: 3px solid var(--marron-madera);
-
-    transition: transform 0.08s;
+    border: 0.1875rem solid var(--marron-madera);
     cursor: pointer;
 }
 
+.config-overlay,
+#final_overlay,
+#explicacion-dialogo::backdrop {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85));
+}
+
+.config-panel,
+.ranking-box {
+    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-petroleo));
+    color: var(--crema);
+    border: 0.25rem solid var(--marron-madera);
+    box-shadow: 0 0 0 0.1875rem #101c1b, inset 0 0 0 0.125rem var(--dorado-ocre), 0.5rem 0.5rem 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Pantalla de inicio ===== */
+main {
+    height: 100%;
+    position: relative;
+    padding-left: 2.5rem;
+}
+
+#img_logo {
+    position: absolute;
+    top: 10rem;
+    left: 2.5rem;
+    width: min(28.125rem, 90%);
+    height: auto;
+}
+
+/* Botones de inicio */
+.btn_home {
+    position: absolute;
+    left: 6.625rem;
+    width: 20rem;
+    height: 3.75rem;
+    font-size: 1.25rem;
+    background: var(--verde-apagado);
+    transition: transform 0.08s;
+}
+
 .btn_home:hover {
-    transform: translateY(-4px);
+    transform: translateY(-0.25rem);
 }
 
 .btn_home:active {
-    transform: translateY(2px);
+    transform: translateY(0.125rem);
 }
 
 #btn_home_start {
-    top: 320px;
+    top: 20rem;
     background: var(--rojo-burdeos);
 }
 
@@ -85,12 +109,16 @@ main {
     background: var(--rojo-burdeos-brillo);
 }
 
+#btn_home_context {
+    top: 24.375rem;
+}
+
 #btn_home_settings {
-    top: 390px;
+    top: 28.75rem;
 }
 
 #btn_home_logout {
-    top: 460px;
+    top: 33.125rem;
 }
 
 #btn_home_logout:hover,
@@ -98,87 +126,50 @@ main {
     background: var(--verde-apagado-brillo);
 }
 
-
-/* ========================================
-   MENÚ DE CONFIGURACIÓN
-======================================== */
-
-/* FONDO OSCURECIDO */
+/* ===== Menú de configuración ===== */
 
 .config-overlay {
     position: fixed;
     inset: 0;
     z-index: 10;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
-    padding: 20px;
-
-    background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.45),
-        rgba(0, 0, 0, 0.85)
-    );
+    padding: 1.25rem;
 }
 
-/* PANEL PRINCIPAL */
-
 .config-panel {
-    width: 720px;
-    max-width: 100%;
+    width: min(100%, 45rem);
     max-height: 100%;
-
-    padding: 20px 25px;
-
-    background: linear-gradient(
-        var(--verde-petroleo-brillo),
-        var(--verde-petroleo)
-    );
-
-    color: var(--crema);
-    border: 4px solid var(--marron-madera);
-
-    box-shadow:
-        0 0 0 3px #101c1b,
-        inset 0 0 0 2px var(--dorado-ocre),
-        8px 8px 0 rgba(0, 0, 0, 0.5);
-
+    padding: 1.25rem 1.5625rem;
     overflow-y: auto;
 }
 
-/* ENCABEZADO */
-
+/* Encabezado y separador */
 .config-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-
-    gap: 12px;
-    margin-bottom: 25px;
+    gap: 0.75rem;
+    margin-bottom: 1.5625rem;
     text-align: center;
 }
 
-.config-icon {
-    font-size: 32px;
+#config_icon {
+    font-size: 2rem;
 }
 
 .config-header h1 {
-    font-size: 34px;
-    margin: 0;
-    text-shadow: 3px 3px 0 #101c1b;
+    font-size: 2.125rem;
+    text-shadow: 0.1875rem 0.1875rem 0 #101c1b;
 }
-
-/* SEPARADOR DECORATIVO */
 
 .config-divider {
     position: relative;
     width: 85%;
-    height: 3px;
+    height: 0.1875rem;
     margin: auto;
-
     background: var(--dorado-ocre);
 }
 
@@ -187,50 +178,40 @@ main {
     position: absolute;
     top: 50%;
     left: 50%;
-
-    width: 12px;
-    height: 12px;
-
+    width: 0.75rem;
+    height: 0.75rem;
     background: var(--dorado-ocre);
-    border: 3px solid var(--verde-petroleo);
-
+    border: 0.1875rem solid var(--verde-petroleo);
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
-/* SECCIONES: SONIDO Y JUGABILIDAD */
-
+/* Secciones de configuración */
 .config-section {
     position: relative;
-    padding: 22px 15px 15px;
-    margin-bottom: 22px;
-
-    border: 2px solid var(--verde-apagado);
+    padding: 1.375rem 0.9375rem 0.9375rem;
+    margin-bottom: 1.375rem;
+    border: 0.125rem solid var(--verde-apagado);
     border-bottom-color: var(--marron-madera);
-
     background: rgba(54, 86, 83, 0.25);
 }
 
 .config-section h2 {
     position: absolute;
-    top: -15px;
-    left: 15px;
-
-    padding: 3px 18px;
-    font-size: 22px;
-
+    top: -0.9375rem;
+    left: 0.9375rem;
+    padding: 0.1875rem 1.125rem;
+    font-size: 1.375rem;
     color: var(--dorado-ocre);
     background: var(--verde-petroleo);
-    border: 2px solid var(--marron-madera);
+    border: 0.125rem solid var(--marron-madera);
 }
 
-/* OPCIONES DE CONFIGURACIÓN */
-
+/* Opciones de configuración */
 .config-row {
     display: flex;
     align-items: center;
-
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
 }
 
 .config-row:last-child {
@@ -238,10 +219,9 @@ main {
 }
 
 .setting-icon {
-    width: 45px;
+    width: 2.8125rem;
     flex-shrink: 0;
-
-    font-size: 28px;
+    font-size: 1.75rem;
     text-align: center;
 }
 
@@ -254,11 +234,9 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    gap: 10px;
-    margin-bottom: 6px;
-
-    font-size: 20px;
+    gap: 0.625rem;
+    margin-bottom: 0.375rem;
+    font-size: 1.25rem;
 }
 
 .setting-label span {
@@ -266,211 +244,481 @@ main {
     flex-shrink: 0;
 }
 
-/* BARRAS DE DESPLAZAMIENTO - INPUT RANGE */
-
+/* Controles deslizantes */
 .setting-content input[type="range"] {
     appearance: none;
     -webkit-appearance: none;
-
     display: block;
     width: 100%;
-    height: 14px;
-
-    background: linear-gradient(
-        to right,
-        var(--dorado-ocre) 0%,
-        var(--dorado-ocre) var(--progress, 50%),
-        #0c201e var(--progress, 50%),
-        #0c201e 100%
-    );
-
-    border: 3px solid #101c1b;
-    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
-
+    height: 0.875rem;
+    background: linear-gradient(to right, var(--dorado-ocre) 0%, var(--dorado-ocre) var(--progress, 50%), #0c201e var(--progress, 50%), #0c201e 100%);
+    border: 0.1875rem solid #101c1b;
+    box-shadow: inset 0 -0.1875rem 0 rgba(0, 0, 0, 0.25);
     cursor: pointer;
 }
-
-/* INDICADOR DEL RANGE - CHROME, EDGE Y SAFARI */
 
 .setting-content input[type="range"]::-webkit-slider-thumb {
     appearance: none;
     -webkit-appearance: none;
-
-    width: 23px;
-    height: 25px;
-
+    width: 1.4375rem;
+    height: 1.5625rem;
     background: var(--crema);
-    border: 3px solid var(--marron-madera);
-
-    box-shadow:
-        inset -3px -3px 0 var(--dorado-ocre),
-        2px 3px 0 #101c1b;
-
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow: inset -0.1875rem -0.1875rem 0 var(--dorado-ocre), 0.125rem 0.1875rem 0 #101c1b;
     cursor: pointer;
 }
-
-/* INDICADOR DEL RANGE - FIREFOX */
 
 .setting-content input[type="range"]::-moz-range-thumb {
-    width: 17px;
-    height: 19px;
-
+    width: 1.0625rem;
+    height: 1.1875rem;
     background: var(--crema);
-    border: 3px solid var(--marron-madera);
+    border: 0.1875rem solid var(--marron-madera);
     border-radius: 0;
-
-    box-shadow:
-        inset -3px -3px 0 var(--dorado-ocre),
-        2px 3px 0 #101c1b;
-
+    box-shadow: inset -0.1875rem -0.1875rem 0 var(--dorado-ocre), 0.125rem 0.1875rem 0 #101c1b;
     cursor: pointer;
 }
 
-/* ETIQUETAS VELOCIDAD DE TEXTO */
-
-.range-labels {
+#text_speed_labels {
     display: flex;
     justify-content: space-between;
-
-    margin-top: 8px;
-    font-size: 16px;
+    margin-top: 0.5rem;
+    font-size: 1rem;
 }
 
-/* BOTONES INFERIORES */
-
-.config-footer {
+/* Botones de configuración */
+#config_footer {
     display: flex;
-    flex-direction: row;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 .btn_config {
     flex: 1;
     min-width: 0;
-    height: 45px;
-
-    font-family: inherit;
-    font-size: 20px;
-    color: var(--crema);
-
+    height: 2.8125rem;
+    font-size: 1.25rem;
     background: var(--verde-apagado);
-    border: 3px solid var(--marron-madera);
-
-    box-shadow:
-        inset 0 2px 0 var(--verde-apagado-brillo),
-        0 4px 0 #101c1b;
-
-    cursor: pointer;
+    box-shadow: inset 0 0.125rem 0 var(--verde-apagado-brillo), 0 0.25rem 0 #101c1b;
     transition: transform 0.08s;
 }
 
 .btn_config:hover {
     background: var(--verde-apagado-brillo);
-    transform: translateY(-2px);
+    transform: translateY(-0.125rem);
 }
 
 .btn_config:active {
-    transform: translateY(2px);
+    transform: translateY(0.125rem);
 }
-
-/* BOTÓN VOLVER AL MENÚ */
 
 #btn_config_back {
     background: var(--rojo-burdeos);
-
-    box-shadow:
-        inset 0 2px 0 var(--rojo-burdeos-brillo),
-        0 4px 0 #101c1b;
+    box-shadow: inset 0 0.125rem 0 var(--rojo-burdeos-brillo), 0 0.25rem 0 #101c1b;
 }
 
 #btn_config_back:hover {
     background: var(--rojo-burdeos-brillo);
 }
 
+/* ===== Cuadro de diálogo ===== */
+#dialog_box {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5625rem;
+    transform: translateX(-50%);
+    width: 95%;
+    min-height: 11.25rem;
+    padding: 1.25rem 1.875rem 2.1875rem;
+    background: rgba(0, 0, 0, 0.75);
+    color: var(--crema);
+    border-radius: 0.875rem;
+    z-index: 5;
+    font-family: "Pixelify Sans", monospace;
+}
 
-/* ========================================
-   RESPONSIVE
-======================================== */
+#dialog_name {
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--dorado-ocre);
+    margin-bottom: 0.75rem;
+}
 
-/* PANTALLAS CON POCA ALTURA */
+#dialog_text {
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--crema);
+}
 
-@media (max-height: 650px) {
-    .config-panel {
-        padding: 15px 20px;
+#dialog_next {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 1.5625rem;
+    font-size: 2rem;
+    color: var(--crema);
+    cursor: pointer;
+    animation: bounce 0.8s steps(1) infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
     }
 
-    .config-header {
-        margin-bottom: 20px;
-        gap: 8px;
-    }
-
-    .config-header h1 {
-        font-size: 28px;
-    }
-
-    .config-section {
-        padding: 20px 15px 12px;
-        margin-bottom: 18px;
-    }
-
-    .config-row {
-        margin-bottom: 12px;
-    }
-
-    .setting-label {
-        font-size: 18px;
-    }
-
-    .btn_config {
-        height: 40px;
-        font-size: 18px;
+    50% {
+        transform: translateY(-0.3125rem);
     }
 }
 
-/* PANTALLAS ESTRECHAS */
+/* ===== Ranking ===== */
+.ranking-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(calc(100% - 2rem), 37.5rem);
+    max-height: 95%;
+    overflow-y: auto;
+    padding: 2rem 1.25rem;
+    z-index: 5;
+}
 
-@media (max-width: 600px) {
-    .config-overlay {
-        padding: 15px;
+.ranking-box h2 {
+    text-align: center;
+    font-size: 1.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.125rem solid var(--dorado-ocre);
+}
+
+/* Tabla de clasificación */
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0;
+    font-size: 1.125rem;
+    text-align: center;
+    border: 0.125rem solid var(--dorado-ocre);
+}
+
+.ranking-table th {
+    color: var(--dorado-ocre);
+}
+
+.ranking-table th,
+.ranking-table td {
+    padding: 0.25rem 0.5rem;
+}
+
+.ranking-table tbody tr:nth-child(odd) {
+    background: var(--verde-petroleo);
+}
+
+.ranking-table tbody tr:first-child {
+    color: var(--dorado-ocre);
+}
+
+/* Posición personal */
+.ranking-personal {
+    margin: 0.625rem 0;
+}
+
+.ranking-personal h3 {
+    color: var(--dorado-ocre);
+    font-size: 1rem;
+    margin-bottom: 0.3125rem;
+}
+
+.ranking-position {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    background: var(--verde-petroleo);
+    border: 0.125rem solid var(--dorado-ocre);
+    font-size: 1.125rem;
+}
+
+.ranking-position span:first-child,
+.ranking-position span:last-child {
+    color: var(--dorado-ocre);
+}
+
+/* Botón del ranking */
+.btn_ranking {
+    width: 100%;
+    height: 2.1875rem;
+    background: var(--rojo-burdeos);
+    font-size: 1.125rem;
+}
+
+.btn_ranking:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+/* ===== Final de partida ===== */
+#final_screen .bg-video {
+    z-index: 0;
+}
+
+#final_overlay {
+    display: grid;
+    place-items: center;
+    height: auto;
+    min-height: 100%;
+    padding: clamp(0.75rem, 3vw, 2rem) 1rem;
+}
+
+#final_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    width: min(100%, 90rem);
+}
+
+#final_result {
+    width: 100%;
+    max-height: none;
+    padding-block: 2rem;
+}
+
+#final_image {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    padding: 1rem;
+    border: 0.125rem solid var(--marron-madera);
+    background: radial-gradient(ellipse at center, var(--verde-petroleo-brillo), #101c1b);
+    text-align: center;
+}
+
+#final_result h2 {
+    margin: 1rem 0 0.375rem;
+    color: var(--dorado-ocre);
+    font-size: 1.75rem;
+}
+
+#final_result p {
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+#final_layout .ranking-box {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-height: none;
+}
+
+#final_layout .btn_ranking:disabled {
+    cursor: default;
+    background: var(--rojo-burdeos);
+}
+
+/* ===== Cómo jugar ===== */
+.explicacion-panel {
+    width: min(100%, 64rem);
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+#explicacion-dialogo {
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 2.5rem), 64rem);
+    max-height: calc(100% - 2.5rem);
+}
+
+.explicacion-imagenes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+}
+
+.explicacion-imagenes > * {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--verde-petroleo);
+    border: 0.125rem solid var(--dorado-ocre);
+}
+
+.explicacion-cierre {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.explicacion-cierre .btn_config {
+    display: grid;
+    place-items: center;
+    flex: 0 1 12rem;
+    background: var(--rojo-burdeos);
+    box-shadow: inset 0 0.125rem 0 var(--rojo-burdeos-brillo), 0 0.25rem 0 #101c1b;
+}
+
+.explicacion-cierre .btn_config:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+/* ===== Inicio de sesión ===== */
+#login_screen {
+    display: grid;
+    place-items: center;
+    height: auto;
+    min-height: 100%;
+    padding: clamp(1rem, 3vw, 2rem);
+    background:
+        radial-gradient(ellipse at 27% 48%, rgba(132, 46, 53, 0.29), transparent 47%),
+        radial-gradient(ellipse at center, var(--verde-petroleo), #0c201e 80%);
+}
+
+#login_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    width: min(100%, 68rem);
+    height: auto;
+    padding: 0;
+    border: 0.125rem solid var(--marron-madera);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4);
+    color: var(--crema);
+}
+
+#login_brand {
+    display: grid;
+    place-items: center;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    background:
+        radial-gradient(ellipse at center, rgba(132, 46, 53, 0.35), transparent 72%),
+        linear-gradient(135deg, var(--verde-petroleo-brillo), var(--verde-petroleo));
+}
+
+#login_logo {
+    width: min(100%, 34rem);
+    height: auto;
+}
+
+#login_panel {
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border-left: 1px solid rgba(213, 163, 75, 0.34);
+    background: linear-gradient(var(--verde-petroleo), #102624);
+}
+
+#login_form {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+}
+
+#login_form input {
+    min-width: 0;
+    padding: 0.625rem 0.75rem;
+    border: 0.125rem solid var(--marron-madera);
+    background: #0c201e;
+    color: var(--crema);
+    font: inherit;
+}
+
+#login_form input + label,
+#btn_login_submit {
+    margin-top: 0.5rem;
+}
+
+#btn_login_submit {
+    background: var(--rojo-burdeos);
+    box-shadow: inset 0 0.125rem 0 var(--rojo-burdeos-brillo), 0 0.25rem 0 #101c1b;
+}
+
+#btn_login_submit:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+#login_form :focus-visible {
+    outline: 0.125rem solid var(--dorado-ocre);
+    outline-offset: 0.125rem;
+}
+
+#login_signup {
+    margin-top: 1.125rem;
+    text-align: center;
+}
+
+#login_signup_link {
+    color: var(--dorado-ocre);
+    text-decoration: underline;
+}
+
+/* ===== Tabletas en horizontal ===== */
+@media (orientation: landscape) and (48rem <= width <= 86rem) and (30rem <= height <= 40.625rem) {
+    .config-panel,
+    #final_result {
+        padding: 0.9375rem 1.25rem;
     }
 
-    .config-panel {
-        padding: 20px 15px;
+    .config-header {
+        margin-bottom: 1.25rem;
+        gap: 0.5rem;
     }
 
     .config-header h1 {
-        font-size: 26px;
-    }
-
-    .config-icon {
-        font-size: 26px;
+        font-size: 1.75rem;
     }
 
     .config-section {
-        padding: 25px 12px 15px;
+        padding: 1.25rem 0.9375rem 0.75rem;
+        margin-bottom: 1.125rem;
     }
 
-    .config-section h2 {
-        font-size: 18px;
+    .config-row {
+        margin-bottom: 0.75rem;
     }
 
     .setting-label {
-        font-size: 17px;
-    }
-
-    .setting-icon {
-        width: 30px;
-        font-size: 25px;
-    }
-
-    .config-footer {
-        flex-direction: column;
+        font-size: 1.125rem;
     }
 
     .btn_config {
-        flex: auto;
-        width: 100%;
-        height: 45px;
-        font-size: 18px;
+        height: 2.5rem;
+        font-size: 1.125rem;
+    }
+}
+
+/* Menú de inicio en tabletas de poca altura */
+@media (orientation: landscape) and (48rem <= width <= 86rem) and (30rem <= height <= 38rem) {
+    #img_logo {
+        top: 5%;
+        max-height: 27%;
+        object-fit: contain;
+    }
+
+    .btn_home {
+        height: min(3.75rem, 13%);
+    }
+
+    #btn_home_start {
+        top: 35%;
+    }
+
+    #btn_home_context {
+        top: 50%;
+    }
+
+    #btn_home_settings {
+        top: 65%;
+    }
+
+    #btn_home_logout {
+        top: 80%;
+    }
+}
+
+/* ===== Movimiento reducido ===== */
+@media (prefers-reduced-motion: reduce) {
+    #final_screen .bg-video {
+        display: none;
     }
 }
