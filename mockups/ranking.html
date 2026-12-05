@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dialogo</title>
+    <title>Ranking</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,22 +13,22 @@
 
 
 <body>
-    <video class="bg-video" autoplay muted loop playsinline>
+    <video id="background_video" class="bg-video" autoplay muted loop playsinline>
         <source src="./resources/videos/background_home.mp4" type="video/mp4">
     </video>
 
-    <div class="ranking-box">
+    <div id="ranking_box" class="ranking-box">
         <h2>🏆 TOP 10</h2>  
 
-        <table class="ranking-table">
-            <thead>
+        <table id="ranking_table" class="ranking-table">
+            <thead id="ranking_head">
                 <tr>
                     <th>Pos.</th>
                     <th>Jugador</th>
                     <th>Puntos</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="ranking_entries">
                 <tr>
                     <td>1</td>
                     <td>Shadow</td>
@@ -81,16 +81,16 @@
                 </tr>
             </tbody>
         </table>
-        <div class="ranking-personal">
+        <div id="ranking_personal" class="ranking-personal">
             <h3>TU POSICIÓN</h3>
 
-            <div class="ranking-position">
+            <div id="ranking_position" class="ranking-position">
                 <span>24</span>
                 <span>Tú</span>
                 <span>3250</span>
             </div>
         </div>
-        <button class="btn_ranking">⬅ Volver al menú</button>
+        <button id="btn_ranking_back" class="btn_ranking">⬅ Volver al menú</button>
     </div>
 
 </body>

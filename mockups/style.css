@@ -1,4 +1,4 @@
-/* Variables de color */
+/* ===== Variables de color ===== */
 :root {
     --verde-petroleo: #142E2C;
     --verde-petroleo-brillo: #1a3d39;
@@ -12,7 +12,7 @@
     --marron-madera: #845638;
 }
 
-/* Estilos generales: escala normal del navegador */
+/* ===== Estilos base ===== */
 html {
     font-size: 100%;
 }
@@ -33,21 +33,44 @@ body {
     background: var(--verde-petroleo);
 }
 
-/* Pantalla de inicio */
-main {
-    height: 100%;
-    position: relative;
-    padding-left: 2.5rem;
-}
-
+/* ===== Estilos compartidos ===== */
 .bg-video {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* object-fit: fill; */
     z-index: -1;
+}
+
+.btn_home,
+.btn_config,
+.btn_ranking {
+    font-family: inherit;
+    color: var(--crema);
+    border: 0.1875rem solid var(--marron-madera);
+    cursor: pointer;
+}
+
+.config-overlay,
+#final_overlay,
+#explicacion-dialogo::backdrop {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85));
+}
+
+.config-panel,
+.ranking-box {
+    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-petroleo));
+    color: var(--crema);
+    border: 0.25rem solid var(--marron-madera);
+    box-shadow: 0 0 0 0.1875rem #101c1b, inset 0 0 0 0.125rem var(--dorado-ocre), 0.5rem 0.5rem 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Pantalla de inicio ===== */
+main {
+    height: 100%;
+    position: relative;
+    padding-left: 2.5rem;
 }
 
 #img_logo {
@@ -56,16 +79,6 @@ main {
     left: 2.5rem;
     width: min(28.125rem, 90%);
     height: auto;
-}
-
-/* Estilos comunes de botones */
-.btn_home,
-.btn_config,
-.btn_ranking {
-    font-family: inherit;
-    color: var(--crema);
-    border: 0.1875rem solid var(--marron-madera);
-    cursor: pointer;
 }
 
 /* Botones de inicio */
@@ -113,7 +126,8 @@ main {
     background: var(--verde-apagado-brillo);
 }
 
-/* Menú de configuración */
+/* ===== Menú de configuración ===== */
+
 .config-overlay {
     position: fixed;
     inset: 0;
@@ -122,17 +136,12 @@ main {
     justify-content: center;
     align-items: center;
     padding: 1.25rem;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85));
 }
 
 .config-panel {
     width: min(100%, 45rem);
     max-height: 100%;
     padding: 1.25rem 1.5625rem;
-    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-petroleo));
-    color: var(--crema);
-    border: 0.25rem solid var(--marron-madera);
-    box-shadow: 0 0 0 0.1875rem #101c1b, inset 0 0 0 0.125rem var(--dorado-ocre), 0.5rem 0.5rem 0 rgba(0, 0, 0, 0.5);
     overflow-y: auto;
 }
 
@@ -147,7 +156,7 @@ main {
     text-align: center;
 }
 
-.config-icon {
+#config_icon {
     font-size: 2rem;
 }
 
@@ -269,7 +278,7 @@ main {
     cursor: pointer;
 }
 
-.range-labels {
+#text_speed_labels {
     display: flex;
     justify-content: space-between;
     margin-top: 0.5rem;
@@ -277,9 +286,8 @@ main {
 }
 
 /* Botones de configuración */
-.config-footer {
+#config_footer {
     display: flex;
-    flex-direction: row;
     gap: 0.75rem;
 }
 
@@ -311,8 +319,8 @@ main {
     background: var(--rojo-burdeos-brillo);
 }
 
-/* Cuadro de diálogo */
-.dialog-box {
+/* ===== Cuadro de diálogo ===== */
+#dialog_box {
     position: fixed;
     left: 50%;
     bottom: 1.5625rem;
@@ -327,21 +335,21 @@ main {
     font-family: "Pixelify Sans", monospace;
 }
 
-.dialog-name {
+#dialog_name {
     font-size: 1.375rem;
     font-weight: 500;
     color: var(--dorado-ocre);
     margin-bottom: 0.75rem;
 }
 
-.dialog-text {
+#dialog_text {
     font-size: 1.625rem;
     font-weight: 500;
     line-height: 1.5;
     color: var(--crema);
 }
 
-.dialog-next {
+#dialog_next {
     position: absolute;
     bottom: 0.75rem;
     right: 1.5625rem;
@@ -363,19 +371,16 @@ main {
     }
 }
 
-/* Ranking */
+/* ===== Ranking ===== */
 .ranking-box {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(95%, 31.25rem);
+    width: min(calc(100% - 2rem), 37.5rem);
     max-height: 95%;
     overflow-y: auto;
-    padding: 0.9375rem 1.25rem;
-    background: var(--verde-apagado);
-    border: 0.1875rem solid var(--marron-madera);
-    color: var(--crema);
+    padding: 2rem 1.25rem;
     z-index: 5;
 }
 
@@ -451,9 +456,206 @@ main {
     background: var(--rojo-burdeos-brillo);
 }
 
-/* Pantallas bajas */
-@media (max-height: 40.625rem) {
-    .config-panel {
+/* ===== Final de partida ===== */
+#final_screen .bg-video {
+    z-index: 0;
+}
+
+#final_overlay {
+    display: grid;
+    place-items: center;
+    height: auto;
+    min-height: 100%;
+    padding: clamp(0.75rem, 3vw, 2rem) 1rem;
+}
+
+#final_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    width: min(100%, 90rem);
+}
+
+#final_result {
+    width: 100%;
+    max-height: none;
+    padding-block: 2rem;
+}
+
+#final_image {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    padding: 1rem;
+    border: 0.125rem solid var(--marron-madera);
+    background: radial-gradient(ellipse at center, var(--verde-petroleo-brillo), #101c1b);
+    text-align: center;
+}
+
+#final_result h2 {
+    margin: 1rem 0 0.375rem;
+    color: var(--dorado-ocre);
+    font-size: 1.75rem;
+}
+
+#final_result p {
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+#final_layout .ranking-box {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-height: none;
+}
+
+#final_layout .btn_ranking:disabled {
+    cursor: default;
+    background: var(--rojo-burdeos);
+}
+
+/* ===== Cómo jugar ===== */
+.explicacion-panel {
+    width: min(100%, 64rem);
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+#explicacion-dialogo {
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 2.5rem), 64rem);
+    max-height: calc(100% - 2.5rem);
+}
+
+.explicacion-imagenes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+}
+
+.explicacion-imagenes > * {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--verde-petroleo);
+    border: 0.125rem solid var(--dorado-ocre);
+}
+
+.explicacion-cierre {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.explicacion-cierre .btn_config {
+    display: grid;
+    place-items: center;
+    flex: 0 1 12rem;
+    background: var(--rojo-burdeos);
+    box-shadow: inset 0 0.125rem 0 var(--rojo-burdeos-brillo), 0 0.25rem 0 #101c1b;
+}
+
+.explicacion-cierre .btn_config:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+/* ===== Inicio de sesión ===== */
+#login_screen {
+    display: grid;
+    place-items: center;
+    height: auto;
+    min-height: 100%;
+    padding: clamp(1rem, 3vw, 2rem);
+    background:
+        radial-gradient(ellipse at 27% 48%, rgba(132, 46, 53, 0.29), transparent 47%),
+        radial-gradient(ellipse at center, var(--verde-petroleo), #0c201e 80%);
+}
+
+#login_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    width: min(100%, 68rem);
+    height: auto;
+    padding: 0;
+    border: 0.125rem solid var(--marron-madera);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4);
+    color: var(--crema);
+}
+
+#login_brand {
+    display: grid;
+    place-items: center;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    background:
+        radial-gradient(ellipse at center, rgba(132, 46, 53, 0.35), transparent 72%),
+        linear-gradient(135deg, var(--verde-petroleo-brillo), var(--verde-petroleo));
+}
+
+#login_logo {
+    width: min(100%, 34rem);
+    height: auto;
+}
+
+#login_panel {
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border-left: 1px solid rgba(213, 163, 75, 0.34);
+    background: linear-gradient(var(--verde-petroleo), #102624);
+}
+
+#login_form {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+}
+
+#login_form input {
+    min-width: 0;
+    padding: 0.625rem 0.75rem;
+    border: 0.125rem solid var(--marron-madera);
+    background: #0c201e;
+    color: var(--crema);
+    font: inherit;
+}
+
+#login_form input + label,
+#btn_login_submit {
+    margin-top: 0.5rem;
+}
+
+#btn_login_submit {
+    background: var(--rojo-burdeos);
+    box-shadow: inset 0 0.125rem 0 var(--rojo-burdeos-brillo), 0 0.25rem 0 #101c1b;
+}
+
+#btn_login_submit:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+#login_form :focus-visible {
+    outline: 0.125rem solid var(--dorado-ocre);
+    outline-offset: 0.125rem;
+}
+
+#login_signup {
+    margin-top: 1.125rem;
+    text-align: center;
+}
+
+#login_signup_link {
+    color: var(--dorado-ocre);
+    text-decoration: underline;
+}
+
+/* ===== Tabletas en horizontal ===== */
+@media (orientation: landscape) and (48rem <= width <= 86rem) and (30rem <= height <= 40.625rem) {
+    .config-panel,
+    #final_result {
         padding: 0.9375rem 1.25rem;
     }
 
@@ -485,91 +687,8 @@ main {
     }
 }
 
-/* Pantallas estrechas */
-@media (max-width: 37.5rem) {
-    .config-overlay {
-        padding: 0.9375rem;
-    }
-
-    .config-panel {
-        padding: 1.25rem 0.9375rem;
-    }
-
-    .config-header h1 {
-        font-size: 1.625rem;
-    }
-
-    .config-icon {
-        font-size: 1.625rem;
-    }
-
-    .config-section {
-        padding: 1.5625rem 0.75rem 0.9375rem;
-    }
-
-    .config-section h2 {
-        font-size: 1.125rem;
-    }
-
-    .setting-label {
-        font-size: 1.0625rem;
-    }
-
-    .setting-icon {
-        width: 1.875rem;
-        font-size: 1.5625rem;
-    }
-
-    .config-footer {
-        flex-direction: column;
-    }
-
-    .btn_config {
-        flex: auto;
-        width: 100%;
-        height: 2.8125rem;
-        font-size: 1.125rem;
-    }
-
-    .dialog-box {
-        bottom: 0.9375rem;
-        min-height: 9.375rem;
-        padding: 0.9375rem 1.25rem 1.875rem;
-    }
-
-    .dialog-name {
-        font-size: 1.125rem;
-    }
-
-    .dialog-text {
-        font-size: 1.25rem;
-    }
-
-    .dialog-next {
-        font-size: 1rem;
-        right: 0.9375rem;
-    }
-}
-
-/* Inicio: pantallas estrechas */
-@media (max-width: 33rem) {
-    main {
-        padding-left: 0;
-    }
-
-    #img_logo,
-    .btn_home {
-        left: 50%;
-        translate: -50% 0;
-    }
-
-    .btn_home {
-        width: min(90%, 20rem);
-    }
-}
-
-/* Inicio: pantallas con poca altura */
-@media (max-height: 38rem) {
+/* Menú de inicio en tabletas de poca altura */
+@media (orientation: landscape) and (48rem <= width <= 86rem) and (30rem <= height <= 38rem) {
     #img_logo {
         top: 5%;
         max-height: 27%;
@@ -594,5 +713,12 @@ main {
 
     #btn_home_logout {
         top: 80%;
+    }
+}
+
+/* ===== Movimiento reducido ===== */
+@media (prefers-reduced-motion: reduce) {
+    #final_screen .bg-video {
+        display: none;
     }
 }
