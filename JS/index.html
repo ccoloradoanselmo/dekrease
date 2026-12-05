@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dekrease</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="./resources/videos/background_home.mp4" type="video/mp4">
+    </video>
+    <main>
+        <img id="img_logo" src="./resources/img/logo.png" alt="DEKREASE">
+        <button class="btn_home" id="btn_home_start"> ▶ Empezar partida</button>
+        <button class="btn_home" id="btn_home_context" type="button">¿Cómo jugar?</button>
+        <button class="btn_home" id="btn_home_settings"> Ajustes</button>
+        <button class="btn_home" id="btn_home_logout"> Salir</button>
+
+        <div id="config-overlay" class="config-overlay">
+            <section class="config-panel">
+
+                <header class="config-header">
+                    <span class="config-icon">⚙️</span>
+                    <h1>CONFIGURACIÓN</h1>
+                    <div class="config-divider"></div>
+                </header>
+
+                <section class="config-section">
+                    <h2>SONIDO</h2>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🔊</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_general">Volumen general</label>
+                                <span id="spGeneral">100%</span>
+                            </div>
+                            <input type="range" id="vol_general" min="0" max="100" style="--progress: 100%">
+                        </div>
+                    </div>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🎵</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_musica">Volumen de la música</label>
+                                <span id="spMusica">70%</span>
+                            </div>
+                            <input type="range" id="vol_musica" min="0" max="100" style="--progress: 70%">
+                        </div>
+                    </div>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🔉</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_efectos">Volumen de los efectos</label>
+                                <span id="spEfectos">80%</span>
+                            </div>
+                            <input type="range" id="vol_efectos" min="0" max="100" style="--progress: 80%">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="config-section">
+                    <h2>JUGABILIDAD</h2>
+
+                    <div class="config-row">
+                        <span class="setting-icon">💬</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vel_texto">Velocidad de texto</label>
+                                <!--<span id="spVelTexto">Normal</span>-->
+                            </div>
+
+                            <input type="range" id="vel_texto" min="0" max="100" step="50" value="1" style="--progress: 50%">
+
+                            <div id="text_speed_labels">
+                                <span>Lenta</span>
+                                <span>Normal</span>
+                                <span>Rápida</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer id="config_footer">
+                    <button class="btn_config" id="btn_config_reset">
+                        ↺ Restablecer valores
+                    </button>
+
+                    <button class="btn_config" id="btn_config_back">
+                        ⬅ Volver al menú
+                    </button>
+                </footer>
+
+            </section>
+        </div>
+    </main>
+    <dialog class="config-panel explicacion-panel" id="explicacion-dialogo" aria-labelledby="explicacion-titulo">
+        <header id="how_to_play_header" class="config-header">
+            <h1 id="explicacion-titulo">Cómo jugar</h1>
+            <div id="how_to_play_divider" class="config-divider" aria-hidden="true"></div>
+        </header>
+        <p>Explora la historia de Dekrease y elige qué hacer en cada situación.</p>
+        <div id="how_to_play_images" class="explicacion-imagenes">
+            <div id="how_to_play_image_1">Imagen 1</div>
+            <div id="how_to_play_image_2">Imagen 2</div>
+        </div>
+        <p>Tus decisiones cambian lo que ocurre después. Prueba otros caminos para descubrir distintos desenlaces.</p>
+        <div id="how_to_play_actions" class="explicacion-cierre">
+            <button id="btn_how_to_play_close" type="button" class="btn_config">Cerrar</button>
+        </div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+</body>
+
+</html>
