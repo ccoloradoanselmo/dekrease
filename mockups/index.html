@@ -18,10 +18,12 @@
     <main>
         <img id="img_logo" src="./resources/img/logo.png" alt="DEKREASE">
         <button class="btn_home" id="btn_home_start"> ▶ Empezar partida</button>
+         <button class="btn_home" id="btn_home_context"> ¿Cómo Jugar? </button>
         <button class="btn_home" id="btn_home_settings"> Ajustes</button>
         <button class="btn_home" id="btn_home_logout"> Salir</button>
+       
 
-        <div class="config-overlay">
+        <div class="config-overlay" style="display: none">
             <section class="config-panel">
 
                 <header class="config-header">
@@ -53,7 +55,7 @@
                                 <label for="vol_musica">Volumen de la música</label>
                                 <span>70%</span>
                             </div>
-                            <input type="range" id="vol_musica" min="0" max="100" value="70" style="--progress: 70%">
+                            <input type="range" id="vol_musica" min="0" max="100" value="20" style="--progress: 20%">
                         </div>
                     </div>
 
