@@ -6,7 +6,10 @@ class problemas extends conexion
 {
     public function listar()
     {
-        $mostrar="SELECT * FROM problemas";
+        $mostrar="SELECT p.idProblema, p.descripcion, pi.imagen FROM problemas p LEFT JOIN problemas_imagenes pi ON p.idProblema=pi.idProblema
+                ORDER BY p.idProblema, pi.imagen";
+                //p es la tabla problemas y pi la de problemas iamgenes
+                //esta funcion es para que en listar traenos tambien las imagenes
 
         return $this->conx->query($mostrar);
     }
