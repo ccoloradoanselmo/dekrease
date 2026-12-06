@@ -1,0 +1,124 @@
+/* Vistas de administración de DEKREASE */
+:root {
+    --fondo: #142E2C;
+    --panel: #1a3d39;
+    --crema: #EDE0BB;
+    --ocre: #D5A34B;
+    --burdeos: #842E35;
+}
+
+body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    background: var(--fondo);
+    color: var(--crema);
+    font: 1rem/1.5 Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+h1, h2 {
+    color: var(--ocre);
+    font-family: "Pixelify Sans", monospace;
+    line-height: 1.2;
+}
+
+h1 {
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ocre);
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+}
+
+/* Formularios y fichas del listado */
+form, body > div {
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--panel);
+    border-left: 3px solid var(--ocre);
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 7rem;
+    padding: 10px;
+    background: var(--crema);
+    color: var(--fondo);
+    border: 1px solid #845638;
+    font: inherit;
+    resize: vertical;
+}
+
+input[type="file"] {
+    max-width: 100%;
+}
+
+/* Miniaturas de los problemas */
+img {
+    width: 140px;
+    height: 100px;
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 4px;
+    margin: 4px;
+    background: var(--fondo);
+    border: 1px solid #4a6f6b;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+/* Enlaces y botones */
+.boton {
+    display: inline-block;
+    margin: 4px 4px 4px 0;
+    padding: 7px 14px;
+    border: 1px solid #4a6f6b;
+    border-radius: 4px;
+    background: #365653;
+    color: var(--crema);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #4a6f6b;
+    border-color: var(--ocre);
+}
+
+/* Acciones destacadas */
+.btn-primario {
+    background: var(--ocre);
+    border-color: var(--ocre);
+    color: var(--fondo);
+    font-weight: bold;
+}
+
+.btn-primario:hover {
+    background: #e8c06b;
+}
+
+/* Acciones de borrado */
+.btn-eliminar {
+    background: var(--burdeos);
+    border-color: #b26c72;
+}
+
+.btn-eliminar:hover {
+    background: #a83a45;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ocre);
+    outline-offset: 3px;
+}

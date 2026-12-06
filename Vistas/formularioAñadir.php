@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Añadir problema</title>
+    <link rel="stylesheet" href="../css/admin.css">
 </head>
 <body>
 
@@ -22,14 +23,14 @@
     <br>
     <br>
 
-    <input type="submit" value="Añadir problema">
+    <input class="boton btn-primario" type="submit" value="Añadir problema">
 
     </form>
 
     <!-- el multiple permite seleccionar varios a la vez y las enivas en un array-->
      <br>
 
-    <a href="../index.php?c=CProblemas&m=listar">Volver al listado</a>
+    <a class="boton" href="../index.php?c=CProblemas&m=listar">Volver al listado</a>
 
 </body>
 </html>

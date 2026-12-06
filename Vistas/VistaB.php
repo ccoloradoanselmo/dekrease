@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Eliminar problema</title>
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 
@@ -22,9 +23,9 @@
             echo '<input type="hidden" name="id" value="'.$resultado["idProblema"].'">';
         ?>
 
-        <input type="submit" value="Sí, eliminar">
+        <input class="boton btn-eliminar" type="submit" value="Sí, eliminar">
 
-        <a href="/DKREASE/index.php?c=CProblemas&m=listar">Volver al listado</a>
+        <a class="boton" href="/DKREASE/index.php?c=CProblemas&m=listar">Volver al listado</a>
 
     </form>
 

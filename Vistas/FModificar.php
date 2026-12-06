@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Modificar problema</title>
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 
@@ -42,7 +43,7 @@
 
     </form>
 
-    <a href="/DKREASE/index.php?c=CProblemas&m=listar">Volver al listado</a>
+    <a class="boton" href="/DKREASE/index.php?c=CProblemas&m=listar">Volver al listado</a>
 
 </body>
 </html>

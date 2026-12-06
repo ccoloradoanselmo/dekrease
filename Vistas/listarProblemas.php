@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/admin.css">
     <title>Document</title>
 </head>
 <body>
     
-    <a href="Vistas/formularioAñadir.php">Añadir problema</a>
+    <a class="boton btn-primario" href="Vistas/formularioAñadir.php">Añadir problema</a>
     <?php
 
         if($resultado->num_rows>0)
@@ -33,8 +34,8 @@
 
                     //agrupo los enlaces en un p para que no me salgan al lado de las img sino encima
                     echo '<p>';
-                    echo '<a href="index.php?c=CProblemas&amp;m=formularioM&amp;id='.$id.'">Modificar</a> ';
-                    echo '<a href="index.php?c=CProblemas&amp;m=formularioB&amp;id='.$id.'">Eliminar</a>';
+                    echo '<a class="boton" href="index.php?c=CProblemas&amp;m=formularioM&amp;id='.$id.'">Modificar</a> ';
+                    echo '<a class="boton btn-eliminar" href="index.php?c=CProblemas&amp;m=formularioB&amp;id='.$id.'">Eliminar</a>';
                     echo '</p>';
 
                     $idAnterior=$id;
