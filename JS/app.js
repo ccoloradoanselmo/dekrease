@@ -1,7 +1,11 @@
 //lista de imports
 import VistaInicio from './vistas/VistaInicio.js';
 import VistaAjuste from './vistas/VistaAjuste.js';
-
+import VistaFinal from './vistas/VistaFinal.js';
+import ControladorFinal from './controladores/ControladorFinal.js';
+import ModeloFinal from './modelos/ModeloFinal.js';
+import VistaLogin from './vistas/VistaLogin.js';
+import ControladorLogin from './controladores/ControladorLogin.js';
 
 
 
@@ -17,7 +21,13 @@ switch (fileName) {
     case 'index.html':
         new VistaInicio();
         break;
-
+    case 'final.html':
+        let vista = new VistaFinal(new ControladorFinal(new ModeloFinal()));
+        await vista.init();
+        break;
+    case 'login.html':
+        let login = new VistaLogin(new ControladorLogin(new ModeloFinal()));
+        await login.init();
     default:
         break;
 }

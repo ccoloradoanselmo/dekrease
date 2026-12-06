@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Dekrease</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="login_screen">
+    <main id="login_layout">
+        <div id="login_brand">
+            <img id="login_logo" src="./resources/img/logo.png" alt="Dekrease">
+        </div>
+
+        <section id="login_panel" aria-labelledby="login_title">
+            <header id="login_header" class="config-header">
+                <h1 id="login_title">Iniciar sesión</h1>
+                <div id="login_divider" class="config-divider" aria-hidden="true"></div>
+            </header>
+
+            <form id="login_form">
+                <label for="login_username">Usuario</label>
+                <input id="login_username" type="text" autocomplete="username">
+
+                <label for="login_password">Contraseña</label>
+                <input id="login_password" type="password" autocomplete="current-password">
+
+                <button id="btn_login_submit" class="btn_config" type="button">Iniciar sesión</button>
+            </form>
+
+            <p id="login_signup">¿No tienes cuenta? <a id="login_signup_link" role="link" aria-disabled="true">Regístrate</a></p>
+        </section>
+    </main>
+</body>
+</html>
