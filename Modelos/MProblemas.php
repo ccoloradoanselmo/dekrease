@@ -11,11 +11,43 @@ class problemas extends conexion
         return $this->conx->query($mostrar);
     }
 
-    public function insertar($desc)
+    public function insertar($descripcion,$nombres)
     {
-        $insertar="INSERT INTO problemas(descripcion) VALUES ('$desc')";
+        $this->conx->begin_transaction(); //empezamos la transacion
 
-        return $this->conx->query($insertar);
+        try
+        {
+            //Insertamos la descripcion del problema (lo hacemos con una consulta preparada) ya  que la tabla problemas solo tiene descripcion
+            $consulta=$this->conx->prepare("INSERT INTO problemas (descripcion) VALUES (?)");
+            $consulta->bind_param("s",$descripcion); //como la consulta preparada espera un string ponemos s y la variable que vamos a insertar 
+            $consulta->execute();
+
+            //Una vez insertada como necesitamos el id para la tabla imagenes para asociar el problema con las imagens de el mismo utilizamos la funcion de insert id
+            $idProblema=$this->conx->insert_id;
+
+            if(count($nombres)>0) //Esto cuenta los nombres de larray, en el caso de no haber se va directamente al commit 
+            {
+                //Simplemente preparamos una vez la consulta de la imagen
+                $consultaImagen=$this->conx->prepare("INSERT INTO problemas_imagenes (idProblema,imagen) VALUES (?,?)");
+
+                //Y aqui en cada vuelta se se coge el id per ocon el nombre de la iamgen correspondiente a la vuelta
+                foreach($nombres as $nombre)
+                {
+                    $consultaImagen->bind_param("is",$idProblema,$nombre); //Aqui ponemos is porque espera un int y un string
+                    $consultaImagen->execute();
+                }
+            }
+
+            //Si todo salio correctamente, se ejecuta (y se devuelve ture para utilizarlo en la vista)
+            $this->conx->commit();
+            return true;
+        }
+        catch(mysqli_sql_exception $e)
+        {
+            // Si falla alguna consulta, deshago todas las inserciones de este alta.
+            $this->conx->rollback();
+            return false;
+        }
     }
 
     public function modificar($id,$desc)
