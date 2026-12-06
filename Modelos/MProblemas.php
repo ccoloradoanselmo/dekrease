@@ -83,6 +83,24 @@ class problemas extends conexion
         $resultado=$this->conx->query($mostrar);
         return $resultado->fetch_array();
     }
+
+    /*Funcion par acoger las imagenes de un prpblema (si tiene dos filas en la tabla probelams_imagenes se cogen ahi) */
+    public function obtenerImagenes($id)
+    {
+        $consulta=$this->conx->prepare("SELECT imagen FROM problemas_imagenes WHERE idProblema=?"); 
+        $consulta->bind_param("i",$id);
+        $consulta->execute();
+
+        $resultado=$consulta->get_result();//Con get result delvuelvo las filas que ha dado el select (pq esa consulta puede devolver varias)
+        $nombres=[];
+
+        while($fila=$resultado->fetch_assoc()) //leemos uan fila en cada vuelta
+        {
+            $nombres[]=$fila["imagen"]; //y aqui cogemos el valor de la columna imagne y lo metemos en el array
+        }
+
+        return $nombres;
+    }
 }
 
 ?>

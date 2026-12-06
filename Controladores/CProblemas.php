@@ -205,15 +205,38 @@ class CProblemas extends conexion
         return $resultado;
     }
 
-    public function eliminar()
+   public function eliminar()
     {
-        $id=$_POST["id"];
-
+        $id=$_POST["id"]; //cogemos el id del problema de la fila que hemos seleccionado en listar
         $problema=new problemas();
+
+        //Aqui utilizo la funcion de obtnerimagenes para guardar el nombre antes de que el borrado en cascada borre la fila
+        $nombres=$problema->obtenerImagenes($id);
+
+        //Borro el problema en la base de datos
         $resultado=$problema->eliminar($id);
 
-        $this->vista="resultado.php";
+        //si se ha borrado en la bd, se borran en la carpeta. Esto nos permite controlar que si el borrado en la base de datos
+        //sale mal no se borre el archivo 
+        if($resultado===true)
+        {
+            $carpeta=__DIR__."/../imagenes/";
 
+            foreach($nombres as $nombre)
+            {
+                $ruta=$carpeta.basename($nombre);//cogemos el nombre de la imagen
+
+                if(file_exists($ruta)) //comprobamos que existe ese archivo en la carpeta
+                {
+                    if(!unlink($ruta)) //esto borra el archivo de la carpeta por eso necesitamos $ruta para dar la ruta completa
+                    {
+                        $resultado="El problema se ha borrado, pero ha quedado alguna imagen en la carpeta.";
+                    }
+                }
+            }
+        }
+
+        $this->vista="resultado.php";
         return $resultado;
     }
 
