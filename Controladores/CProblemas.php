@@ -169,29 +169,16 @@ class CProblemas extends conexion
     {
         $id=$_GET["id"];
 
-        $problema= new problemas();
+        $problema=new problemas();
 
         $resultado=$problema->cogerId($id);
+        $resultado["imagenes"]=$problema->obtenerImagenes($id); //Para modificar necesitamos tanto la descripcion como las imagenes
+                                                                //por eso llamamos a la funcion de obtener imagens
 
         $this->vista="FModificar.php";
 
         return $resultado;
     }
-
-    public function modificar()
-    {
-        $id=$_POST["id"];
-        $descripcion=$_POST["descp"];
-
-        $problema=new problemas();
-
-        $resultado=$problema->modificar($id,$descripcion);
-
-        $this->vista="resultado.php";
-
-        return $resultado;
-    }
-
 
     public function formularioB()
     {
@@ -240,6 +227,104 @@ class CProblemas extends conexion
         return $resultado;
     }
 
+    public function modificar()
+    {
+        $carpeta=__DIR__."/../imagenes/";
+        $nuevas=[]; //array que guarda los archivos que subo nuevos en la modificacion
+        $quitar=[]; //guarda los archivos que voy a quitar en la modificacion
+        $guardado=false; //empieza en false pq la bd no ha confirmado el cambio
 
+        try
+        {
+            if(!isset($_POST["id"]) && !isset($_POST["descp"]))
+            {
+                return false; //comprobamos que han llegado tanto el id como la desc
+                                //si alguno de los dos no llego se retorna false
+            }
+
+            $id=$_POST["id"];
+            $descripcion=$_POST["descp"];
+
+           /*Ahora vamos a ver las iamgenes que queremos quitar ya que en el checbox de la vista 
+                se lama quitar[] que contiene el nombre de la imagne que seleccionaste
+                Si no seleccione ninguna, se salta el if y quitar se queda vacio */
+            if(isset($_POST["quitar"]))
+            {
+                $quitar=$_POST["quitar"];
+
+                if(!is_array($quitar)) //comprobamos que hemos recibido una lista (array)
+                {
+                    return false;
+                }
+
+                foreach($quitar as $nombre) //recorremos el array de quitar 
+                {
+                    if(!is_string($nombre) || basename($nombre)!==$nombre)
+                    {
+                        return false; //Aqui se comprueba que lo que este en el array sea un string
+                                        // y que si al quedarme con el nombre cambia el valor de este
+                                        // he recibido una ruta
+                    }
+                }
+            }
+
+            
+            if(isset($_FILES["imagenes"])) //si se han enviado imagnes, entra
+            {
+                $imagenes=$_FILES["imagenes"]; //las guardamos
+
+                if(!$this->validarImagenes($imagenes)) //llamamos a validar para lo de la extension y el tamanio
+                {
+                    return false;
+                }
+
+                if(!$this->guardarImagenes($imagenes,$carpeta,$nuevas)) //llamamos a guardar imagenes y le pasamos las nuevas
+                {
+                    return false;
+                }
+
+                //estas dos funciones retornararn false si algo ha pasado en las que hemos llamado
+            }
+
+            $problema=new problemas();
+            $guardado=$problema->modificar($id,$descripcion,$quitar,$nuevas);
+
+            //la variable guardado es para saber si la bd confirmo la transaccion
+            if(!$guardado)
+            {
+                return false; //si ha pasado algo se retorna false
+            }
+
+    
+            $resultado=true;
+
+            // esto es para borrar las imagenes de la carpeta correspondiente
+            foreach($quitar as $nombre)
+            {
+                $ruta=$carpeta.$nombre;
+
+                if(file_exists($ruta) && !unlink($ruta)) //esto es si el archivo existe y falla el intento de borrarlo
+                                                            //devolvemos u nmensaje
+                {
+                    $resultado="El problema se ha modificado, pero ha quedado una imagen en la carpeta.";
+                }
+            }
+
+            return $resultado;
+        }
+        finally
+        {
+            //si la bd de datos no confirmo, se retiran los archivos nuevos de este intento para conservar los de antes
+            if(!$guardado)
+            {
+                foreach($nuevas as $nombre)
+                {
+                    unlink($carpeta.$nombre);
+                }
+            }
+
+            $this->vista="resultado.php";
+        }
+    }
 }
 ?>
