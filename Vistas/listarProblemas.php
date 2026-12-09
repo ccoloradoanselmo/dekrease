@@ -8,7 +8,7 @@
 </head>
 <body>
     
-    <a class="boton btn-primario" href="Vistas/formularioAñadir.php">Añadir problema</a>
+    <a class="boton btn-primario" href="Vistas/formularioAnadir.php">Añadir problema</a>
     <?php
 
         if($resultado->num_rows>0)

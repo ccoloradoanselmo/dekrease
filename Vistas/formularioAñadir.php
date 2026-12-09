@@ -30,7 +30,7 @@
     <!-- el multiple permite seleccionar varios a la vez y las enivas en un array-->
      <br>
 
-    <a class="boton" href="../index.php?c=CProblemas&m=listar">Volver al listado</a>
+    <a class="boton" href="/admin/index.php">Volver al listado</a>
 
 </body>
 </html>
