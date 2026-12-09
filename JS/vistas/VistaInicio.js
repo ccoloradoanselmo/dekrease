@@ -1,7 +1,10 @@
 class VistaInicio{
 
-    constructor() {
+        
 
+    constructor() {
+        
+        let cookies=this.getCookies();
         let idUsuario= this.cogerId();
         // 2. Comprobar el id (mismo nombre que usas al crear)
         if (cookies.idUsuario !== String(idUsuario)) {
@@ -14,7 +17,24 @@ class VistaInicio{
 
         this.btn_home_context = document.getElementById('btn_home_context');
         this.btn_home_context?.addEventListener('click', ()=> this.mostraComoJugar());
+        
+        let botonEmpezar=document.getElementById("btn_home_start");
+
+        botonEmpezar.addEventListener("click",function()
+        {
+            window.location.href="./jornada.html";
+        });
     }
+
+    
+    getCookies(){
+            return document.cookie.split(';').reduce((acc,  cookie) => {
+                const [clave, valor] = cookie.trim().split('=');
+                acc[clave] = valor;
+                return acc;
+            }, {});
+        }
+
 
     cogerId(){
     /*return fetch('../../PHP/inde.php?controlador=el que sea&metodo=el que sea')  //cambiar controlador y metodo

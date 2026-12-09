@@ -6,6 +6,8 @@ import ControladorFinal from './controladores/ControladorFinal.js';
 import ModeloFinal from './modelos/ModeloFinal.js';
 import VistaLogin from './vistas/VistaLogin.js';
 import ControladorLogin from './controladores/ControladorLogin.js';
+import VistaJornada from './vistas/VistaJornada.js';
+import ControladorJornada from "./controladores/ControladorJornada.js";
 
 
 
@@ -28,6 +30,16 @@ switch (fileName) {
     case 'login.html':
         let login = new VistaLogin(new ControladorLogin(new ModeloFinal()));
         await login.init();
+    case 'jornada.html':
+        let vistaJornada=new VistaJornada();
+        vistaJornada.mostrarInicio(1);
+        break;
+    case "jornada.html": 
+    {
+        const jornada = new ControladorJornada();
+        jornada.iniciar();
+        break;
+    }
     default:
         break;
 }
