@@ -723,7 +723,103 @@ main {
     }
 }
 
+/*Vista Despacho*/
 
+#despacho {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.papel {
+    position: absolute;
+    left: 10%;
+    top: 20%;
+    width: 180px;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.papel:active {
+    cursor: grabbing;
+}
+
+
+/* Capa que difumina el despacho mientras lees. */
+#despacho.leyendo::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 35%);
+    backdrop-filter: blur(5px);
+    z-index: 10;
+}
+
+/* El mismo papel aparece centrado, por encima de esa capa. */
+.papel.ampliado {
+    position: fixed;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%);
+    width: min(80vw, 600px);
+    height: auto;
+    max-height: 80dvh;
+    object-fit: contain;
+    z-index: 11;
+    cursor: zoom-out;
+}
+
+#sobre {
+    position: absolute;
+    right: 8%;
+    bottom: 10%;
+    width: 150px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#imagenSobre {
+    display: block;
+    width: 100%;
+}
+
+#capaDecisiones {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    background: rgb(0 0 0 / 30%);
+    backdrop-filter: blur(4px);
+}
+
+#capaDecisiones[hidden] {
+    display: none;
+}
+
+#hojaDecisiones {
+    box-sizing: border-box;
+    width: min(85vw, 380px);
+    padding: 24px;
+    background: #ede0bb;
+    color: #382e20;
+    border: 2px solid #845638;
+}
+
+#hojaDecisiones label {
+    display: block;
+    padding: 8px 0;
+}
+
+#cerrarHoja {
+    margin-top: 16px;
+}
 
 
 
