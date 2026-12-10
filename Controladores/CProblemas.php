@@ -1,128 +1,43 @@
 <?php
 
-require_once __DIR__.'/../Modelos/MProblemas.php';
+require_once __DIR__.'/conexion.php';
 
-class CProblemas extends conexion
+class problemas extends conexion
 {
-    public $vista;
-
-
     public function listar()
-    {   
-        $problemas= new problemas();
+    {
+        $mostrar="SELECT p.idProblema, p.descripcion, pi.imagen FROM problemas p LEFT JOIN problemas_imagenes pi ON p.idProblema=pi.idProblema
+                ORDER BY p.idProblema, pi.imagen";
+                //p es la tabla problemas y pi la de problemas iamgenes
+                //esta funcion es para que en listar traenos tambien las imagenes
 
-        $resultado=$problemas->listar();
-
-        $this->vista="listarProblemas.php";
-
-        return $resultado;
-
+        return $this->conx->query($mostrar);
     }
 
-    private function validarImagenes($imagenes)
+    public function insertar($descripcion,$nombres)
     {
-        $pesoMaximo=5*1024*1024; /*Este peso son 5mib */
-        $extensiones=["png","jpg","jpeg"]; /*Esto es un array que guarda lso tipos de extensiones que puedes enviar (son todas las relacionadas con imagenes) */
+        $this->conx->begin_transaction(); //empezamos la transacion
 
-        foreach($imagenes["name"] as $posicion=>$nombre) /*Recorremoes el array imagens, como es bidimensional cogemso el campo name
-                                                           y por cada nombre de la lista guardamos la posicion en $posicion y el valor en $nombre */
+        try
         {
-            $error=$imagenes["error"][$posicion];/*Uso la misma posicion para comprobar como ha ido l asubida de esta imagen */
+            //Insertamos la descripcion del problema (lo hacemos con una consulta preparada) ya  que la tabla problemas solo tiene descripcion
+            $consulta=$this->conx->prepare("INSERT INTO problemas (descripcion) VALUES (?)");
+            $consulta->bind_param("s",$descripcion); //como la consulta preparada espera un string ponemos s y la variable que vamos a insertar 
+            $consulta->execute();
 
-            /*Si el selector esta vacio no hay ninguna imagen que cargar */
-            if($error!==UPLOAD_ERR_NO_FILE)
+            //Una vez insertada como necesitamos el id para la tabla imagenes para asociar el problema con las imagens de el mismo utilizamos la funcion de insert id
+            $idProblema=$this->conx->insert_id;
+
+            if(count($nombres)>0) //Esto cuenta los nombres del array, en el caso de no haber se va directamente al commit 
             {
-                /*Si hubo un problema,termina la funcion */
-                if($error!==UPLOAD_ERR_OK)
-                {
-                    return false;
-                }
+                //Simplemente preparamos una vez la consulta de la imagen
+                $consultaImagen=$this->conx->prepare("INSERT INTO problemas_imagenes (idProblema,imagen) VALUES (?,?)");
 
-                /*Ahora obtnego el peso de la imagen de esta posicion */
-                $peso=$imagenes["size"][$posicion];
-
-                /*Si la imagen que recogemos es mayor al peso que pusimos al principio, termina la funcion */
-                if($peso>$pesoMaximo)
-                {
-                    return false;
-                }
-
-                /*Con esto se saca la extension de lnombre por ejemplo, imagen.pngo se saca png */
-                $extension=pathinfo($nombre,PATHINFO_EXTENSION);
-
-                /*Al empezar con cada imagen, no sabemos si esta correcta o no */
-                $permitida=false;
-
-                /*Comparo la extension de esta imagen con cada extension permitida. */
-                foreach($extensiones as $extensionPermitida)
-                {
-                    if($extension===$extensionPermitida)
-                    {
-                        $permitida=true;
-                    }
-                }
-
-                /*Una vez probadas todas, rechazo el envio si ninguna coincidio */
-                if(!$permitida)
-                {
-                    return false;
-                }
-            }
-        }
-
-        return true;
-    }
-
-    public function insertar()
-    {
-        $carpeta=__DIR__."/../imagenes/"; //guardamos la ruta donde se van a guarda, ahora en local por ahora
-        $nombres=[];
-        $resultado=false;
-
-        try /*Primero lo envuelvo en un try para si me salta un error que retorne false y me rediriga a resultado.php  */
-        {
-            if(!isset($_POST["descp"])) /*Aunque lo de no dejar el campo vacio se pueda controlar en el modelo, esto es para controlar 
-                                                    el peso total del envio php (que son 40mib pq es lo que tengo puesto en el xamp) ya que si se supera
-                                                    esto el post de descirpcion se queda vacio */
-            {
-                return false;
-            }
-
-            $descripcion=$_POST["descp"];
-
-            if(isset($_FILES["imagenes"])) /* Esto comprueba si php ha recibido el campo de archivos */
-            {
-                $imagenes=$_FILES["imagenes"]; /*Metes lso archivos en un array */
-
-                $validas=$this->validarImagenes($imagenes);
-
-                if(!$validas)
-                {
-                    return false;
-                }
-
-                $guardadas=$this->guardarImagenes($imagenes,$carpeta,$nombres);
-
-                if(!$guardadas)
-                {
-                    return false;
-                }
-            }
-
-            /*Ya cuando se hace todo se añadiria (todavia no tengo el insertar de las imagenes pero se pasaria el array y se haria un tranasicion) */
-
-            $problemas=new problemas();
-            $resultado=$problemas->insertar($descripcion,$nombres);
-
-            return $resultado;
-        }
-        finally
-        {
-            if($resultado===false)
-            {
+                //Y aqui en cada vuelta se se coge el id per ocon el nombre de la iamgen correspondiente a la vuelta
                 foreach($nombres as $nombre)
                 {
-                    unlink($carpeta.$nombre);
+                    $consultaImagen->bind_param("is",$idProblema,$nombre); //Aqui ponemos is porque espera un int y un string
+                    $consultaImagen->execute();
                 }
             }
 
