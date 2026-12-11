@@ -14,6 +14,8 @@ export default class VistaDespacho
         });
 
         this.prepararSobre(despacho);
+        this.animarEntrada(despacho);
+        
     }
 
     prepararSobre(despacho)
@@ -105,6 +107,58 @@ export default class VistaDespacho
             {
                 evento.stopImmediatePropagation();
             }
+        });
+    }
+
+   animarEntrada(despacho)
+    {
+        let objetos=[...despacho.querySelectorAll(".papel")];
+        let sobre=despacho.querySelector("#sobre");
+
+        if(sobre)
+        {
+            objetos.push(sobre);
+        }
+
+        let inicioX=despacho.clientWidth*0.15;
+        let y=despacho.clientHeight*0.40;
+        let x=inicioX;
+
+        objetos.forEach((elemento)=>
+        {
+            // Todos quedan a la misma altura. Solo cambia la posición horizontal.
+            elemento.style.right="auto";
+            elemento.style.bottom="auto";
+            elemento.style.left=x+"px";
+            elemento.style.top=y+"px";
+
+            // Cada objeto queda por encima del anterior en la parte que se solapa.
+            despacho.appendChild(elemento);
+
+            // Compenso la distancia horizontal para que todos salgan del mismo punto.
+            let desplazamientoX=inicioX-x;
+
+            elemento.animate(
+                [
+                    {
+                        transform:"translate("+desplazamientoX+"px,-110vh) rotate(-6deg)"
+                    },
+                    {
+                        transform:"translate(-10px,-5px) rotate(-1deg)",
+                        offset:0.75
+                    },
+                    {
+                        transform:"translate(0,0) rotate(0deg)"
+                    }
+                ],
+                {
+                    duration:700,
+                    easing:"ease-out"
+                }
+            );
+
+            // Avanzo el 80 % del ancho: el siguiente tapa el último 20 %.
+            x=x+elemento.offsetWidth*0.80;
         });
     }
 }

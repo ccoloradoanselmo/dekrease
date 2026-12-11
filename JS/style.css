@@ -726,9 +726,18 @@ main {
 /*Vista Despacho*/
 
 #despacho {
-    position: relative;
-    height: 100dvh;
+    position: fixed;
+    inset: 0;
     overflow: hidden;
+}
+
+#fondoMesa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .papel {
