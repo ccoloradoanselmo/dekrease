@@ -9,6 +9,8 @@ import ControladorLogin from './controladores/ControladorLogin.js';
 /*import VistaJornada from './vistas/VistaJornada.js';
 import ControladorJornada from "./controladores/ControladorJornada.js";*/
 import VistaDespacho from "./vistas/VistaDespacho.js";
+import ModeloPartida from "./modelos/ModeloPartida.js";
+import ControladorPartida from "./controladores/ControladorPartida.js";
 
 
 
@@ -30,10 +32,24 @@ switch (fileName) {
     case 'login.html':
         let login = new VistaLogin(new ControladorLogin(new ModeloFinal()));
         await login.init();
-    case 'jornada.html':
-        let vistaJornada=new VistaJornada();
-        vistaJornada.mostrarInicio(1);
+    case "jornada.html":
+    {
+        let controlador=new ControladorPartida(new ModeloPartida());
+
+        try
+        {
+            let partida=await controlador.cargarPartida();
+
+            console.log("Jornada:",partida.jornadaActual);
+            console.log("Problema:",partida.problema);
+        }
+        catch(error)
+        {
+            console.error(error.message);
+        }
+
         break;
+    }
     case "despacho.html":  
         let vistaD = new VistaDespacho();
         vistaD.iniciar();
