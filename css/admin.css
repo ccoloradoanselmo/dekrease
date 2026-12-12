@@ -235,24 +235,6 @@ body.pagina_menu > #menu_layout {
     border-color: var(--verde-brillo);
 }
 
-.btn_rojo {
-    background: var(--burdeos);
-    border-color: var(--burdeos-borde);
-}
-
-.btn_ocre {
-    background: var(--ocre);
-    border-color: var(--ocre);
-    font-weight: 700;
-}
-
-.btn_ocre,
-.btn_ocre:visited,
-.btn_ocre:hover,
-.btn_ocre:active {
-    color: var(--fondo);
-}
-
 @media (hover: hover) { /*Sirve para que los botones respondan al hover solo si el dispositivo lo soporta*/
     .btn_menu:hover {
         transform: translateY(-0.25rem);
@@ -261,14 +243,6 @@ body.pagina_menu > #menu_layout {
     .btn_verde:hover {
         background: var(--verde-brillo);
         border-color: var(--ocre);
-    }
-
-    .btn_rojo:hover {
-        background: var(--burdeos-brillo);
-    }
-
-    .btn_ocre:hover {
-        background: var(--ocre-brillo);
     }
 }
 
