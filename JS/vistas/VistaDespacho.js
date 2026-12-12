@@ -100,6 +100,14 @@ export default class VistaDespacho
             elemento.style.top=nuevaY+"px";
         });
 
+        elemento.addEventListener("pointerup",(evento)=>
+        {
+            if(elemento.hasPointerCapture(evento.pointerId) && arrastrado)
+            {
+                this.crearPolvo(elemento,despacho);
+            }
+        });
+
         // Al soltar después de arrastrar, evito que también se abra el objeto.
         elemento.addEventListener("click",(evento)=>
         {
@@ -138,7 +146,9 @@ export default class VistaDespacho
             // Compenso la distancia horizontal para que todos salgan del mismo punto.
             let desplazamientoX=inicioX-x;
 
-            elemento.animate(
+            elemento.style.visibility="visible";
+
+            let animacion=elemento.animate(
                 [
                     {
                         transform:"translate("+desplazamientoX+"px,-110vh) rotate(-6deg)"
@@ -159,6 +169,82 @@ export default class VistaDespacho
 
             // Avanzo el 80 % del ancho: el siguiente tapa el último 20 %.
             x=x+elemento.offsetWidth*0.80;
+
+            setTimeout(()=>
+            {
+                this.crearPolvo(elemento,despacho);
+            },450);
         });
+    }
+
+    crearPolvo(elemento,despacho)
+    {
+        // Creo 12 particulas de polvo
+        for(let i=0;i<12;i++)
+        {
+            let polvo=document.createElement("div");
+
+            polvo.classList.add("polvo");
+
+            let x;
+            let movimientoX;
+
+            // La mitad de las particulas salen por la izquierda
+            if(i<6)
+            {
+                x=elemento.offsetLeft;
+                movimientoX=-(10+Math.random()*40);
+            }
+            else
+            {
+                // La otra mitad salen por la derecha
+                x=elemento.offsetLeft+elemento.offsetWidth;
+                movimientoX=10+Math.random()*40;
+            }
+
+            // Las particulas aparecen cerca de la parte inferior del papel
+            let y=elemento.offsetTop+elemento.offsetHeight-Math.random()*20;
+
+            let movimientoY=-(10+Math.random()*35);
+
+            // Cada particula tiene un tamaño diferente
+            let tamanio=3+Math.random()*6;
+
+            polvo.style.width=tamanio+"px";
+            polvo.style.height=tamanio+"px";
+
+            polvo.style.left=x+"px";
+            polvo.style.top=y+"px";
+
+            despacho.appendChild(polvo);
+
+            let animacion=polvo.animate(
+                [
+                    {
+                        transform:"translate(0,0) scale(0.5)",
+                        opacity:0.9
+                    },
+                    {
+                        transform:"translate("+movimientoX*0.6+"px,"+movimientoY*0.4+"px) scale(1.4)",
+                        opacity:0.7,
+                        offset:0.4
+                    },
+                    {
+                        transform:"translate("+movimientoX+"px,"+movimientoY+"px) scale(0.3)",
+                        opacity:0
+                    }
+                ],
+                {
+                    duration:350+Math.random()*250,
+                    easing:"ease-out"
+                }
+            );
+
+            // Cuando termina la animacion elimino la particula del HTML
+            animacion.onfinish=()=>
+            {
+                polvo.remove();
+            };
+        }
     }
 }

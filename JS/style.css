@@ -771,7 +771,8 @@ main {
 /* El mismo papel aparece centrado, por encima de esa capa. */
 .papel.ampliado {
     position: fixed;
-    left: 50% !important;
+    left: 50% !important; /*El importan es una instruccion que lo que hace es dar prioridad a las coordenadas 
+                                ya que en el js hay una posicion ya, entonces sobrescribe esa temporalmente por esta*/
     top: 50% !important;
     transform: translate(-50%, -50%);
     width: min(80vw, 600px);
@@ -830,5 +831,43 @@ main {
     margin-top: 16px;
 }
 
+.polvo {
+    position: absolute;
+    background-color: #EDE0BB;
+    pointer-events: none;
+    z-index: 5;
+
+    box-shadow:
+        3px 0px #d5bd8c,
+        0px 3px #c9ad78;
+}
+
+
+.papel, #sobre {
+    visibility: hidden;
+}
+
+
+/*Vista Jornada*/
+
+
+#pantallaJornada {
+    position: fixed;
+    inset: 0;
+    background-color: #142E2C;
+    display: grid;
+    place-items: center;
+}
+
+#tituloJornada {
+    font-family: "Pixelify Sans", monospace;
+    font-size: 80px;
+    color: #EDE0BB;
+    text-shadow: 4px 4px #842E35;
+    letter-spacing: 5px;
+    border-bottom: 3px solid #D5A34B;
+    padding-bottom: 15px;
+    opacity: 0;
+}
 
 

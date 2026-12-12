@@ -9,16 +9,21 @@
     <script type="module" src="./app.js"></script>
 </head>
 <body>
-    <main id="despacho" aria-label="Despacho del presidente">
+    <main id="despacho">
+
+        <img id="fondoMesa" src="resources/img/fondoDespacho.gif"
+            alt="" draggable="false">
+
         <img id="papelContexto" class="papel"
             src="resources/img/martel.png"
             alt="Documento con el contexto del problema"
             draggable="false">
 
-            <button id="sobre" type="button">
-                <img id="imagenSobre" src="resources/img/SobreCerrado.png"
-                    alt="Abrir decisiones" draggable="false">
-            </button>
+        <button id="sobre" type="button">
+            <img id="imagenSobre" src="resources/img/SobreCerrado.png"
+                alt="Abrir decisiones" draggable="false">
+        </button>
+
     </main>
 
     <div id="capaDecisiones" hidden>
