@@ -963,7 +963,7 @@ main {
 
     display: flex;
     justify-content: center;
-    align-items: stretch;   /* 👈 clave: los hijos se estiran al alto disponible */
+    align-items: stretch;   /*  clave: los hijos se estiran al alto disponible */
     gap: 3rem;
 }
 
@@ -974,8 +974,8 @@ main {
     left: auto;
 
     width: 479px;
-    /* height: 511px;  ❌ quita el alto fijo */
-    height: auto;      /* ✅ deja que flex lo estire */
+    /* height: 511px;   quita el alto fijo */
+    height: auto;      /* deja que flex lo estire */
     min-height: 100%;  /* opcional: garantiza que llene el alto */
     padding: 2%;
     background-color: var(--papel-respuesta);
@@ -1002,9 +1002,9 @@ main {
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto repeat(2, minmax(0, 1fr)); /* 👈 título + 2 filas iguales */
+    grid-template-rows: auto repeat(2, minmax(0, 1fr)); /*  título + 2 filas iguales */
     gap: 1rem;
-    align-content: stretch;   /* 👈 las filas se reparten el alto */
+    align-content: stretch;   /*  las filas se reparten el alto */
 }
 
 /* Título arriba, ocupando las dos columnas */
@@ -1152,7 +1152,7 @@ main {
     .fondo {
         padding: 3% 4%;
         gap: 1.25rem;
-        flex-direction: column;    /* 👈 apila papel arriba y opciones abajo */
+        flex-direction: column;    /*  apila papel arriba y opciones abajo */
         align-items: center;
         justify-content: flex-start;
         overflow-y: auto;          /* permite scroll si no cabe */

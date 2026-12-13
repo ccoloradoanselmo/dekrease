@@ -31,6 +31,7 @@ switch (fileName) {
     case 'login.html':
         let login = new VistaLogin(new ControladorLogin(new ModeloFinal()));
         await login.init();
+        break;
     case "jornada.html":
     {
         let jornada=new VistaJornada(new ControladorPartida(new ModeloPartida()));
@@ -38,7 +39,7 @@ switch (fileName) {
         break;
     }
     case "despacho.html":  
-        let vistaD = new VistaDespacho();
+        let vistaD = new VistaDespacho(new ControladorPartida(new ModeloPartida()));
         vistaD.iniciar();
         break;
     default:

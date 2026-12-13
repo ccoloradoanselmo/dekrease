@@ -1,43 +1,129 @@
 export default class VistaDespacho
 {
+    constructor(controlador)
+    {
+        this.controlador=controlador;
+    }
+
     iniciar()
     {
         let despacho=document.getElementById("despacho");
-        let papel=document.getElementById("papelContexto");
+        let objetos=despacho.querySelectorAll(".papel, #sobre");
+        let lector=document.getElementById("lectorPapel");
+        let ampliada=lector.querySelector("img");
 
-        this.prepararArrastre(papel,despacho);
+        //Como los papeles y el sobre se mueven igual le paso a la misma funcion cada objeto y la mesa
+        objetos.forEach(objeto=>this.prepararArrastre(objeto,despacho));
 
-        papel.addEventListener("click",()=>
+        /*Aqui recorro solo los papeles pq al darle al sobre tienen que salir las decisiones
+          Para los dos papeles uso el mismo dialog, lo que cambio es la imagen segun a cual le de */
+        despacho.querySelectorAll(".papel").forEach(papel=>
         {
-            papel.classList.toggle("ampliado");
-            despacho.classList.toggle("leyendo");
+            papel.addEventListener("click",()=>
+            {
+                let imagen=papel.querySelector("img");
+                ampliada.src=imagen.src;
+                ampliada.alt=imagen.alt;
+                lector.showModal();
+            });
         });
 
-        this.prepararSobre(despacho);
-        this.animarEntrada(despacho);
-        
+        lector.addEventListener("click",()=>lector.close());
+
+        this.prepararSobre();
+        this.animarEntrada(despacho,objetos);
+
+        /*Si arrastro el sobre a la derecha y luego hago la ventana mas pequeña se me puede quedar fuera
+          Por eso quito las posiciones que le puse al moverlo y asi vuelve a coger las del css */
+        window.addEventListener("resize",()=>
+        {
+            objetos.forEach(objeto=>
+            {
+                objeto.style.left="";
+                objeto.style.top="";
+                objeto.classList.remove("encima");
+            });
+        });
     }
 
-    prepararSobre(despacho)
+    prepararSobre()
     {
         let sobre=document.getElementById("sobre");
-        let imagenSobre=document.getElementById("imagenSobre");
+        let imagen=document.getElementById("imagenSobre");
         let capa=document.getElementById("capaDecisiones");
-        let cerrar=document.getElementById("cerrarHoja");
+        let hoja=document.getElementById("hojaDecisiones");
+        let problema=hoja.dataset.problema;
+        let firmar=document.getElementById("firmar");
+        let medida=document.getElementById("medidaElegida");
+        let opciones=hoja.elements.decision;
+        let firmada="";
 
-        this.prepararArrastre(sobre,despacho);
-
-        sobre.addEventListener("click",()=>
+        /*Aqui cojo la opcion que he marcado y compruebo si es la que ya habia firmado
+          Por ejemplo en el value tengo alquiler pero en la hoja quiero que salga Conceder ayudas al alquiler
+          por eso cojo el texto del label. Si no marco ninguna o ya firme esa misma no me deja firmar */
+        function actualizarHoja()
         {
-            imagenSobre.src="resources/img/SobreAbierto.png";
-            capa.hidden=false;
-            cerrar.focus();
+            let elegida=hoja.querySelector("input:checked");
+            let coincide=elegida && elegida.value===firmada;
+
+            medida.textContent=elegida ? elegida.labels[0].textContent.trim() : "";
+            firmar.disabled=!elegida || coincide;
+            firmar.textContent=coincide ? "Firmada" : "Firmar";
+        }
+
+        /*Al abrir el sobre limpio el formulario pq puedo haber marcado una opcion y haber salido sin firmar
+          Ahora le paso el problema al controlador para que me devuelva la que firme en esta jornada */
+        sobre.addEventListener("click",async ()=>
+        {
+            imagen.src="resources/img/Sobre_abierto.png";
+            hoja.reset();
+            try
+            {
+                firmada=await this.controlador.consultarDecision(problema);
+                opciones.value=firmada;
+                actualizarHoja();
+            }
+            catch(error)
+            {
+                medida.textContent="No se ha podido consultar la decisión.";
+                firmar.disabled=true;
+                console.error(error);
+            }
+            capa.showModal();
         });
 
-        cerrar.addEventListener("click",()=>
+        //Cada vez que cambio de opcion vuelvo a poner en la hoja la medida que he elegido
+        hoja.addEventListener("change",actualizarHoja);
+
+        /*Con el preventDefault evito que se recargue la pagina al darle a firmar
+          Deshabilito el boton mientras se guarda por si le doy dos veces y si falla lo vuelvo a habilitar */
+        hoja.addEventListener("submit",async evento=>
         {
-            capa.hidden=true;
-            sobre.focus();
+            evento.preventDefault();
+            let decision=opciones.value;
+            if(!decision || firmar.disabled) return;
+
+            firmar.disabled=true;
+            try
+            {
+                await this.controlador.firmarDecision(problema,decision);
+                firmada=decision;
+                actualizarHoja();
+            }
+            catch(error)
+            {
+                medida.textContent="No se ha podido guardar la decisión. Vuelve a intentarlo.";
+                firmar.disabled=false;
+                console.error(error);
+            }
+        });
+
+        document.getElementById("cerrarHoja").addEventListener("click",()=>capa.close());
+
+        //Lo pongo en el close pq tambien puedo cerrar la hoja con el Escape
+        capa.addEventListener("close",()=>
+        {
+            imagen.src="resources/img/Sobre_cerrado.png";
         });
     }
 
@@ -49,6 +135,9 @@ export default class VistaDespacho
         let elementoY=0;
         let arrastrado=false;
 
+        /*Cuando pulso guardo donde tengo el raton y donde esta el objeto en la mesa
+          Me hacen falta las dos posiciones pq si cojo el papel por la mitad quiero seguir
+          cogiendolo por ahi cuando lo mueva */
         elemento.addEventListener("pointerdown",(evento)=>
         {
             if(!evento.isPrimary || evento.button!==0)
@@ -62,6 +151,7 @@ export default class VistaDespacho
             elementoY=elemento.offsetTop;
             arrastrado=false;
 
+            //Con esto aunque se me salga el raton del papel al moverlo rapido lo puedo seguir arrastrando
             elemento.setPointerCapture(evento.pointerId);
         });
 
@@ -72,12 +162,8 @@ export default class VistaDespacho
                 return;
             }
 
-            // Mientras leo el papel ampliado, se queda en el centro.
-            if(elemento.classList.contains("ampliado"))
-            {
-                return;
-            }
-
+            /*Resto la posicion donde pulse a la que tengo ahora para saber cuanto me he movido
+              Le dejo 6px de margen pq al hacer click sin querer puedes mover un poco el raton */
             let diX=evento.clientX-inX;
             let diY=evento.clientY-inY;
 
@@ -86,16 +172,23 @@ export default class VistaDespacho
                 return;
             }
 
-            arrastrado=true;
+            //La primera vez que paso de esos 6px pongo el que estoy moviendo por encima de lso demas
+            if(!arrastrado)
+            {
+                despacho.querySelector(".encima")?.classList.remove("encima");
+                elemento.classList.add("encima");
+                arrastrado=true;
+            }
 
+            /*Por ejemplo si la mesa mide 800px y el papel 150px lo mas a la derecha que puedo ponerlo es a 650px
+              Con el min compruebo que no me pase de esos 650 y con el max que no baje de 0
+              Para arriba y abajo hago lo mismo pero con el alto */
             let limiteX=despacho.clientWidth-elemento.offsetWidth;
             let limiteY=despacho.clientHeight-elemento.offsetHeight;
 
             let nuevaX=Math.max(0,Math.min(elementoX+diX,limiteX));
             let nuevaY=Math.max(0,Math.min(elementoY+diY,limiteY));
 
-            elemento.style.right="auto";
-            elemento.style.bottom="auto";
             elemento.style.left=nuevaX+"px";
             elemento.style.top=nuevaY+"px";
         });
@@ -108,7 +201,9 @@ export default class VistaDespacho
             }
         });
 
-        // Al soltar después de arrastrar, evito que también se abra el objeto.
+        /*Al soltar el papel despues de arrastrarlo tambien puede saltar el click y se me abriria
+          Por eso en iniciar pongo este click antes que el de abrir. Si le doy con el teclado
+          el detail vale 0 y lo dejo pasar */
         elemento.addEventListener("click",(evento)=>
         {
             if(arrastrado && evento.detail!==0)
@@ -118,78 +213,48 @@ export default class VistaDespacho
         });
     }
 
-   animarEntrada(despacho)
+    async animarEntrada(despacho,objetos)
     {
-        let objetos=[...despacho.querySelectorAll(".papel")];
-        let sobre=despacho.querySelector("#sobre");
+        /*Los tengo ocultos en el css pq antes se veian en la mesa y luego caian
+          Aqui espero a que se preparen las imagenes, uso allSettled por si falla alguna
+          que se puedan seguir viendo las demas */
+        let imagenes=despacho.querySelectorAll("img");
+        await Promise.allSettled(Array.from(imagenes,imagen=>imagen.decode()));
+        let inicioX=objetos[0].offsetLeft;
 
-        if(sobre)
+        /*Cojo la posicion del primer papel y le resto la de cada objeto para que salgan todos del mismo sitio en la X
+          Al acabar la animacion el translate se queda a 0 y cada uno cae donde le puse en el css */
+        objetos.forEach(elemento=>
         {
-            objetos.push(sobre);
-        }
-
-        let inicioX=despacho.clientWidth*0.15;
-        let y=despacho.clientHeight*0.40;
-        let x=inicioX;
-
-        objetos.forEach((elemento)=>
-        {
-            // Todos quedan a la misma altura. Solo cambia la posición horizontal.
-            elemento.style.right="auto";
-            elemento.style.bottom="auto";
-            elemento.style.left=x+"px";
-            elemento.style.top=y+"px";
-
-            // Cada objeto queda por encima del anterior en la parte que se solapa.
-            despacho.appendChild(elemento);
-
-            // Compenso la distancia horizontal para que todos salgan del mismo punto.
-            let desplazamientoX=inicioX-x;
-
+            let desplazamientoX=inicioX-elemento.offsetLeft;
+            elemento.animate(
+                [
+                    {transform:"translate("+desplazamientoX+"px,-110vh) rotate(-6deg)"},
+                    {transform:"translate(-10px,-5px) rotate(-1deg)",offset:0.75},
+                    {transform:"translate(0,0)"}
+                ],
+                {duration:700,easing:"ease-out",fill:"backwards"}
+            );
             elemento.style.visibility="visible";
 
-            let animacion=elemento.animate(
-                [
-                    {
-                        transform:"translate("+desplazamientoX+"px,-110vh) rotate(-6deg)"
-                    },
-                    {
-                        transform:"translate(-10px,-5px) rotate(-1deg)",
-                        offset:0.75
-                    },
-                    {
-                        transform:"translate(0,0) rotate(0deg)"
-                    }
-                ],
-                {
-                    duration:700,
-                    easing:"ease-out"
-                }
-            );
-
-            // Avanzo el 80 % del ancho: el siguiente tapa el último 20 %.
-            x=x+elemento.offsetWidth*0.80;
-
-            setTimeout(()=>
-            {
-                this.crearPolvo(elemento,despacho);
-            },450);
+            //La caida dura 700 milisegundos pero a los 450 ya esta llegando a la mesa y es cuando saco el polvo
+            setTimeout(()=>this.crearPolvo(elemento,despacho),450);
         });
     }
 
     crearPolvo(elemento,despacho)
     {
-        // Creo 12 particulas de polvo
+        /*A esta funcion la llamo cuando caen los objetos y cuando suelto uno despues de moverlo
+          Creo 12 div, los 6 primeros salen por la izquierda y para los otros 6 le sumo el ancho
+          del objeto a la X para que salgan por la derecha */
         for(let i=0;i<12;i++)
         {
             let polvo=document.createElement("div");
-
             polvo.classList.add("polvo");
 
             let x;
             let movimientoX;
 
-            // La mitad de las particulas salen por la izquierda
             if(i<6)
             {
                 x=elemento.offsetLeft;
@@ -197,17 +262,15 @@ export default class VistaDespacho
             }
             else
             {
-                // La otra mitad salen por la derecha
                 x=elemento.offsetLeft+elemento.offsetWidth;
                 movimientoX=10+Math.random()*40;
             }
 
-            // Las particulas aparecen cerca de la parte inferior del papel
+            /*Sumando el alto a la posicion de arriba saco la parte de abajo del objeto
+              Le resto un numero aleatorio para que no salgan todas a la misma altura
+              y con el movimientoY en negativo hago que suban */
             let y=elemento.offsetTop+elemento.offsetHeight-Math.random()*20;
-
             let movimientoY=-(10+Math.random()*35);
-
-            // Cada particula tiene un tamaño diferente
             let tamanio=3+Math.random()*6;
 
             polvo.style.width=tamanio+"px";
@@ -218,6 +281,7 @@ export default class VistaDespacho
 
             despacho.appendChild(polvo);
 
+            //Primero hago que la particula se agrande un poco y luego la voy haciendo mas pequeña hasta que desaparece
             let animacion=polvo.animate(
                 [
                     {
@@ -240,7 +304,7 @@ export default class VistaDespacho
                 }
             );
 
-            // Cuando termina la animacion elimino la particula del HTML
+            //Aunque ya no se vea sigue en el html, si no la borro cada vez que mueva un papel se me quedan otros 12 div
             animacion.onfinish=()=>
             {
                 polvo.remove();
