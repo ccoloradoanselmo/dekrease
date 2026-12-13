@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jornada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="btn_config" class="btn_config_icon" aria-label="Configuración">⚙️</button>
+    </header>
+
+    <main id="escenario">
+        <!-- Fondo -->
+        <div id="Background_image">
+            <img src="resources/img/fondoDespacho.gif" alt="Mesa del presidente">
+        </div>
+
+        <!-- Papeles arrastrables -->
+        <div id="draggable_image1" class="papel">
+            <img src="resources/img/infografia_vivienda_extremadura.png" alt="explicacion-problema">
+        </div>
+        <div id="draggable_image2" class="papel">
+            <img src="resources/img/grafica_vivienda_extremadura.png" alt="grafica-problema">
+        </div>
+
+        <!-- Sobres -->
+        <div id="sobre_cerrado" class="sobre oculto">
+            <img src="resources/img/Sobre_cerrado.png" alt="sobre_cerrado">
+        </div>
+        <div id="sobre_abierto" class="sobre ">
+            <img src="resources/img/Sobre_abierto.png" alt="sobre_abierto">
+        </div>
+
+        <div id="decide_overlay" class="fondo">
+            <div id="answer_sheet" class="respuesta_grande">
+                <header>
+                    <div id="cuadro_junta">
+                        <div id="shield_extremadura"><img src="resources/img/Escudo_de_Extremadura.webp" alt="Escudo_de_Extremadura"></div>
+                        <h2>Junta de Extremadura</h2>
+                    </div>
+                    
+                    <hr/><h3>Resolución</h3><hr/>
+                </header>
+                <p>
+                    Doce familias pueden perder su
+                    vivienda este mes. El ayuntamiento
+                    solo tiene presupuesto para
+                    una medida.
+                </p>
+                <footer>
+                    <button>FIRMAR</button>
+                </footer>
+            </div>
+            <div id="menu_options">
+                <h3>¿Qué medidas vas a tomar?</h3>
+                <div>Conceder ayudas al alquiler</div>
+                <div>Ofrecer alojamiento temporal</div>
+                <div>Mediar con los propietarios</div>
+                <div>Rehabilitar pisos municipales</div>
+            </div>
+        </div>
+        
+        <!--panel de configuración-->
+        <div id="config-overlay" class="config-overlay">
+            <section class="config-panel">
+
+                <header class="config-header">
+                    <span class="config-icon">⚙️</span>
+                    <h1>CONFIGURACIÓN</h1>
+                    <div class="config-divider"></div>
+                </header>
+
+                <section class="config-section">
+                    <h2>SONIDO</h2>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🔊</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_general">Volumen general</label>
+                                <span id="spGeneral">100%</span>
+                            </div>
+                            <input type="range" id="vol_general" min="0" max="100" style="--progress: 100%">
+                        </div>
+                    </div>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🎵</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_musica">Volumen de la música</label>
+                                <span id="spMusica">70%</span>
+                            </div>
+                            <input type="range" id="vol_musica" min="0" max="100" style="--progress: 70%">
+                        </div>
+                    </div>
+
+                    <div class="config-row">
+                        <span class="setting-icon">🔉</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vol_efectos">Volumen de los efectos</label>
+                                <span id="spEfectos">80%</span>
+                            </div>
+                            <input type="range" id="vol_efectos" min="0" max="100" style="--progress: 80%">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="config-section">
+                    <h2>JUGABILIDAD</h2>
+
+                    <div class="config-row">
+                        <span class="setting-icon">💬</span>
+
+                        <div class="setting-content">
+                            <div class="setting-label">
+                                <label for="vel_texto">Velocidad de texto</label>
+                                <!--<span id="spVelTexto">Normal</span>-->
+                            </div>
+
+                            <input type="range" id="vel_texto" min="0" max="100" step="50" value="1" style="--progress: 50%">
+
+                            <div id="text_speed_labels">
+                                <span>Lenta</span>
+                                <span>Normal</span>
+                                <span>Rápida</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer id="config_footer">
+                    <button class="btn_config" id="btn_config_reset">
+                        ↺ Restablecer valores
+                    </button>
+
+                    <button class="btn_config" id="btn_config_back">
+                        ⬅ Volver al menú
+                    </button>
+                </footer>
+
+            </section>
+        </div>
+    </main>
+</body>
+</html>

@@ -10,6 +10,7 @@
     --dorado-ocre-brillo: #e8c06b;
     --crema: #EDE0BB;
     --marron-madera: #845638;
+    --papel-respuesta: #fde8cc;
 }
 
 /* ===== Estilos base ===== */
@@ -21,6 +22,7 @@ html {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    /*cursor: inherit !important; */
 }
 
 html,
@@ -31,6 +33,22 @@ body {
 
 body {
     background: var(--verde-petroleo);
+}
+
+body, body * {
+  cursor: url('resources/img/Cursor_pixelado.png') 16 16, auto;
+}
+
+body:active, body:active * {
+  cursor: url('resources/img/clic_enzacendido.png') 16 16, auto;
+}
+
+button:hover {
+  cursor: url('resources/img/Cursor_pixelado.png') 16 16, auto;
+}
+
+button:active {
+  cursor: url('resources/img/clic_enzacendido.png') 16 16, auto;
 }
 
 /* ===== Estilos compartidos ===== */
@@ -132,7 +150,7 @@ main {
     position: fixed;
     inset: 0;
     z-index: 10;
-    display: flex;
+    display: none; /*poner flex en js*/
     justify-content: center;
     align-items: center;
     padding: 1.25rem;
@@ -652,6 +670,375 @@ main {
     text-decoration: underline;
 }
 
+/* ===== jornada ===== */
+#escenario {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    padding: 0;            /* anula el padding-left de main */
+    background: var(--verde-petroleo);
+}
+
+/* Fondo ocupando toda la pantalla */
+#Background_image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+#Background_image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Papeles arrastrables */
+.papel {
+    position: absolute;
+    z-index: 10;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0.5rem 0.5rem 0 rgba(0, 0, 0, 0.45));
+    transition: filter 0.15s ease;
+}
+
+.papel:hover {
+    filter: drop-shadow(0.5rem 0.5rem 0 rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 0.75rem var(--dorado-ocre-brillo));
+    
+    cursor: url('resources/img/Cursor_pixelado.png') 16 16, auto;
+}
+
+.papel:active {
+  cursor: url('resources/img/clic_enzacendido.png') 16 16, auto;
+}
+
+.papel img {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    /* borde tipo "papel pixel" acorde a la paleta */
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow:
+        0 0 0 0.1875rem #101c1b,
+        inset 0 0 0 0.125rem var(--dorado-ocre);
+}
+
+/* Posición inicial de cada papel */
+#draggable_image1 {
+    top: 20%;
+    left: 40%;
+    width: clamp(14rem, 25vw, 30rem);
+    
+}
+
+#draggable_image2 {
+    top: 20%;
+    left: 70%;
+    width: clamp(14rem, 25vw, 30rem);
+}
+
+/* Sobres */
+.sobre {
+    position: absolute;
+    bottom: 5%;
+    left: 10%;
+    transform: translateX(-50%);
+    /*z-index: 20;*/
+    user-select: none;
+    cursor: url('resources/img/Cursor_pixelado.png') 16 16, auto;
+    transition: transform 0.1s ease;
+}
+
+.sobre:hover {
+    transform: translateX(-50%) translateY(-0.25rem);
+    cursor: url('resources/img/Cursor_pixelado.png') 16 16, auto;
+}
+
+.sobre:active{
+  cursor: url('resources/img/clic_enzacendido.png') 16 16, auto;
+}
+
+.sobre img {
+    width: 24vw;/*clamp(8rem, 24vw, 12rem)*/
+    height: auto;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0.375rem 0.375rem 0 rgba(0, 0, 0, 0.4));
+}
+
+/* Ocultar sobre abierto al inicio */
+.oculto {
+    display: none;
+}
+
+
+.btn_config_icon {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+    font-family: inherit;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.5rem;
+    color: var(--crema);
+    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-petroleo));
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow:
+        0 0 0 0.1875rem #101c1b,
+        inset 0 0 0 0.125rem var(--dorado-ocre),
+        0.25rem 0.25rem 0 rgba(0, 0, 0, 0.5);
+    transition: transform 0.08s, background 0.15s;
+}
+
+.btn_config_icon:hover {
+    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-apagado));
+    transform: translateY(-0.125rem);
+}
+
+.btn_config_icon:active {
+    transform: translateY(0.125rem);
+}
+
+/*papel de decisiones pequeño*/
+
+#decide_overlay{
+    width: 100%;
+    height: 100%;
+}
+
+#answer_sheet {
+    top: 20%;
+    left: 10%;
+    position: relative;
+    width: 379px;
+    padding: 2%;
+    background-color: var(--papel-respuesta);
+    height: 511px;
+    z-index: 11;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0.5rem 0.5rem 0 rgba(0, 0, 0, 0.45));
+    transition: filter 0.15s ease;
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow:
+        0 0 0 0.1875rem #101c1b,
+        inset 0 0 0 0.125rem var(--dorado-ocre);
+}
+
+.answer_sheet:hover {
+    filter: drop-shadow(0.5rem 0.5rem 0 rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 0.75rem var(--dorado-ocre-brillo));
+    
+    cursor: url('resources/img/Cursor_pixelado.png') 16 16, auto;
+}
+
+/* Escudo a la derecha */
+#answer_sheet #shield_extremadura {
+    width: 14%;
+    float: right;
+    margin-left: 1rem;
+}
+
+#answer_sheet #shield_extremadura img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Título alineado con el escudo */
+#answer_sheet #cuadro_junta {
+    display: flow-root;
+    margin-bottom: 0.75rem;
+}
+
+#answer_sheet h2 {
+    width: 70%;
+    font-size: 29px;
+    color: var(--verde-apagado);
+    margin: 0;
+    line-height: 1.2;
+    /* Alineación vertical con el escudo */
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+}
+
+/* Los dos hr + h3 en rojo burdeos */
+#answer_sheet hr {
+    border: none;
+    border-top: 1px solid var(--rojo-burdeos);
+    margin: 0.5rem 0;
+}
+
+#answer_sheet h3 {
+    color: var(--rojo-burdeos);
+    font-size: 1.4rem;
+    margin: 0.5rem 0;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Opcional: que el hr superior e inferior del h3 queden pegados */
+#answer_sheet hr + h3 { margin-top: 0; }
+#answer_sheet h3 + hr { margin-top: 0; }
+
+/* Párrafo: letras un poco más grandes y bien espaciado */
+#answer_sheet p {
+    font-size: 1.35rem;
+    line-height: 1.6;
+    margin: 1rem 0;
+    color: var(--verde-apagado); /* o el color que uses para texto */
+}
+
+/* Footer pegado al fondo del answer_sheet */
+#answer_sheet footer {
+    position: absolute;
+    bottom: 2%;
+    left: 2%;
+    right: 2%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Botón FIRMAR bonito */
+#answer_sheet footer button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.7rem 2.5rem;
+    color: var(--papel-respuesta);
+    background-color: var(--rojo-burdeos);
+    border: none;
+    border-radius: 0;
+    position: relative;
+    image-rendering: pixelated;    /* refuerza el look pixel */
+    /* Sombra dura tipo bloque pixelado (sin blur) */
+    box-shadow:
+        0.25rem 0.25rem 0 0 #000,
+        inset -0.25rem -0.25rem 0 0 rgba(0, 0, 0, 0.35),  /* relieve abajo-derecha */
+        inset  0.25rem  0.25rem 0 0 rgba(255, 255, 255, 0.18); /* brillo arriba-izquierda */
+    transition: transform 0.05s steps(1), box-shadow 0.05s steps(1);
+}
+
+/* Hover: el botón "se levanta" un píxel */
+#answer_sheet footer button:hover {
+    background-color: #9c3a42;
+    transform: translate(-1px, -1px);
+    box-shadow:
+        0.3125rem 0.3125rem 0 0 #000,
+        inset -0.25rem -0.25rem 0 0 rgba(0, 0, 0, 0.35),
+        inset  0.25rem  0.25rem 0 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Active: el botón "se hunde" */
+#answer_sheet footer button:active {
+    transform: translate(2px, 2px);
+    box-shadow:
+        0 0 0 0 #000,
+        inset -0.25rem -0.25rem 0 0 rgba(0, 0, 0, 0.35),
+        inset  0.25rem  0.25rem 0 0 rgba(255, 255, 255, 0.18);
+}
+
+
+/* Overlay: ocupa toda la pantalla y reparte el alto */
+.fondo {
+    background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.85));
+    z-index: 11;
+    position: absolute;
+    inset: 0;
+    padding: 3%;
+
+    display: flex;
+    justify-content: center;
+    align-items: stretch;   /* 👈 clave: los hijos se estiran al alto disponible */
+    gap: 3rem;
+}
+
+/* Papel de resolución: alto adaptable, no fijo */
+#answer_sheet.respuesta_grande {
+    position: relative;
+    top: auto;
+    left: auto;
+
+    width: 479px;
+    /* height: 511px;  ❌ quita el alto fijo */
+    height: auto;      /* ✅ deja que flex lo estire */
+    min-height: 100%;  /* opcional: garantiza que llene el alto */
+    padding: 2%;
+    background-color: var(--papel-respuesta);
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow:
+        0 0 0 0.1875rem #101c1b,
+        inset 0 0 0 0.125rem var(--dorado-ocre);
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;   /* para que el footer quede abajo */
+}
+
+/* El footer del answer_sheet sigue pegado abajo */
+#answer_sheet footer {
+    margin-top: auto;
+}
+
+/* Panel de opciones: mismo alto que el papel */
+#menu_options {
+    flex: 1;
+    max-width: 560px;
+    color: var(--crema);
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(2, minmax(0, 1fr)); /* 👈 título + 2 filas iguales */
+    gap: 1rem;
+    align-content: stretch;   /* 👈 las filas se reparten el alto */
+}
+
+/* Título arriba, ocupando las dos columnas */
+#menu_options > h3 {
+    grid-column: 1 / -1;
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
+    color: var(--dorado-ocre);
+    text-align: center;
+}
+
+/* Las 4 opciones: mismo tamaño entre ellas y estiradas */
+#menu_options > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 25px;
+    padding: 1rem;
+    background: var(--verde-petroleo-brillo);
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow:
+        0 0 0 0.1875rem #101c1b,
+        inset 0 0 0 0.125rem var(--dorado-ocre);
+    font-size: 1.15rem;
+    transition: transform 0.08s, background 0.15s;
+}
+
+#menu_options > div:hover {
+    background: var(--verde-apagado);
+    transform: translateY(-0.125rem);
+}
+
+
 /* ===== Tabletas en horizontal ===== */
 @media (orientation: landscape) and (48rem <= width <= 86rem) and (30rem <= height <= 40.625rem) {
     .config-panel,
@@ -685,6 +1072,54 @@ main {
         height: 2.5rem;
         font-size: 1.125rem;
     }
+    .fondo {
+        padding: 2%;
+        gap: 1.5rem;
+        align-items: stretch;
+    }
+
+    /* Papel de resolución: más estrecho y alto adaptable */
+    #answer_sheet.respuesta_grande {
+        width: min(42%, 26rem);
+        min-height: 100%;
+        padding: 1.5%;
+    }
+
+    #answer_sheet h2 {
+        font-size: 1.5rem;
+        min-height: 2.75rem;
+    }
+
+    #answer_sheet h3 {
+        font-size: 1.15rem;
+    }
+
+    #answer_sheet p {
+        font-size: 1.1rem;
+        line-height: 1.45;
+        margin: 0.75rem 0;
+    }
+
+    #answer_sheet footer button {
+        font-size: 0.9rem;
+        padding: 0.55rem 2rem;
+    }
+
+    /* Panel de opciones: se adapta al hueco restante */
+    #menu_options {
+        max-width: none;
+        gap: 0.75rem;
+    }
+
+    #menu_options > h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    #menu_options > div {
+        font-size: 1rem;          /* quita el 25px fijo */
+        padding: 0.75rem;
+    }
 }
 
 /* Menú de inicio en tabletas de poca altura */
@@ -714,11 +1149,103 @@ main {
     #btn_home_logout {
         top: 80%;
     }
+    .fondo {
+        padding: 3% 4%;
+        gap: 1.25rem;
+        flex-direction: column;    /* 👈 apila papel arriba y opciones abajo */
+        align-items: center;
+        justify-content: flex-start;
+        overflow-y: auto;          /* permite scroll si no cabe */
+    }
+
+    #answer_sheet.respuesta_grande {
+        width: min(100%, 32rem);
+        min-height: auto;          /* ya no necesita llenar el alto */
+        height: auto;
+        padding: 3%;
+    }
+
+    #answer_sheet h2 {
+        font-size: 1.75rem;
+        min-height: 3rem;
+    }
+
+    #answer_sheet p {
+        font-size: 1.15rem;
+    }
+
+    #menu_options {
+        width: min(100%, 32rem);
+        max-width: none;
+        grid-template-rows: auto repeat(2, auto); /* filas al contenido */
+        gap: 0.75rem;
+    }
+
+    #menu_options > h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    #menu_options > div {
+        font-size: 1.05rem;
+        padding: 0.9rem 0.75rem;
+        min-height: 3.5rem;
+    }
 }
 
 /* ===== Movimiento reducido ===== */
 @media (prefers-reduced-motion: reduce) {
     #final_screen .bg-video {
         display: none;
+    }
+
+    .fondo {
+        padding: 1.5% 2%;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    #answer_sheet.respuesta_grande {
+        width: min(45%, 22rem);
+        min-height: 100%;
+        padding: 1.25%;
+    }
+
+    #answer_sheet h2 {
+        font-size: 1.25rem;
+        min-height: 2.25rem;
+    }
+
+    #answer_sheet h3 {
+        font-size: 1rem;
+    }
+
+    #answer_sheet p {
+        font-size: 0.95rem;
+        line-height: 1.35;
+        margin: 0.5rem 0;
+    }
+
+    #answer_sheet #shield_extremadura {
+        width: 12%;
+    }
+
+    #answer_sheet footer button {
+        font-size: 0.8rem;
+        padding: 0.45rem 1.5rem;
+    }
+
+    #menu_options {
+        gap: 0.5rem;
+    }
+
+    #menu_options > h3 {
+        font-size: 1.15rem;
+        margin-bottom: 0.25rem;
+    }
+
+    #menu_options > div {
+        font-size: 0.9rem;
+        padding: 0.5rem;
     }
 }
