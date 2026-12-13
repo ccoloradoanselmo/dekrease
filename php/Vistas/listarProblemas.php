@@ -7,6 +7,7 @@
     <title>Document</title>
 </head>
 <body>
+    <a href="index.php?c=CDecision&m=listar">Ver decisiones</a>
     
     <a class="boton btn-primario" href="Vistas/formularioAnadir.php">Añadir problema</a>
     <?php

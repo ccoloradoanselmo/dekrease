@@ -1,48 +1,23 @@
 <?php
 
-require_once __DIR__.'/conexion.php';
+require_once __DIR__.'/../Modelos/MProblemas.php';
 
-class problemas extends conexion
+class CProblemas
 {
+    public $vista;
+
     public function listar()
     {
-        $mostrar="SELECT p.idProblema, p.descripcion, pi.imagen FROM problemas p LEFT JOIN problemas_imagenes pi ON p.idProblema=pi.idProblema
-                ORDER BY p.idProblema, pi.imagen";
-                //p es la tabla problemas y pi la de problemas iamgenes
-                //esta funcion es para que en listar traenos tambien las imagenes
-
-        return $this->conx->query($mostrar);
+        $this->vista = 'listarProblemas.php';
+        $problema = new problemas();
+        return $problema->listar();
     }
 
-    public function insertar($descripcion,$nombres)
+    public function insertar($descripcion, $nombres)
     {
-        $this->conx->begin_transaction(); //empezamos la transacion
-
-        try
-        {
-            //Insertamos la descripcion del problema (lo hacemos con una consulta preparada) ya  que la tabla problemas solo tiene descripcion
-            $consulta=$this->conx->prepare("INSERT INTO problemas (descripcion) VALUES (?)");
-            $consulta->bind_param("s",$descripcion); //como la consulta preparada espera un string ponemos s y la variable que vamos a insertar 
-            $consulta->execute();
-
-            //Una vez insertada como necesitamos el id para la tabla imagenes para asociar el problema con las imagens de el mismo utilizamos la funcion de insert id
-            $idProblema=$this->conx->insert_id;
-
-            if(count($nombres)>0) //Esto cuenta los nombres del array, en el caso de no haber se va directamente al commit 
-            {
-                //Simplemente preparamos una vez la consulta de la imagen
-                $consultaImagen=$this->conx->prepare("INSERT INTO problemas_imagenes (idProblema,imagen) VALUES (?,?)");
-
-                //Y aqui en cada vuelta se se coge el id per ocon el nombre de la iamgen correspondiente a la vuelta
-                foreach($nombres as $nombre)
-                {
-                    $consultaImagen->bind_param("is",$idProblema,$nombre); //Aqui ponemos is porque espera un int y un string
-                    $consultaImagen->execute();
-                }
-            }
-
-            $this->vista="resultado.php"; /*Si ha obtneido un flase durante la funcion se setea esta vista para ver los fallos */
-        }
+        $this->vista = 'resultado.php';
+        $problema = new problemas();
+        return $problema->insertar($descripcion, $nombres);
     }
 
     private function guardarImagenes($imagenes,$carpeta,&$nombres)

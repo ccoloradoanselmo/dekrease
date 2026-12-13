@@ -55,22 +55,28 @@ class problemas extends conexion
 
     public function eliminar($id)
     {
+        $id = (int) $id;
         $borrar="DELETE FROM problemas WHERE idProblema=$id";
 
-        $resultado=$this->conx->query($borrar);
-
-        if($resultado==false)
+        try
         {
-            if($this->conx->errno==1451)
+            if ($this->conx->query($borrar))
             {
-                return "No se puede eliminar el problema porque está asociado a una partida";
+                return $this->conx->affected_rows === 1 ? true : "El problema no existe.";
             }
-
-            return "Error al eliminar el problema";
-
+            $codigo = $this->conx->errno;
+        }
+        catch (mysqli_sql_exception $e)
+        {
+            $codigo = $e->getCode();
         }
 
-        return true;
+        if ($codigo == 1451)
+        {
+            return "No se puede eliminar el problema porque él o alguna de sus decisiones tiene registros asociados.";
+        }
+
+        return "Error al eliminar el problema.";
     }
 
     /*A el modificar le tenemos que pasar tanto las que queremos quitar
@@ -166,6 +172,49 @@ class problemas extends conexion
 
         return $nombres;
     }
+
+    public function obtenerProblemasDisponibles($idPartida)
+{
+    $idPartida = (int) $idPartida;
+    /*
+        Con esta consulta sacamos 4 problemas aleatorios disponibles para la partida.
+
+        - Con DISTINCT evitamos que se repitan problemas, ya que varias
+          decisiones pueden desencadenar el mismo problema.
+
+        - Con el primer LEFT JOIN miramos qué decisiones desencadenan cada
+          problema y con el segundo si ya las hemos tomado en esta partida.
+
+        - En el WHERE nos quedamos con los problemas que no necesitan una
+          decisión previa o cuya decisión ya hemos tomado.
+
+        - Con la subconsulta sacamos los IDs de los problemas que ya hemos
+          resuelto en esta partida y con NOT IN los descartamos para que
+          no vuelvan a salir.
+
+        - Por último, con RAND() los ordenamos aleatoriamente y con
+          LIMIT 4 nos quedamos con los 4 primeros.
+    */
+    $sql = "SELECT DISTINCT p.*
+            FROM problemas p
+            LEFT JOIN desencadena des
+                ON p.idProblema = des.idProblema
+            LEFT JOIN decisiones_partida dp
+                ON des.idDecision = dp.idDecision
+                AND dp.idPartida = $idPartida
+            WHERE (des.idDecision IS NULL OR dp.idDecision IS NOT NULL)
+            AND p.idProblema NOT IN (
+                SELECT d.idProblema
+                FROM decisiones d
+                JOIN decisiones_partida dp
+                    ON d.idDecision = dp.idDecision
+                WHERE dp.idPartida = $idPartida
+            )
+            ORDER BY RAND()
+            LIMIT 4";
+
+    return $this->conx->query($sql)->fetch_all(MYSQLI_ASSOC);
+}
 }
 
 ?>

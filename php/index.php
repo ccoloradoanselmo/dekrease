@@ -1,16 +1,8 @@
 <?php
 
-    if(!isset($_GET['m']) && !isset($_GET['c']) )
+    if (!isset($_GET['m'], $_GET['c']) || $_GET['m'] === '' || $_GET['c'] === '')
         {
-            require_once __DIR__.'/Controladores/CProblemas.php';
-
-            $controlador= new CProblemas();
-
-            $resultado=$controlador->listar();
-
-            include __DIR__.'/Vistas/listarProblemas.php';
-
-
+            include __DIR__.'/Vistas/inicio.php';
         }
     else
         {

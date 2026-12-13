@@ -9,9 +9,13 @@
 
     <?php
 
-        if($resultado==true)
+        if($resultado===true)
         {
             echo '<h1>Operación realizada correctamente</h1>';
+        }
+        elseif(is_string($resultado))
+        {
+            echo '<h1>'.htmlspecialchars($resultado).'</h1>';
         }
         else
         {
