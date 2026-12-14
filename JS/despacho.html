@@ -10,6 +10,9 @@
     <script type="module" src="./app.js"></script>
 </head>
 <body>
+    <button id="btn_config" class="btn_config_icon" type="button"
+        aria-label="Ajustes" aria-haspopup="dialog" aria-controls="config-overlay">⚙️</button>
+
     <main id="despacho">
 
         <img id="fondoMesa" src="resources/img/fondoDespacho.gif"
@@ -33,6 +36,86 @@
         </button>
 
     </main>
+
+    <dialog id="config-overlay" class="config-panel" aria-labelledby="tituloAjustes">
+        <header class="config-header">
+            <span class="config-icon">⚙️</span>
+            <h1 id="tituloAjustes">CONFIGURACIÓN</h1>
+            <div class="config-divider"></div>
+        </header>
+
+        <section class="config-section">
+            <h2>SONIDO</h2>
+
+            <div class="config-row">
+                <span class="setting-icon">🔊</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vol_general">Volumen general</label>
+                        <span id="spGeneral">100%</span>
+                    </div>
+                    <input type="range" id="vol_general" min="0" max="100" style="--progress: 100%">
+                </div>
+            </div>
+
+            <div class="config-row">
+                <span class="setting-icon">🎵</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vol_musica">Volumen de la música</label>
+                        <span id="spMusica">70%</span>
+                    </div>
+                    <input type="range" id="vol_musica" min="0" max="100" style="--progress: 70%">
+                </div>
+            </div>
+
+            <div class="config-row">
+                <span class="setting-icon">🔉</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vol_efectos">Volumen de los efectos</label>
+                        <span id="spEfectos">80%</span>
+                    </div>
+                    <input type="range" id="vol_efectos" min="0" max="100" style="--progress: 80%">
+                </div>
+            </div>
+        </section>
+
+        <section class="config-section">
+            <h2>JUGABILIDAD</h2>
+
+            <div class="config-row">
+                <span class="setting-icon">💬</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vel_texto">Velocidad de texto</label>
+                    </div>
+
+                    <input type="range" id="vel_texto" min="0" max="100" step="50" value="50" style="--progress: 50%">
+
+                    <div id="text_speed_labels">
+                        <span>Lenta</span>
+                        <span>Normal</span>
+                        <span>Rápida</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="config_footer">
+            <button type="button" class="btn_config" id="btn_config_reset">
+                ↺ Restablecer valores
+            </button>
+
+            <button type="button" class="btn_config" id="btn_config_back">
+                ⬅ Volver al despacho
+            </button>
+        </footer>
+    </dialog>
 
     <dialog id="lectorPapel" aria-label="Documento ampliado">
         <button type="button" aria-label="Volver a la mesa"><img alt=""></button>

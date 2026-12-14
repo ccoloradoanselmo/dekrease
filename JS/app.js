@@ -16,7 +16,7 @@ import ControladorPartida from "./controladores/ControladorPartida.js";
 // Obtener la parte de la ruta, por ejemplo "/pages/about.html"
 const path = window.location.pathname; 
 // Cortar por "/" y tomar el último elemento, obteniendo "about.html"
-const fileName = path.split('/').pop(); 
+const fileName = path.split('/').pop() || 'index.html';
 
 new VistaAjuste();
 

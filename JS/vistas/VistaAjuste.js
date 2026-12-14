@@ -1,8 +1,19 @@
 class VistaAjuste{
     constructor(){
-        let idUsuario=this.cogerId()
-        this.btn_home_settings = document.getElementById('btn_home_settings');
-        this.btn_home_settings?.addEventListener('click', () => this.crearConfig(idUsuario));
+        const boton = document.querySelector('#btn_home_settings, #btn_config');
+        if (!boton) return;
+
+        const panel = document.getElementById('config-overlay');
+        // Preparo los controles una sola vez, aunque se abra varias veces el menú.
+        boton.addEventListener('click', () => this.crearConfig(this.cogerId()), { once: true });
+        boton.addEventListener('click', () => {
+            if (panel.showModal) panel.showModal();
+            else panel.style.display = 'flex';
+        });
+        document.getElementById('btn_config_back').addEventListener('click', () => {
+            if (panel.close) panel.close();
+            else panel.style.display = 'none';
+        });
     }
 
     cogerId(){
@@ -21,8 +32,8 @@ class VistaAjuste{
 
     crearConfig(idUsuario) {
 
-            let config_overlay=document.getElementById('config-overlay');
-            config_overlay.style.display='flex';
+            // Se puede entrar directamente al despacho sin pasar por el inicio.
+            if (!this.getCookies().idUsuario) this.setCookie('idUsuario', idUsuario);
 
             let lGeneral = document.getElementById('spGeneral');
             lGeneral.innerText=this.getValorCookie(`general_${idUsuario}`)+'%';
@@ -96,13 +107,6 @@ class VistaAjuste{
                 this.setCookie(`velocidadTexto_${idUsuario}`,velocidadTexto.value);
             });
 
-            let btn_cerrar=document.getElementById('btn_config_back');
-
-            btn_cerrar.addEventListener('click',()=>{
-                config_overlay.style.display='none';
-            });
-
-            
         }
 
         setCookie(clave,valor){
@@ -117,14 +121,8 @@ class VistaAjuste{
             }, {});
         }
 
-        getValorCookie(clave2){
-            const [clave,valor] = document.cookie.split(';').find(cookie => {
-                const [clave, valor] = cookie.trim().split('=');
-                if(clave===clave2)
-                    return valor;
-            }).trim().split('=');
-
-            return valor;
+        getValorCookie(clave){
+            return this.getCookies()[clave] || '100';
         }
 
 }

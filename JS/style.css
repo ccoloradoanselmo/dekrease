@@ -33,6 +33,14 @@ body {
     background: var(--verde-petroleo);
 }
 
+*, dialog::backdrop {
+    cursor: url("resources/img/Cursor_pixelado.png") 16 16, auto;
+}
+
+:active, :active *, dialog:active::backdrop {
+    cursor: url("resources/img/clic_enzacendido.png") 16 16, auto;
+}
+
 /* ===== Estilos compartidos ===== */
 .bg-video {
     position: fixed;
@@ -49,10 +57,10 @@ body {
     font-family: inherit;
     color: var(--crema);
     border: 0.1875rem solid var(--marron-madera);
-    cursor: pointer;
 }
 
 .config-overlay,
+#config-overlay::backdrop,
 #final_overlay,
 #explicacion-dialogo::backdrop {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85));
@@ -254,7 +262,6 @@ main {
     background: linear-gradient(to right, var(--dorado-ocre) 0%, var(--dorado-ocre) var(--progress, 50%), #0c201e var(--progress, 50%), #0c201e 100%);
     border: 0.1875rem solid #101c1b;
     box-shadow: inset 0 -0.1875rem 0 rgba(0, 0, 0, 0.25);
-    cursor: pointer;
 }
 
 .setting-content input[type="range"]::-webkit-slider-thumb {
@@ -265,7 +272,7 @@ main {
     background: var(--crema);
     border: 0.1875rem solid var(--marron-madera);
     box-shadow: inset -0.1875rem -0.1875rem 0 var(--dorado-ocre), 0.125rem 0.1875rem 0 #101c1b;
-    cursor: pointer;
+    cursor: inherit;
 }
 
 .setting-content input[type="range"]::-moz-range-thumb {
@@ -275,7 +282,7 @@ main {
     border: 0.1875rem solid var(--marron-madera);
     border-radius: 0;
     box-shadow: inset -0.1875rem -0.1875rem 0 var(--dorado-ocre), 0.125rem 0.1875rem 0 #101c1b;
-    cursor: pointer;
+    cursor: inherit;
 }
 
 #text_speed_labels {
@@ -355,7 +362,6 @@ main {
     right: 1.5625rem;
     font-size: 2rem;
     color: var(--crema);
-    cursor: pointer;
     animation: bounce 0.8s steps(1) infinite;
 }
 
@@ -511,7 +517,6 @@ main {
 }
 
 #final_layout .btn_ranking:disabled {
-    cursor: default;
     background: var(--rojo-burdeos);
 }
 
@@ -724,6 +729,40 @@ main {
 }
 
 /* Vista Despacho */
+.btn_config_icon {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+    font-family: inherit;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.5rem;
+    color: var(--crema);
+    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-petroleo));
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow:
+        0 0 0 0.1875rem #101c1b,
+        inset 0 0 0 0.125rem var(--dorado-ocre),
+        0.25rem 0.25rem 0 rgba(0, 0, 0, 0.5);
+    transition: transform 0.08s, background 0.15s;
+}
+
+.btn_config_icon:hover {
+    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-apagado));
+    transform: translateY(-0.125rem);
+}
+
+.btn_config_icon:active {
+    transform: translateY(0.125rem);
+}
+
+dialog#config-overlay {
+    margin: auto;
+    max-width: calc(100% - 2.5rem);
+    max-height: calc(100dvh - 2.5rem);
+}
+
 #despacho {
     position: fixed;
     inset: 0;
@@ -751,7 +790,6 @@ main {
     border: 0;
     user-select: none;
     touch-action: none;
-    cursor: url("resources/img/Cursor_pixelado.png") 16 16, grab;
     filter: drop-shadow(6px 7px 0 rgb(0 0 0 / 40%));
 }
 
@@ -792,10 +830,6 @@ main {
     filter: drop-shadow(6px 7px 0 rgb(0 0 0 / 50%)) drop-shadow(0 0 10px var(--dorado-ocre-brillo));
 }
 
-#despacho button:active {
-    cursor: url("resources/img/clic_enzacendido.png") 16 16, grabbing;
-}
-
 /* Documentos y resolución */
 #lectorPapel, #capaDecisiones {
     margin: auto;
@@ -813,7 +847,6 @@ main {
 #lectorPapel button {
     display: block;
     border: 0;
-    cursor: zoom-out;
 }
 
 #lectorPapel img {
@@ -879,7 +912,6 @@ main {
     font: inherit;
     border: none;
     color: var(--crema);
-    cursor: pointer;
 }
 
 #firmar {
@@ -893,7 +925,7 @@ main {
 }
 
 #firmar:enabled:hover { background: var(--rojo-burdeos-brillo); }
-#hojaDecisiones #firmar:disabled { opacity: 0.65; cursor: default; }
+#hojaDecisiones #firmar:disabled { opacity: 0.65; }
 
 #medidas {
     display: grid;
@@ -917,7 +949,6 @@ main {
     background: var(--verde-petroleo-brillo);
     font-size: clamp(1rem, 1.6vw, 1.25rem);
     padding: 1rem;
-    cursor: pointer;
     overflow-wrap: anywhere;
 }
 
