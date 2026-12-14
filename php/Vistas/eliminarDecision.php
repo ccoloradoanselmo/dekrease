@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Eliminar decisión</title>
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
     <h1>Eliminar decisión</h1>

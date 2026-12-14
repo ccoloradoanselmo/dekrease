@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Decisiones</title>
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
     <h1>Decisiones</h1>

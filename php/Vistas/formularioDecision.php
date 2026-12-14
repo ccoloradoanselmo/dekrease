@@ -7,6 +7,7 @@ $titulo = $decision ? 'Modificar decisión' : 'Añadir decisión';
 <head>
     <meta charset="UTF-8">
     <title><?= $titulo ?></title>
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
     <h1><?= $titulo ?></h1>
@@ -29,7 +30,7 @@ $titulo = $decision ? 'Modificar decisión' : 'Añadir decisión';
             </p>
             <p>
                 <label for="nombre">Nombre</label>
-                <input id="nombre" name="nombre" value="<?= htmlspecialchars($decision['nombre'] ?? '') ?>" required>
+                <input type="text" id="nombre" name="nombre" value="<?= htmlspecialchars($decision['nombre'] ?? '') ?>" required>
             </p>
             <p>
                 <label for="puntos">Puntos</label>
