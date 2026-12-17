@@ -135,22 +135,16 @@ img {
 }
 
 @media (min-width: 48rem) {
-    body:has(.admin_nav) {
-        padding-top: 5.5rem;
-    }
-
     .admin_nav {
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
+        inset: 0 0 auto 0;
+        z-index: 1;
         box-sizing: border-box;
-        z-index: 10;
+        padding-top: 5.5rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 1rem;                 /* un poco más de espacio entre botones */
+        gap: 1rem;
         margin: 0;
         padding: 0.75rem 1.5rem;
         background: linear-gradient(var(--panel), var(--fondo));
@@ -160,29 +154,21 @@ img {
     }
 
     .admin_nav .btn_menu {
-        flex: 0 0 auto;
-        box-sizing: border-box;
         display: flex;
+        flex: 0 0 auto;
         align-items: center;
         justify-content: center;
-        min-width: 12rem;          /* antes 9rem */
-        min-height: 3.5rem;        /* antes 2.5rem */
+        box-sizing: border-box;
+
+        min-width: 12rem;
+        min-height: 3.5rem;
         padding: 0.5rem 1.75rem;
-        font-size: 1.25rem;        /* antes 0.95rem */
+        font-size: 1.25rem;
         letter-spacing: 0.05em;
-        border-width: 0.1875rem;   /* borde igual que el menú original */
+        border-width: 0.1875rem;
         box-shadow: 0 0.25rem 0 rgba(0, 0, 0, 0.45);
     }
-
-    .admin_nav .btn_menu[aria-current="page"],
-    .admin_nav .btn_menu[aria-current="page"]:visited {
-        background: var(--ocre);
-        border-color: var(--ocre);
-        color: var(--fondo);
-        font-weight: 700;
-    }
 }
-
 /*Logo del menú*/
 .admin_nav_logo {
     position: absolute;
@@ -202,7 +188,6 @@ img {
     background: none;
     border: 0;
     border-radius: 0;
-    object-fit: contain;
     image-rendering: pixelated;
 }
 
@@ -230,8 +215,7 @@ img {
     border-color: var(--burdeos-borde);
 }
 
-/*Sirve para que los botones respondan al hover solo si el dispositivo lo soporta*/
-@media (hover: hover) {
+@media (hover: hover) { /*Sirve para que los botones respondan al hover solo si el dispositivo lo soporta*/
     .btn_menu:hover {
         transform: translateY(-0.25rem);
     }
@@ -247,10 +231,4 @@ img {
 
 .btn_menu:focus-visible {
     outline-offset: 0.25rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .btn_menu {
-        transition: none;
-    }
 }
