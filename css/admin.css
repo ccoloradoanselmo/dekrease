@@ -7,6 +7,9 @@
     --burdeos: #842E35;
     --verde: #365653;
     --verde-brillo: #4a6f6b;
+    --burdeos-brillo: #a83a45;
+    --burdeos-borde: #b26c72;
+    --ocre-brillo: #e8c06b;
     --madera: #845638;
 }
 
@@ -127,45 +130,73 @@ img {
 }
 
 /* Menu de admin*/
-body.pagina_menu {
-    max-width: none;
-    margin: 0;
-    padding: 1rem;
-    min-height: 100vh;
-    min-height: 100dvh;
+.admin_nav {
+    display: none;
+}
+
+@media (min-width: 48rem) {
+    body:has(.admin_nav) {
+        padding-top: 5.5rem;
+    }
+
+    .admin_nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        box-sizing: border-box;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;                 /* un poco más de espacio entre botones */
+        margin: 0;
+        padding: 0.75rem 1.5rem;
+        background: linear-gradient(var(--panel), var(--fondo));
+        border-bottom: 0.125rem solid var(--madera);
+        box-shadow: 0 0.25rem 0 rgba(0, 0, 0, 0.45);
+        font-family: "Pixelify Sans", monospace;
+    }
+
+    .admin_nav .btn_menu {
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 12rem;          /* antes 9rem */
+        min-height: 3.5rem;        /* antes 2.5rem */
+        padding: 0.5rem 1.75rem;
+        font-size: 1.25rem;        /* antes 0.95rem */
+        letter-spacing: 0.05em;
+        border-width: 0.1875rem;   /* borde igual que el menú original */
+        box-shadow: 0 0.25rem 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .admin_nav .btn_menu[aria-current="page"],
+    .admin_nav .btn_menu[aria-current="page"]:visited {
+        background: var(--ocre);
+        border-color: var(--ocre);
+        color: var(--fondo);
+        font-weight: 700;
+    }
+}
+
+/*Logo del menú*/
+.admin_nav_logo {
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-family: "Pixelify Sans", monospace;
 }
 
-body.pagina_menu > #menu_layout {
-    width: min(100%, 36rem);
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0.125rem solid var(--madera);
-    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4);
-}
-
-#menu_header {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    padding: 2rem 1.5rem 2.25rem;
-    background:
-        radial-gradient(circle at 50% 100%, rgba(132, 46, 53, 0.35), transparent 65%),
-        linear-gradient(135deg, var(--panel), var(--fondo));
-    border-bottom: 1px solid rgba(213, 163, 75, 0.34);
-}
-
-#menu_header img {
+.admin_nav_logo img {
     display: block;
-    width: 4rem;
-    height: 4rem;
+    width: 3rem;
+    height: 3rem;
     margin: 0;
     padding: 0;
     background: none;
@@ -175,45 +206,8 @@ body.pagina_menu > #menu_layout {
     image-rendering: pixelated;
 }
 
-#menu_title {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font-size: 2.25rem;
-    text-shadow: 0.125rem 0.125rem 0 rgba(0, 0, 0, 0.55);
-}
-
-#menu_header::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -0.5rem;
-    width: 0.875rem;
-    height: 0.875rem;
-    background: var(--ocre);
-    border: 0.125rem solid var(--fondo);
-    transform: translateX(-50%) rotate(45deg);
-}
-
-#menu_panel {
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    background: linear-gradient(var(--panel), var(--fondo));
-}
-
-#menu_question {
-    margin: 0 0 1.5rem;
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--crema);
-}
-
-#menu_panel ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 1.25rem;
+.admin_nav_logo:focus-visible {
+    outline-offset: 0.25rem;
 }
 
 /*Botones menu*/
@@ -228,24 +222,22 @@ body.pagina_menu > #menu_layout {
     font-weight: 500;
     text-align: center;
     text-decoration: none;
-    letter-spacing: 0.05em;
     cursor: pointer;
-    transition: transform 0.08s;
 }
 
-.btn_verde {
-    background: var(--verde);
-    border-color: var(--verde-brillo);
+.btn_rojo {
+    background: var(--burdeos);
+    border-color: var(--burdeos-borde);
 }
 
-@media (hover: hover) { /*Sirve para que los botones respondan al hover solo si el dispositivo lo soporta*/
+/*Sirve para que los botones respondan al hover solo si el dispositivo lo soporta*/
+@media (hover: hover) {
     .btn_menu:hover {
         transform: translateY(-0.25rem);
     }
 
-    .btn_verde:hover {
-        background: var(--verde-brillo);
-        border-color: var(--ocre);
+    .btn_rojo:hover {
+        background: var(--burdeos-brillo);
     }
 }
 
