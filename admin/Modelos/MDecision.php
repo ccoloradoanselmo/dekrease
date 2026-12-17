@@ -62,7 +62,7 @@ class MDecision extends conexion
     }
 
     // Obtener las decisiones de un problema
-    public function obtenerDecisionesProblema($idProblema)
+    /*public function obtenerDecisionesProblema($idProblema)
     {
         $idProblema = (int) $idProblema;
 
@@ -114,5 +114,5 @@ class MDecision extends conexion
                 AND d.idProblema = $idProblema";
 
         return $this->conx->query($sql)->num_rows > 0;
-    }
+    }*/
 }
