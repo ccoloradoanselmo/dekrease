@@ -89,7 +89,7 @@ a:hover { color: var(--ocre-claro); text-decoration: underline; }
 
 /* ---------- 6. Barra de navegación (ejemplo de uso) ---------- */
 /* Uso: <nav class="nav"><a class="boton">...</a></nav> */
-nav,
+nav:not(.nav_admin),
 .nav {
     display: flex;
     flex-wrap: wrap;
@@ -397,7 +397,7 @@ body > p {
     thead th, td { padding: 8px 8px; }
     body:has(table) { overflow-x: auto; }
     img { width: 110px; height: 80px; }
-    nav, .nav { flex-direction: column; align-items: stretch; }
+    nav:not(.nav_admin), .nav { flex-direction: column; align-items: stretch; }
 }
 
 /* ---------- 18. Respeta preferencias de movimiento ---------- */
@@ -489,4 +489,71 @@ h1.exito {
 h1.error {
     border-bottom-color: var(--burdeos-claro);
     color: #e88b92;
+}
+
+/* Cabecera del administrador */
+.pagina_menu {
+    max-width: none;
+    padding: 0;
+}
+
+.cabecera_admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px clamp(16px, 5vw, 72px);
+    background: var(--verde-petroleo);
+    border-bottom: 3px solid var(--ocre);
+}
+
+.nav_admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 3vw, 40px);
+}
+
+.nav_admin a {
+    padding: 12px 0;
+    font: 700 clamp(1rem, 2.5vw, 1.25rem)/1.25 var(--fuente-pixel);
+    white-space: nowrap;
+}
+
+.nav_admin a[aria-disabled="true"] {
+    opacity: .65;
+    pointer-events: none;
+}
+
+.nav_admin a:hover,
+.nav_admin a:focus-visible,
+.nav_admin a[aria-current="page"] {
+    background: transparent;
+    color: var(--ocre-claro);
+    text-decoration: underline 2px;
+    text-underline-offset: 6px;
+}
+
+.cabecera_admin .logo_admin {
+    width: clamp(120px, 16vw, 168px);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .cabecera_admin {
+        flex-direction: column-reverse;
+        gap: 4px;
+        padding: 12px 8px 6px;
+    }
+
+    .nav_admin {
+        justify-content: center;
+        column-gap: 12px;
+    }
+
+    .nav_admin a { font-size: .9375rem; }
 }

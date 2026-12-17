@@ -2,7 +2,7 @@
 
     if (!isset($_GET['m'], $_GET['c']) || $_GET['m'] === '' || $_GET['c'] === '')
         {
-            include __DIR__.'/Vistas/inicio.php';
+            include __DIR__.'/Vistas/inicio.html';
         }
     else
         {
