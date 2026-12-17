@@ -101,9 +101,18 @@ class CPartida
     }
 
     public function cogerSecuencia(){
-        $partida=$this->cargarPartida($_SESSION['id']);
-        $partida = $partida->fetch_array();
-        $modeloSecuencia = new MSecuencia();
-        return $modeloSecuencia->cogerSecuencia($partida['jornada'],$partida['puntos']);
+        $partida=$this->cargarPartida(1);//$_SESSION['id']
+
+        $modeloSecuencia = new MSecuencias();
+
+        $datos = $modeloSecuencia->cogerIdSecuencia($partida['jornada'],$partida['puntos']);
+        $datos = $datos->fetch_array();
+
+        while(!$modeloSecuencia->secuencias_decisiones($datos['idSecuencia'])){
+            $datos = $modeloSecuencia->cogerIdSecuencia($partida['jornada'],$partida['puntos']);
+            $datos = $datos->fetch_array();
+        }
+
+        return $modeloSecuencia->cogerSecuencia($datos['idSecuencia'])->fetch_array();
     }
 }

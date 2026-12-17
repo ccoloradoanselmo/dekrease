@@ -47,6 +47,7 @@ class VistaLogin {
 
         // Leemos los valores actuales de los inputs
         const datos = this.leerDatos();
+        console.log(datos);
 
         try {
             // El controlador valida y llama al modelo.
@@ -55,7 +56,7 @@ class VistaLogin {
 
             // Solo navegamos si el controlador no lanzó error.
             // (await asegura que el guardado/validación terminó antes de salir)
-            this.irA(redirectUrl);
+            //this.irA();
 
         } catch (err) {
             // Si el backend rechazó el login (401) o hubo fallo de red,
@@ -104,8 +105,8 @@ class VistaLogin {
 
     // Navegación real: la hacemos en la Vista porque es "presentación".
     // El controlador solo decide CUÁNDO, no ejecuta window.location.
-    irA(url){
-        window.location.href = url;
+    irA(){
+        window.location.href = './index.html';
     }
 }
 
