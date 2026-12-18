@@ -1,23 +1,33 @@
 class VistaAjuste{
-    constructor(){
+    constructor(){}
+
+    async init(){
         const boton = document.querySelector('#btn_home_settings, #btn_config');
         if (!boton) return;
-
-        const panel = document.getElementById('config-overlay');
-        // Preparo los controles una sola vez, aunque se abra varias veces el menú.
-        boton.addEventListener('click', () => this.crearConfig(this.cogerId()), { once: true });
-        boton.addEventListener('click', () => {
-            if (panel.showModal) panel.showModal();
-            else panel.style.display = 'flex';
-        });
-        document.getElementById('btn_config_back').addEventListener('click', () => {
-            if (panel.close) panel.close();
-            else panel.style.display = 'none';
-        });
+        if(await this.cogerId()===null){
+            boton.addEventListener("click",function()
+            {
+                window.location.href="./login.html";
+            });
+        }
+        else{
+            const panel = document.getElementById('config-overlay');
+            // Preparo los controles una sola vez, aunque se abra varias veces el menú.
+            boton.addEventListener('click', () => this.crearConfig(awaitthis.cogerId()), { once: true });
+            boton.addEventListener('click', () => {
+                if (panel.showModal) panel.showModal();
+                else panel.style.display = 'flex';
+            });
+            document.getElementById('btn_config_back').addEventListener('click', () => {
+                if (panel.close) panel.close();
+                else panel.style.display = 'none';
+            });
+        }
+        
     }
 
     cogerId(){
-        /*return fetch('../../PHP/inde.php?controlador=el que sea&metodo=el que sea')  //cambiar controlador y metodo
+        return fetch('../php/index.php?c=CUsuario&m=cogerId')  //cambiar controlador y metodo
             .then((response)=>{
                 if(!response.ok)
                     throw new Error("sin acceso a datos");
@@ -26,8 +36,7 @@ class VistaAjuste{
             })
             .catch((error)=>{
                 console.log(error);
-            });*/
-        return 'user-12';
+            });
     }
 
     crearConfig(idUsuario) {

@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../Modelos/MPartida.php';
 require_once __DIR__ . '/../Modelos/MProblemas.php';
 require_once __DIR__ . '/../Modelos/MDecision.php';
+require_once __DIR__ . '/../Modelos/MSecuencias.php';
 
 class CPartida
 {
@@ -97,5 +98,21 @@ class CPartida
             "partida" => $partida,
             "problemas" => $problemas
         ];
+    }
+
+    public function cogerSecuencia(){
+        $partida=$this->cargarPartida(1);//$_SESSION['id']
+
+        $modeloSecuencia = new MSecuencias();
+
+        $datos = $modeloSecuencia->cogerIdSecuencia($partida['jornada'],$partida['puntos']);
+        $datos = $datos->fetch_array();
+
+        while(!$modeloSecuencia->secuencias_decisiones($datos['idSecuencia'])){
+            $datos = $modeloSecuencia->cogerIdSecuencia($partida['jornada'],$partida['puntos']);
+            $datos = $datos->fetch_array();
+        }
+
+        return $modeloSecuencia->cogerSecuencia($datos['idSecuencia'])->fetch_array();
     }
 }

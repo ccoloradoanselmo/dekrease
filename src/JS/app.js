@@ -10,6 +10,7 @@ import VistaJornada from "./vistas/VistaJornada.js";
 import VistaDespacho from "./vistas/VistaDespacho.js";
 import ModeloPartida from "./modelos/ModeloPartida.js";
 import ControladorPartida from "./controladores/ControladorPartida.js";
+import ModeloLogin from './modelos/ModeloLogin.js';
 
 
 
@@ -18,18 +19,20 @@ const path = window.location.pathname;
 // Cortar por "/" y tomar el último elemento, obteniendo "about.html"
 const fileName = path.split('/').pop() || 'index.html';
 
-new VistaAjuste();
+let ajustes = new VistaAjuste();
+await ajustes.init();
 
 switch (fileName) {
     case 'index.html':
-        new VistaInicio();
+        let inicio = new VistaInicio();
+        await inicio.init();
         break;
     case 'final.html':
-        let vista = new VistaFinal(new ControladorFinal(new ModeloFinal()));
-        await vista.init();
+        let final = new VistaFinal(new ControladorFinal(new ModeloFinal()));
+        await final.init();
         break;
     case 'login.html':
-        let login = new VistaLogin(new ControladorLogin(new ModeloFinal()));
+        let login = new VistaLogin(new ControladorLogin(new ModeloLogin()));
         await login.init();
         break;
     case "jornada.html":

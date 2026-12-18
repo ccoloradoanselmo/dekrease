@@ -1,29 +1,38 @@
 class VistaInicio{
 
-        
+    constructor() {}
 
-    constructor() {
-        
+    async init() {
         let cookies=this.getCookies();
-        let idUsuario= this.cogerId();
-        // 2. Comprobar el id (mismo nombre que usas al crear)
-        if (cookies.idUsuario !== String(idUsuario)) {
-            document.cookie = `idUsuario=${idUsuario}; path=/`;
-            document.cookie = `general_${idUsuario}=100; path=/`;
-            document.cookie = `musica_${idUsuario}=100; path=/`;
-            document.cookie = `efectos_${idUsuario}=100; path=/`;
-            document.cookie = `velocidadTexto_${idUsuario}=100; path=/`;
-        }
-
+        let idUsuario= await this.cogerId();
+        console.log(idUsuario);
         this.btn_home_context = document.getElementById('btn_home_context');
-        this.btn_home_context?.addEventListener('click', ()=> this.mostraComoJugar());
-        
         let botonEmpezar=document.getElementById("btn_home_start");
+        // 2. Comprobar el id (mismo nombre que usas al crear)
+        if(idUsuario===null){
+            console.log("ha entrado como null");
+            botonEmpezar.addEventListener("click",function()
+            {
+                window.location.href="./login.html";
+            });
+        }
+        else{
+            console.log("ha entrado como no null");
+           if (cookies.idUsuario !== String(idUsuario)) {
+                document.cookie = `idUsuario=${idUsuario}; path=/`;
+                document.cookie = `general_${idUsuario}=100; path=/`;
+                document.cookie = `musica_${idUsuario}=100; path=/`;
+                document.cookie = `efectos_${idUsuario}=100; path=/`;
+                document.cookie = `velocidadTexto_${idUsuario}=100; path=/`;
+            } 
+            
 
-        botonEmpezar.addEventListener("click",function()
-        {
-            window.location.href="./jornada.html";
-        });
+            botonEmpezar.addEventListener("click",function()
+            {
+                window.location.href="./jornada.html";
+            });
+        }
+        this.btn_home_context?.addEventListener('click', ()=> this.mostraComoJugar());
     }
 
     
@@ -37,17 +46,16 @@ class VistaInicio{
 
 
     cogerId(){
-    /*return fetch('../../PHP/inde.php?controlador=el que sea&metodo=el que sea')  //cambiar controlador y metodo
-        .then((response)=>{
-            if(!response.ok)
-                throw new Error("sin acceso a datos");
-            else
-                return response.json();
-        })
-        .catch((error)=>{
-            console.log(error);
-        });*/
-    return 'user-12';
+        return fetch('../php/index.php?c=CUsuario&m=cogerId')  //cambiar controlador y metodo
+                .then((response)=>{
+                    if(!response.ok)
+                        throw new Error("sin acceso a datos");
+                    else
+                        return response.json();
+                })
+                .catch((error)=>{
+                    console.log(error);
+                });
     }
 
         mostraComoJugar(){

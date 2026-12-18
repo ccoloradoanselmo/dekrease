@@ -6,16 +6,13 @@
 class ModeloLogin {
     // Hace POST /api/login con usuario y contraseña
     async login(usuario, password){
-        const res = await fetch('/api/login', {
+        const res = await fetch('../php/index.php?c=CUsuario&m=ComprobarUsuario', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            // Enviamos las credenciales como JSON
-            body: JSON.stringify({ usuario, password }),
-            // IMPORTANTE si el backend usa cookies de sesión (PHP, Express-session…):
-            // sin esto, el navegador no envía ni guarda la cookie de sesión.
+            // FormData → Content-Type: multipart/form-data (lo pone el navegador solo)
+            body: new URLSearchParams({ usuario, password }),
+            // URLSearchParams → Content-Type: application/x-www-form-urlencoded
             credentials: 'include',
         });
-
         // fetch NO lanza error en 4xx/5xx → hay que comprobarlo a mano
         if (!res.ok) {
             // Intentamos leer un mensaje del backend, pero si no es JSON no rompemos
@@ -30,10 +27,6 @@ class ModeloLogin {
             // Otros errores (400, 403, 500…): usamos el mensaje del backend o uno genérico
             throw new Error(error.mensaje || 'Error al iniciar sesión');
         }
-
-        // Todo OK → devolvemos el JSON del backend
-        // Ej: { ok: true, redirectUrl: '/panel.html' }
-        return res.json();
     }
 }
 
