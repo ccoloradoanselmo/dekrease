@@ -1,118 +1,33 @@
 <?php
-
-require_once __DIR__ . '/../Modelos/MPartida.php';
-require_once __DIR__ . '/../Modelos/MProblemas.php';
-require_once __DIR__ . '/../Modelos/MDecision.php';
-require_once __DIR__ . '/../Modelos/MSecuencias.php';
+require_once __DIR__.'/../Modelos/MJornada.php';
 
 class CPartida
 {
-    public $vista;
-
-    public function crearPartida($idUsuario)
+    private function ejecutar($accion, $post = false)
     {
-        $modeloPartida = new MPartida();
-
-        return $modeloPartida->crearPartida($idUsuario);
-    }
-
-    public function listarPartidas($idUsuario)
-    {
-        $modeloPartida = new MPartida();
-
-        return $modeloPartida->listarPartidas($idUsuario);
-    }
-
-    public function cargarPartida($idUsuario)
-    {
-        $modeloPartida = new MPartida();
-
-        return $modeloPartida->cargarPartida($idUsuario);
-    }
-
-    public function actualizarJornadaActual($idPartida)
-    {
-        $modeloPartida = new MPartida();
-
-        return $modeloPartida->actualizarJornadaActual($idPartida);
-    }
-
-    public function actualizarPuntos($idPartida, $puntos)
-    {
-        $modeloPartida = new MPartida();
-
-        return $modeloPartida->actualizarPuntos($idPartida, $puntos);
-    }
-
-    public function obtenerPartida($idPartida, $idUsuario)
-    {
-        $modeloPartida = new MPartida();
-
-        return $modeloPartida->obtenerPartida($idPartida, $idUsuario);
-    }
-
-    public function probarJornada()
-    {
-        $this->vista = 'probarJornada.php';
-        $idUsuario = (int) ($_GET['idUsuario'] ?? 0);
-        if ($idUsuario <= 0) {
-            return ['error' => 'Indica un ID de usuario válido.'];
+        if ($post && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            return ['error'=>'Se requiere POST.'];
         }
-
-        return $this->cargarJornada($idUsuario);
+        try {
+            mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+            return (new MJornada())->procesar($_SESSION['id'], $accion, $post ? $_POST : $_GET);
+        } catch (DomainException $e) {
+            http_response_code(409);
+            return ['error'=>$e->getMessage()];
+        } catch (Throwable $e) {
+            error_log($e->getMessage());
+            http_response_code(500);
+            return ['error'=>'No se pudo actualizar la partida. Vuelve a intentarlo.'];
+        }
     }
 
-    public function cargarJornada($idUsuario)
-    {
-        $modeloPartida = new MPartida();
-        $partida = $modeloPartida->cargarPartida($idUsuario);
-
-        if (!$partida) {
-            return ["error" => "No hay una partida en curso"];
-        }
-
-        $idPartida = $partida["idPartida"];
-        $modeloProblemas = new problemas();
-        $modeloDecision = new MDecision();
-
-        // Obtener los problemas disponibles
-        $problemas = $modeloProblemas->obtenerProblemasDisponibles($idPartida);
-
-        // Desordenar los problemas aleatoriamente
-        // shuffle($problemas);
-
-        // Seleccionar los primeros 4
-        // $problemas = array_slice($problemas, 0, 4);
-
-        // Añadir las imágenes y decisiones de cada problema
-        foreach ($problemas as $i => $problema) {
-
-            $idProblema = $problema["idProblema"];
-
-            $problemas[$i]["imagenes"] = $modeloProblemas->obtenerImagenes($idProblema);
-
-            $problemas[$i]["decisiones"] = $modeloDecision->obtenerDecisionesProblema($idProblema);
-        }
-
-        return [
-            "partida" => $partida,
-            "problemas" => $problemas
-        ];
-    }
-
-    public function cogerSecuencia(){
-        $partida=$this->cargarPartida(1);//$_SESSION['id']
-
-        $modeloSecuencia = new MSecuencias();
-
-        $datos = $modeloSecuencia->cogerIdSecuencia($partida['jornada'],$partida['puntos']);
-        $datos = $datos->fetch_array();
-
-        while(!$modeloSecuencia->secuencias_decisiones($datos['idSecuencia'])){
-            $datos = $modeloSecuencia->cogerIdSecuencia($partida['jornada'],$partida['puntos']);
-            $datos = $datos->fetch_array();
-        }
-
-        return $modeloSecuencia->cogerSecuencia($datos['idSecuencia'])->fetch_array();
-    }
+    public function cargarJornada() { return $this->ejecutar('iniciar', true); }
+    public function estadoActual() { return $this->ejecutar('estado'); }
+    public function consultarDecision() { return $this->ejecutar('consultar'); }
+    public function firmarDecision() { return $this->ejecutar('firmar', true); }
+    public function entregarProblema() { return $this->ejecutar('entregar', true); }
+    public function cogerSecuencia() { return $this->ejecutar('secuencia'); }
+    public function terminarSecuencia() { return $this->ejecutar('terminar', true); }
+    public function obtenerResultadoFinal() { return $this->ejecutar('resultado'); }
 }

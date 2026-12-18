@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Una nueva vida | DEKREASE</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./secuencia.css">
+    <script type="module" src="./app.js"></script>
+</head>
+<body>
+    <main id="comic">
+        <div id="marcoComic">
+            <div id="vinetas"></div>
+        </div>
+        <div id="dialog_box" hidden>
+            <div id="dialog_name"></div>
+            <p id="dialog_text"></p>
+            <div id="dialog_next" aria-hidden="true" hidden>▼</div>
+        </div>
+        <p id="estado" role="status">Cargando…</p>
+        <button id="reintentar" class="btn_config" hidden>Reintentar</button>
+    </main>
+    <p id="girar">Gira el dispositivo para continuar</p>
+</body>
+</html>

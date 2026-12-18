@@ -4,6 +4,15 @@ require_once "conexion.php";
 
 class MDecision extends conexion
 {
+    public function __construct(?mysqli $conexion = null)
+    {
+        if ($conexion === null) {
+            parent::__construct();
+        } else {
+            $this->conx = $conexion;
+        }
+    }
+
     // Listar todas las decisiones
    /* public function listarDecisiones()
     {
@@ -50,6 +59,7 @@ class MDecision extends conexion
         return $this->conx->affected_rows === 1;
     }
 
+    */
     // Obtener una decisión concreta
     public function obtenerDecision($idDecision)
     {
@@ -59,7 +69,7 @@ class MDecision extends conexion
                 WHERE idDecision = $idDecision";
 
         return $this->conx->query($sql)->fetch_assoc();
-    }*/
+    }
 
     // Obtener las decisiones de un problema
     public function obtenerDecisionesProblema($idProblema)

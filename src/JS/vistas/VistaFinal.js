@@ -1,61 +1,23 @@
-class VistaFinal {
-    constructor(controlador){
+import { limpiarJornada } from '../modelos/ModeloPartida.js';
+
+export default class VistaFinal {
+    constructor(controlador) {
         this.controlador = controlador;
     }
 
-    async init(){
-        await this.mostrarRanking();
-        await this.tuRanking();
-        await this.situacionFinal();
-    }
-
-    async situacionFinal(){
-         const datos = await this.controlador.situacionFinal();
-
-        const contenedor = document.getElementById('final_result');
-        // o si quieres insertar justo tras la imagen:
-        const imagen = document.getElementById('final_image');
-
-        if (!contenedor) { console.error('No existe #final_result'); return; }
-
-        // insertAdjacentHTML en un contenedor concreto
-        imagen.insertAdjacentHTML('afterend', `
-            <h2>${datos[0][0]}</h2>
-            <p>${datos[0][1]}</p>
-        `);
-    }
-
-    async tuRanking(){
-        const datos= await this.controlador.tuRanking();
-        const ranking_position = document.getElementById('ranking_position');
-        ranking_position.innerHTML=`<span>${datos[0][0]}</span>
-                        <span>${datos[0][1]}</span>
-                        <span>${datos[0][2]}</span`;
-    }
-
-    async mostrarRanking(){
-        const tbody = document.getElementById('ranking_entries');
-        if (!tbody) throw new Error('No existe #ranking_entries');
-
-        const filas = await this.controlador.obtenerRanking();
-        tbody.insertAdjacentHTML('beforeend', filas.join(''));
-
-        const trs = tbody.querySelectorAll('tr');
-        trs.forEach((fila, i) => {
-            fila.animate(
-                [
-                    { opacity: 0, transform: 'translateY(-30px)' },  //estado inicial
-                    { opacity: 1, transform: 'translateY(0)' }       //estado final
-                ],
-                {
-                    duration: 500,          //duracion de la animacion en ms
-                    delay: i * 80,          //tiempo de espera entre
-                    easing: 'ease-out',     //suaviza la animacion primero empieza rrapido y termina lento
-                    fill: 'both'            //Mantiene el estado inicial antes de empezar y el final después de terminar.
-                }
-            );
-        });
+    async init() {
+        // Recuperamos el desenlace de la última partida terminada y la puntuación que consiguió el jugador.
+        const fin = await this.controlador.resultado();
+        // Si alguien abre esta página sin haber terminado una partida, volvemos al menú.
+        if (!fin) return window.location.replace('./index.html');
+        // Limpiamos los datos de esta pestaña. El resultado sigue guardado en la base de datos.
+        limpiarJornada();
+        document.querySelector('#final-title').textContent = fin.titulo;
+        document.querySelector('#final_text').textContent = fin.texto;
+        document.querySelector('#final_score').textContent = fin.puntos + ' puntos';
+        const imagen = document.querySelector('#final_image');
+        imagen.src = fin.imagen;
+        // Si la ilustración falla, ocultamos solo la imagen para que se sigan viendo el texto y los puntos.
+        await imagen.decode().catch(() => { imagen.hidden = true; });
     }
 }
-
-export default VistaFinal;

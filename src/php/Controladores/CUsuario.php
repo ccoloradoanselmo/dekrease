@@ -1,41 +1,47 @@
 <?php
+require_once __DIR__.'/../Modelos/MUsuario.php';
 
-require __DIR__.'/../modelos/MUsuario.php';
-
-class CUsuario{
-
-    function comprobarUsuario(){
-        $modeloUsuario = new MUsuario();
-
-        if(!$modeloUsuario->nombreUsuario($_POST['usuario']) || !$modeloUsuario->psswrdUsuario($_POST['password'])){
-            http_response_code(401);
-            return;
+class CUsuario
+{
+    public function comprobarUsuario()
+    {
+        $nombre = $_POST['usuario'] ?? null;
+        $password = $_POST['password'] ?? null;
+        if (!is_string($nombre) || !is_string($password) || trim($nombre) === '' || $password === '') {
+            http_response_code(400);
+            return ['mensaje' => 'Usuario y contraseña obligatorios'];
         }
-        print("no entrado en if");
-        $_SESSION['id']=$modeloUsuario->cogerId($_POST['nombre']);
-        $_SESSION['nombre']=$_POST['nombre'];
-        
-        return;
-
+        $usuario = (new MUsuario())->autenticar(trim($nombre), $password);
+        if (!$usuario) {
+            http_response_code(401);
+            return ['mensaje' => 'Usuario o contraseña incorrectos'];
+        }
+        session_regenerate_id(true);
+        unset($_SESSION['sorteo']);
+        $_SESSION['id'] = (int) $usuario['idUsuario'];
+        $_SESSION['nombre'] = $usuario['nombre'];
+        return ['id' => $_SESSION['id']];
     }
 
-    function cogerId(){
+    public function cogerId()
+    {
         return $_SESSION['id'] ?? null;
     }
 
-    function guardarUsuario(){
-        $modeloUsuario = new MUsuario();
-
-        if($modeloUsuario->nombreUsuario($_POST['nombre'])){
-            http_response_code(401);
-            return;
+    public function cerrarSesion()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            return ['error' => 'Método no permitido'];
         }
-
-        $modeloUsuario->guardarUsuario($_POST['nombre'],$_POST['password']);
-        http_response_code(200);
-        return;
+        $_SESSION = [];
+        session_destroy();
+        return true;
     }
 
+    public function guardarUsuario()
+    {
+        http_response_code(501);
+        return ['mensaje' => 'Registro no disponible'];
+    }
 }
-
-?>

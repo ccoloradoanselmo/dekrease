@@ -4,6 +4,23 @@ require_once __DIR__.'/conexion.php';
 
 class MPartida extends conexion
 {
+    // Se ejecuta dentro de la transacción de la jornada, con la partida bloqueada.
+    protected function firmarDecision($partida, $idDecision, $problema, $previa)
+    {
+        $modelo = new MDecision($this->conx);
+        $decision = $modelo->obtenerDecision($idDecision);
+        if (!$decision || $decision['idProblema'] != $problema) {
+            throw new DomainException('Decisión ajena al expediente activo.');
+        }
+        if ($previa) {
+            if ($previa != $idDecision) throw new DomainException('Ya existe una firma.');
+            return;
+        }
+        $id = $partida['idPartida'];
+        $modelo->registrarDecision($id, $idDecision);
+        $this->actualizarPuntos($id, $decision['puntos'], $partida['idUsuario']);
+    }
+
     // Crear una partida
     public function crearPartida($idUsuario)
     {
@@ -48,25 +65,27 @@ class MPartida extends conexion
     }
 
     // Incrementar la jornada actual
-    public function actualizarJornadaActual($idPartida) {
+    public function actualizarJornadaActual($idPartida, $idUsuario) {
+        $idUsuario = (int) $idUsuario;
         $idPartida = (int) $idPartida;
 
         $sql = "UPDATE partidas
                 SET jornadaActual = jornadaActual + 1
-                WHERE idPartida = $idPartida
+                WHERE idPartida = $idPartida AND idUsuario = $idUsuario
                 AND jornadaActual <= 5";
 
         return $this->conx->query($sql);
     }
 
     // Actualizar los puntos
-    public function actualizarPuntos($idPartida, $puntos) {
+    public function actualizarPuntos($idPartida, $puntos, $idUsuario) {
+        $idUsuario = (int) $idUsuario;
         $idPartida = (int) $idPartida;
         $puntos = (int) $puntos;
 
         $sql = "UPDATE partidas
                 SET puntos = puntos + $puntos
-                WHERE idPartida = $idPartida
+                WHERE idPartida = $idPartida AND idUsuario = $idUsuario
                 AND jornadaActual < 6";
 
         return $this->conx->query($sql);

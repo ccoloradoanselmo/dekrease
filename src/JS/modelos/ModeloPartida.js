@@ -1,28 +1,38 @@
-export default class ModeloPartida
-{
-    guardarPartida(partida)
-    {
-        sessionStorage.setItem("partida",JSON.stringify(partida));
+export function limpiarJornada() {
+    for (const clave of ['partida', 'jornada', 'jornadaTrasIntro', 'usuarioJornada']) {
+        sessionStorage.removeItem(clave);
+    }
+}
+
+export default class ModeloPartida {
+    async solicitar(metodo, opciones) {
+        const respuesta = await fetch("../php/index.php?c=CPartida&m=" + metodo, opciones);
+        if (respuesta.status === 401) {
+            limpiarJornada();
+            window.location.replace('./login.html');
+            throw new Error('Sesión caducada');
+        }
+        const datos = await respuesta.json();
+        if (!respuesta.ok || datos.error) {
+            throw new Error(datos.error || "Error al consultar la partida.");
+        }
+        return datos;
     }
 
-    async cargarPartida(ruta)
-    {
-        // Mientras no haya una ruta PHP, la partida se conserva en esta pestaña.
-        if(!ruta)
-        {
-            const guardada=sessionStorage.getItem("partida");
-            return guardada===null ? {jornadaActual:1} : JSON.parse(guardada);
-        }
+    async cargarEstado(metodo) {
+        const opciones = metodo === 'cargarJornada' ? { method: 'POST' } : { cache: 'no-store' };
+        const estado = await this.solicitar(metodo, opciones);
+        this.contexto = { idPartida: estado.idPartida, jornada: estado.jornada };
+        return estado;
+    }
 
-        let respuesta=await fetch(ruta);
+    enviar(metodo, campos = {}) {
+        const body = new URLSearchParams({ ...this.contexto, ...campos });
+        return this.solicitar(metodo, { method: 'POST', body });
+    }
 
-        if(!respuesta.ok)
-        {
-            throw new Error("No se ha podido cargar la partida ("+respuesta.status+").");
-        }
-
-        let partida=await respuesta.json();
-
-        return partida;
+    async consultarDecision(problema) {
+        const datos = await this.solicitar("consultarDecision&idProblema=" + encodeURIComponent(problema));
+        return datos.idDecision;
     }
 }

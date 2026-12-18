@@ -5,21 +5,23 @@ export default class VistaJornada
         this.controlador=controlador;
     }
 
-    async iniciar()
+    async iniciar(carga)
     {
         let titulo=document.getElementById("tituloJornada");
 
         try
         {
-            // Recogemos el objeto con los datos de la partida
-            let partida=await this.controlador.cargarPartida();
+            // Consultamos dónde se quedó el jugador antes de anunciar el número de jornada.
+            const { jornada: numero, estado } = await carga.cargar(() => this.controlador.prepararJornada());
+            // Si queda por ver la introducción o una escena de la historia, la mostramos primero.
+            if (estado === "secuencia") {
+                window.location.replace("./secuencia.html");
+                return;
+            }
 
-            // Guardamos los datos para utilizarlos en el despacho
-            sessionStorage.setItem("partida",JSON.stringify(partida));
+            titulo.textContent="JORNADA "+numero;
 
-            // Mostramos el numero de jornada
-            titulo.textContent="JORNADA "+partida.jornadaActual;
-
+            // El título sube desde abajo, se queda quieto la mitad del tiempo para poder leerlo y sale por arriba.
             let animacion=titulo.animate(
                 [
                     {
@@ -47,7 +49,7 @@ export default class VistaJornada
                 }
             );
 
-            // Cuando termina la animacion vamos al despacho
+            // Entramos al despacho justo cuando desaparece el título. Así no se corta la animación.
             animacion.onfinish=()=>
             {
                 window.location.replace("./despacho.html");
@@ -55,6 +57,7 @@ export default class VistaJornada
         }
         catch(error)
         {
+            // El título empieza siendo transparente. Lo hacemos visible para que se pueda leer el error.
             titulo.textContent="Error al cargar la partida";
             titulo.style.opacity=1;
             console.error(error);

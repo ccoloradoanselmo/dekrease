@@ -61,8 +61,7 @@ body {
 
 .config-overlay,
 #config-overlay::backdrop,
-#final_overlay,
-#explicacion-dialogo::backdrop {
+#final_overlay {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85));
 }
 
@@ -468,6 +467,8 @@ main {
 }
 
 #final_overlay {
+    position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
     height: auto;
@@ -476,26 +477,27 @@ main {
 }
 
 #final_layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(1rem, 3vw, 2rem);
-    width: min(100%, 90rem);
+    width: min(100%, 44rem);
 }
 
 #final_result {
     width: 100%;
     max-height: none;
-    padding-block: 2rem;
+    padding-block: 1.5rem;
+    text-align: center;
 }
 
 #final_image {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 9;
-    padding: 1rem;
-    border: 0.125rem solid var(--marron-madera);
-    background: radial-gradient(ellipse at center, var(--verde-petroleo-brillo), #101c1b);
-    text-align: center;
+    width: 100%;
+    max-height: 44vh;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#final_result .btn_ranking {
+    display: inline-block;
+    margin-top: 1rem;
+    text-decoration: none;
 }
 
 #final_result h2 {
@@ -521,17 +523,36 @@ main {
 }
 
 /* ===== Cómo jugar ===== */
-.explicacion-panel {
-    width: min(100%, 64rem);
+#explicacion-dialogo > .explicacion-panel {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 2.5rem), 64rem);
+    height: fit-content;
+    max-height: calc(100% - 2.5rem);
+    overflow-y: auto;
     font-size: 1.125rem;
     line-height: 1.45;
 }
 
 #explicacion-dialogo {
-    inset: 0;
-    margin: auto;
-    width: min(calc(100% - 2.5rem), 64rem);
-    max-height: calc(100% - 2.5rem);
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+}
+
+#explicacion-dialogo[open] {
+    display: block;
+}
+
+#explicacion-dialogo::backdrop {
+    background: transparent;
 }
 
 .explicacion-imagenes {
@@ -541,14 +562,24 @@ main {
     margin-block: 1rem;
 }
 
-.explicacion-imagenes > * {
-    display: grid;
-    place-items: center;
+.explicacion-imagenes img {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    object-fit: cover;
+    object-fit: contain;
     background: var(--verde-petroleo);
     border: 0.125rem solid var(--dorado-ocre);
+}
+
+@media (max-width: 48rem) {
+    .explicacion-imagenes {
+        grid-template-columns: 1fr;
+    }
+
+    .explicacion-imagenes img {
+        aspect-ratio: auto;
+        height: auto;
+    }
 }
 
 .explicacion-cierre {
@@ -768,7 +799,8 @@ dialog#config-overlay {
     inset: 0;
     padding: 0;
     overflow: hidden;
-    --ancho-papel: min(clamp(9rem, 15vw, 15rem), 30dvh, 34vw);
+    --ancho-papel: min(clamp(12rem, 20vw, 20rem), 40dvh, 45vw);
+    --ancho-sobre: min(clamp(7.2rem, 12vw, 12rem), 24dvh, 27.2vw);
     --inicio-x: 6.7%;
     --inicio-y: 11%;
 }
@@ -793,6 +825,29 @@ dialog#config-overlay {
     filter: drop-shadow(6px 7px 0 rgb(0 0 0 / 40%));
 }
 
+#entrega {
+    position: absolute;
+    right: 4%;
+    top: 14%;
+    width: calc(var(--ancho-papel) * 1.15);
+    height: calc(var(--ancho-papel) * 1.65);
+    border: 3px dashed #ecd59d;
+    background: #25180c66;
+    color: #fff0c8;
+    pointer-events: none;
+    transition: background .15s;
+}
+#entrega span {
+    position: absolute;
+    bottom: 102%;
+    width: 100%;
+    text-align: center;
+    font: 700 clamp(12px, 1.3vw, 22px) "Pixelify Sans", sans-serif;
+    text-shadow: 1px 2px #241709;
+}
+#entrega.dentro { background: #edcc785c; }
+#despacho .depositado { pointer-events: none; }
+
 .papel {
     top: var(--inicio-y);
     width: var(--ancho-papel);
@@ -804,7 +859,7 @@ dialog#config-overlay {
 #papelGrafica { left: calc(var(--inicio-x) + var(--ancho-papel) * 0.32); }
 
 #sobre {
-    width: calc(var(--ancho-papel) * 0.8);
+    width: var(--ancho-sobre);
     aspect-ratio: 3 / 2;
     left: calc(var(--inicio-x) + var(--ancho-papel) * 0.9);
     top: calc(var(--inicio-y) + var(--ancho-papel) * 0.81);
@@ -844,15 +899,26 @@ dialog#config-overlay {
     backdrop-filter: blur(4px);
 }
 
+#lectorPapel {
+    padding: 0;
+    overflow: hidden;
+}
+
 #lectorPapel button {
     display: block;
+    padding: 0;
     border: 0;
+    background: transparent;
 }
 
 #lectorPapel img {
     display: block;
-    width: min(92vw, 68dvh, 38rem);
-    image-rendering: pixelated;
+    width: auto;
+    height: auto;
+    max-width: 95vw;
+    max-height: 95dvh;
+    object-fit: contain;
+    image-rendering: auto;
 }
 
 #capaDecisiones {
@@ -976,6 +1042,9 @@ dialog#config-overlay {
 
 #cerrarHoja:hover { background: var(--verde-apagado); }
 
+#cerrarHoja.continuar { background: var(--rojo-burdeos); }
+#cerrarHoja.continuar:hover { background: var(--rojo-burdeos-brillo); }
+
 @media (max-width: 46rem) {
     #hojaDecisiones { grid-template-columns: 1fr; gap: 1rem; }
     #resolucion { gap: 0.5rem; padding: 1rem; }
@@ -1024,4 +1093,30 @@ dialog#config-overlay {
     opacity: 0;
 }
 
+/* Pantalla de carga compartida */
+.pantalla_carga[open] {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    background: var(--verde-petroleo);
+    color: var(--crema);
+    font-size: 1.25rem;
+    image-rendering: pixelated;
+    overscroll-behavior: contain;
+}
 
+.pantalla_carga img {
+    max-width: 90vw;
+    max-height: 36vh;
+    object-fit: contain;
+}
