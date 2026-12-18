@@ -89,7 +89,7 @@ a:hover { color: var(--ocre-claro); text-decoration: underline; }
 
 /* ---------- 6. Barra de navegación (ejemplo de uso) ---------- */
 /* Uso: <nav class="nav"><a class="boton">...</a></nav> */
-nav,
+nav:not(.nav_admin),
 .nav {
     display: flex;
     flex-wrap: wrap;
@@ -119,6 +119,59 @@ nav a:hover,
 }
 
 /* ---------- 7. Formularios y fichas del listado ---------- */
+.lista_problemas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1400px;
+    align-content: start;
+}
+
+.lista_problemas > header,
+.lista_problemas > h1 {
+    grid-column: 1 / -1;
+}
+
+.lista_problemas > div {
+    min-width: 0;
+    margin: 0;
+    scroll-margin-top: 20px;
+}
+
+.lista_problemas > div:target {
+    outline: 2px solid var(--ocre);
+}
+
+.lista_problemas > header,
+.lista_decisiones h2,
+.acciones_problema {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.acciones_problema .boton {
+    flex: auto;
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+}
+
+.lista_decisiones h1 {
+    margin: 16px 0;
+}
+
+.lista_decisiones span { white-space: nowrap; }
+.lista_decisiones .positivo { color: #94dfac; }
+.lista_decisiones .negativo { color: #ff9a9e; }
+
+.formulario_decision input,
+.formulario_decision textarea {
+    margin-bottom: 14px;
+}
+
 form,
 body > div {
     margin: 18px 0;
@@ -389,6 +442,14 @@ body > p {
 }
 
 /* ---------- 17. Responsive ---------- */
+@media (max-width: 1050px) {
+    .lista_problemas { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .lista_problemas { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 640px) {
     body { padding: 20px 12px 48px; }
     h1 { font-size: 1.5rem; }
@@ -397,7 +458,7 @@ body > p {
     thead th, td { padding: 8px 8px; }
     body:has(table) { overflow-x: auto; }
     img { width: 110px; height: 80px; }
-    nav, .nav { flex-direction: column; align-items: stretch; }
+    nav:not(.nav_admin), .nav { flex-direction: column; align-items: stretch; }
 }
 
 /* ---------- 18. Respeta preferencias de movimiento ---------- */
@@ -693,6 +754,12 @@ form > button[type="submit"]:hover {
     border-color: var(--burdeos-claro);
 }
 
+.formulario_decision .btn-primario {
+    background: var(--ocre);
+    border-color: var(--marron-madera);
+}
+.formulario_decision .btn-primario:hover { background: var(--ocre-claro); }
+
 /* El enlace "Cancelar" junto al botón de borrar */
 form > a {
     display: inline-block;
@@ -727,4 +794,136 @@ h1.exito {
 h1.error {
     border-bottom-color: var(--burdeos-claro);
     color: #e88b92;
+}
+
+/* Cabecera del administrador */
+.pagina_menu {
+    max-width: none;
+    padding: 0;
+}
+
+.cabecera_admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px clamp(16px, 5vw, 72px);
+    background: var(--verde-petroleo);
+    border-bottom: 3px solid var(--ocre);
+}
+
+.nav_admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 3vw, 40px);
+}
+
+.nav_admin a {
+    padding: 12px 0;
+    font: 700 clamp(1rem, 2.5vw, 1.25rem)/1.25 var(--fuente-pixel);
+    white-space: nowrap;
+}
+
+.nav_admin a[aria-disabled="true"] {
+    opacity: .65;
+    pointer-events: none;
+}
+
+.nav_admin a:hover,
+.nav_admin a:focus-visible,
+.nav_admin a[aria-current="page"] {
+    background: transparent;
+    color: var(--ocre-claro);
+    text-decoration: underline 2px;
+    text-underline-offset: 6px;
+}
+
+.cabecera_admin .logo_admin {
+    width: clamp(120px, 16vw, 168px);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    transform: none;
+}
+
+/* Bienvenida del administrador */
+.inicio_admin {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(3rem, 11vh, 8rem) 1.25rem 3rem;
+    text-align: center;
+}
+
+.inicio_admin h1 {
+    margin-bottom: .75rem;
+    padding: 0;
+    border: 0;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    color: var(--ocre-claro);
+}
+
+.inicio_admin > p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.tarjetas_admin {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin-top: clamp(2rem, 7vh, 4rem);
+}
+
+.tarjetas_admin article {
+    padding: 2rem 1.25rem;
+    background: var(--panel);
+    border: 2px solid var(--borde);
+    border-top: 4px solid var(--ocre);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-pixel);
+}
+
+.tarjetas_admin img {
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform: none;
+}
+
+.tarjetas_admin h2 {
+    font-size: 1.5rem;
+    color: var(--ocre-claro);
+}
+
+.tarjetas_admin p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+    .tarjetas_admin {
+        grid-template-columns: 1fr;
+        max-width: 26rem;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .cabecera_admin {
+        flex-direction: column-reverse;
+        gap: 4px;
+        padding: 12px 8px 6px;
+    }
+
+    .nav_admin {
+        justify-content: center;
+        column-gap: 12px;
+    }
+
+    .nav_admin a { font-size: .9375rem; }
 }

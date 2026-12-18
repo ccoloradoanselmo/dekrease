@@ -6,10 +6,11 @@
     <link rel="stylesheet" href="css/admin.css">
     <title>Document</title>
 </head>
-<body>
-    <a href="index.php?c=CDecision&m=listar">Ver decisiones</a>
-    
-    <a class="boton btn-primario" href="Vistas/formularioAnadir.php">Añadir problema</a>
+<body class="lista_problemas">
+    <header>
+        <a href="index.php?c=CDecision&m=listar">Ver decisiones</a>
+        <a class="boton btn-primario" href="Vistas/formularioAnadir.php">Añadir problema</a>
+    </header>
     <?php
 
         if($resultado->num_rows>0)

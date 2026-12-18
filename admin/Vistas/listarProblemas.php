@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/admin.css">
-    <title>Document</title>
+    <title>Problemas | Dekrease</title>
 </head>
-<body>
-    <a href="index.php?c=CDecision&m=listar">Ver decisiones</a>
-    
-    <a class="boton btn-primario" href="Vistas/formularioAnadir.php">Añadir problema</a>
+<body class="lista_problemas">
+    <header>
+        <a href="index.php">← Inicio</a>
+        <a class="boton btn-primario" href="Vistas/formularioAnadir.php">Añadir problema</a>
+    </header>
     <?php
 
         if($resultado->num_rows>0)
@@ -29,12 +30,15 @@
                         echo '</div>';
                     }
 
-                    echo '<div>';
+                    echo '<div id="problema-'.$id.'">';
                     echo '<h2>Problema '.$id.'</h2>';
-                    echo '<p>'.($fila["descripcion"]).'</p>';
+                    echo '<p>'.htmlspecialchars($fila["descripcion"]).'</p>';
 
                     //agrupo los enlaces en un p para que no me salgan al lado de las img sino encima
-                    echo '<p>';
+                    $total=$fila["totalDecisiones"];
+                    $color=$total == 0 ? 'btn-eliminar' : 'btn-primario';
+                    echo '<p class="acciones_problema">';
+                    echo '<a class="boton '.$color.'" href="index.php?c=CDecision&amp;m=listar&amp;idProblema='.$id.'">Decisiones ('.$total.')</a> ';
                     echo '<a class="boton" href="index.php?c=CProblemas&amp;m=formularioM&amp;id='.$id.'">Modificar</a> ';
                     echo '<a class="boton btn-eliminar" href="index.php?c=CProblemas&amp;m=formularioB&amp;id='.$id.'">Eliminar</a>';
                     echo '</p>';
@@ -45,7 +49,7 @@
                 //caada fila puede traer una imagen del problema que estoy mostrando
                 if($fila["imagen"]!==null)
                 {
-                    $imagen=$fila["imagen"];
+                    $imagen=htmlspecialchars($fila["imagen"]);
 
                     echo '<img src="imagenes/'.$imagen.'" alt="Imagen del problema" width="150">'; //pongo un witth pq no tengo el css stodavia
                 }

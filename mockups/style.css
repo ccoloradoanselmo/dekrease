@@ -1249,3 +1249,15 @@ main {
         padding: 0.5rem;
     }
 }
+
+/* ===== Pantalla de carga ===== */
+.pantalla_carga {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 0;
+    color: var(--crema);
+    font-size: 1.25rem;
+    image-rendering: pixelated;
+}

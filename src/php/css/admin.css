@@ -119,6 +119,24 @@ nav a:hover,
 }
 
 /* ---------- 7. Formularios y fichas del listado ---------- */
+.lista_problemas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1400px;
+    align-content: start;
+}
+
+.lista_problemas > header,
+.lista_problemas > h1 {
+    grid-column: 1 / -1;
+}
+
+.lista_problemas > div {
+    min-width: 0;
+    margin: 0;
+}
+
 form,
 body > div {
     margin: 18px 0;
@@ -389,6 +407,14 @@ body > p {
 }
 
 /* ---------- 17. Responsive ---------- */
+@media (max-width: 1050px) {
+    .lista_problemas { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .lista_problemas { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 640px) {
     body { padding: 20px 12px 48px; }
     h1 { font-size: 1.5rem; }
