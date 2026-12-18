@@ -543,6 +543,71 @@ h1.error {
     transform: none;
 }
 
+/* Bienvenida del administrador */
+.inicio_admin {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(3rem, 11vh, 8rem) 1.25rem 3rem;
+    text-align: center;
+}
+
+.inicio_admin h1 {
+    margin-bottom: .75rem;
+    padding: 0;
+    border: 0;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    color: var(--ocre-claro);
+}
+
+.inicio_admin > p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.tarjetas_admin {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin-top: clamp(2rem, 7vh, 4rem);
+}
+
+.tarjetas_admin article {
+    padding: 2rem 1.25rem;
+    background: var(--panel);
+    border: 2px solid var(--borde);
+    border-top: 4px solid var(--ocre);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-pixel);
+}
+
+.tarjetas_admin img {
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform: none;
+}
+
+.tarjetas_admin h2 {
+    font-size: 1.5rem;
+    color: var(--ocre-claro);
+}
+
+.tarjetas_admin p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+    .tarjetas_admin {
+        grid-template-columns: 1fr;
+        max-width: 26rem;
+        margin-inline: auto;
+    }
+}
+
 @media (max-width: 600px) {
     .cabecera_admin {
         flex-direction: column-reverse;
