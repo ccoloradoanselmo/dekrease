@@ -56,7 +56,7 @@ class VistaLogin {
 
             // Solo navegamos si el controlador no lanzó error.
             // (await asegura que el guardado/validación terminó antes de salir)
-            //this.irA();
+            this.irA();
 
         } catch (err) {
             // Si el backend rechazó el login (401) o hubo fallo de red,

@@ -75,7 +75,7 @@ class CProblemas extends conexion
 
     public function insertar()
     {
-        $carpeta=__DIR__."/../imagenes/"; //guardamos la ruta donde se van a guarda, ahora en local por ahora
+        $carpeta=__DIR__."/../src/js/resources/img/"; //guardamos la ruta donde se van a guarda, ahora en local por ahora
         $nombres=[];
         $resultado=false;
 
