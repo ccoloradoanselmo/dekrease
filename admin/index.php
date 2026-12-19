@@ -6,7 +6,7 @@ session_start();
 if (isset($_SESSION['admin_id']) && $_SESSION['admin_id'] === 0) {
     // Ruteo normal a controladores/vistas
     if (!isset($_GET['m'], $_GET['c']) || $_GET['m'] === '' || $_GET['c'] === '') {
-        include __DIR__.'/Vistas/inicio.php';
+        include __DIR__.'/Vistas/inicio.html';
     } else {
         $metodo = $_GET['m'];
         $controlador = $_GET['c'];

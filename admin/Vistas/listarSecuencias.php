@@ -6,7 +6,10 @@
     <link rel="stylesheet" href="./css/admin.css">
 </head>
 <body>
-
+    <header>
+        <a href="index.php">← Inicio</a>
+        <a class="boton btn-primario" href="Vistas/anadirSecuencia.php">Añadir Secuencia</a>
+    </header>
     <h1>Lista de secuencias</h1>
 
     <?php if (!empty($resultado)): ?>
@@ -40,18 +43,25 @@
 
                     <div class="acciones-secuencia">
 
-                        <form action="index.php?c=CSecuencia&m=mostrarDialogos" method="post">
+                        <form action="index.php?c=CSecuencias&m=mostrarDialogos" method="get">
+                            <input type="hidden" name="c" value="CSecuencias">
+                            <input type="hidden" name="m" value="mostrarDialogos">
                             <input type="hidden" name="idSecuencia" value="<?= $secuencia['idSecuencia'] ?>">
                             <button type="submit">Mostrar diálogos</button>
                         </form>
 
-                        <form action="index.php?c=CSecuencia&m=modificarSecuencia" method="post">
+                        <form action="index.php?c=CSecuencias&m=cargarModificar" method="get">
+                            <input type="hidden" name="c" value="CSecuencias">
+                            <input type="hidden" name="m" value="cargarModificar">
                             <input type="hidden" name="idSecuencia" value="<?= $secuencia['idSecuencia'] ?>">
                             <button type="submit">Modificar</button>
                         </form>
 
-                        <form action="index.php?c=CSecuencia&m=eliminarSecuencia" method="post">
+                        <form action="index.php" method="get">
+                            <input type="hidden" name="c" value="CSecuencias">
+                            <input type="hidden" name="m" value="cargarEliminar">
                             <input type="hidden" name="idSecuencia" value="<?= $secuencia['idSecuencia'] ?>">
+
                             <button type="submit">Eliminar</button>
                         </form>
 
