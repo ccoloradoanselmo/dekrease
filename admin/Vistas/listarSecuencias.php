@@ -43,9 +43,9 @@
 
                     <div class="acciones-secuencia">
 
-                        <form action="index.php?c=CSecuencias&m=mostrarDialogos" method="get">
-                            <input type="hidden" name="c" value="CSecuencias">
-                            <input type="hidden" name="m" value="mostrarDialogos">
+                        <form action="index.php?c=CDialogos&m=listarDialogos" method="get">
+                            <input type="hidden" name="c" value="CDialogos">
+                            <input type="hidden" name="m" value="listarDialogos">
                             <input type="hidden" name="idSecuencia" value="<?= $secuencia['idSecuencia'] ?>">
                             <button type="submit">Mostrar diálogos</button>
                         </form>

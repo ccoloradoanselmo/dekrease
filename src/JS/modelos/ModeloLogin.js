@@ -27,7 +27,7 @@ class ModeloLogin {
             credentials: 'include',
         });
         // fetch NO lanza error en 4xx/5xx → hay que comprobarlo a mano
-        console.log("Respuesta:", await res.text());
+        //console.log("Respuesta:", await res.text());
         if (!res.ok) {
             // Intentamos leer un mensaje del backend, pero si no es JSON no rompemos
             const error = await res.json().catch(() => ({}));
