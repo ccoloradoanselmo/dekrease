@@ -6,9 +6,8 @@
 
         protected $conx;
 
-        public function __construct()
+        public function __construct(?mysqli $conexion = null)
         {
-            $this->conx=new mysqli(servidor,usuario,contrasenia,bd);
+            $this->conx=$conexion ?? new mysqli(servidor,usuario,contrasenia,bd);
         }
     }
-?>

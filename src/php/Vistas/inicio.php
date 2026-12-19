@@ -7,6 +7,6 @@
 <body>
     <a href="index.php?c=CDecision&amp;m=listar">Decisiones</a>
     <a href="index.php?c=CProblemas&amp;m=listar">Problemas</a>
-    <a href="index.php?c=CPartida&amp;m=probarJornada&amp;idUsuario=1">Probar cargar jornada del usuario 1</a>
+    <a href="../js/jornada.html">Cargar jornada de la sesión actual</a>
 </body>
 </html>

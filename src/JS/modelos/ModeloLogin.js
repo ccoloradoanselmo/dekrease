@@ -4,9 +4,22 @@
 // - devuelve datos puros
 // NO toca el DOM ni decide navegación.
 class ModeloLogin {
+    async cogerId() {
+        const res = await fetch('../php/index.php?c=CUsuario&m=cogerId', { cache: 'no-store' });
+        if (res.status === 401) return null;
+        if (!res.ok) throw new Error('Error al consultar la sesión');
+        const id = await res.json();
+        return Number.isInteger(id) && id > 0 ? id : null;
+    }
+
+    async cerrarSesion() {
+        const res = await fetch('../php/index.php?c=CUsuario&m=cerrarSesion', { method: 'POST' });
+        if (!res.ok) throw new Error('No se pudo cerrar la sesión');
+    }
+
     // Hace POST /api/login con usuario y contraseña
     async login(usuario, password){
-        const res = await fetch('../php/index.php?c=CUsuario&m=ComprobarUsuario', {
+        const res = await fetch('../php/index.php?c=CUsuario&m=comprobarUsuario', {
             method: 'POST',
             // FormData → Content-Type: multipart/form-data (lo pone el navegador solo)
             body: new URLSearchParams({ usuario, password }),
@@ -28,6 +41,7 @@ class ModeloLogin {
             // Otros errores (400, 403, 500…): usamos el mensaje del backend o uno genérico
             throw new Error(error.mensaje || 'Error al iniciar sesión');
         }
+        return res.json();
     }
 }
 

@@ -1,0 +1,80 @@
+body {
+    overflow: hidden;
+    background: #100f0e;
+    color: var(--crema);
+}
+
+#comic, #girar {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-size: 1.5rem;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+#marcoComic {
+    position: absolute;
+    inset: 1.4vmin;
+    container-type: size;
+    overflow: hidden;
+    border: 0.45vmin solid var(--crema);
+    pointer-events: none;
+}
+
+/* El zoom se recorta dentro del encuadre inicial, sin mover los márgenes. */
+#vinetas {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(100%, calc(100cqh * 1672 / 941));
+    height: min(100%, calc(100cqw * 941 / 1672));
+    overflow: hidden;
+}
+
+#vinetas img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: auto;
+    will-change: transform, opacity;
+    transform-origin: center center;
+    animation:
+        fundido .5s ease both,
+        acercar 14s linear .5s both;
+}
+
+#estado, #reintentar { position: relative; }
+#reintentar[hidden] { display: none; }
+#dialog_box {
+    text-align: left;
+    bottom: 4dvh;
+    min-height: min(11.25rem, 32dvh);
+    padding: min(1.25rem, 3dvh) 3vw min(2.2rem, 6dvh);
+    animation: entrada .3s ease-out;
+    transition: opacity .18s ease;
+}
+
+#dialog_name { font-size: clamp(1rem, 4dvh, 1.375rem); margin-bottom: 1dvh; }
+#dialog_text { font-size: clamp(.95rem, 4.5dvh, 1.625rem); line-height: 1.35; }
+#dialog_next { bottom: .5dvh; font-size: min(2rem, 5dvh); pointer-events: none; }
+
+@keyframes entrada {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+}
+@keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
+@keyframes acercar {
+    from { transform: scale(1); }
+    to { transform: scale(1.025); }
+}
+
+#girar { display: none; }
+@media (orientation: portrait) {
+    #comic { visibility: hidden; }
+    #comic * { animation-play-state: paused; }
+    #girar { display: grid; }
+}

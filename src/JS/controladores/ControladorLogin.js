@@ -6,7 +6,7 @@
 // NO toca el DOM.
 class ControladorLogin {
     // Recibe el modelo y una URL por defecto (si el backend no devuelve una)
-    constructor(modelo, urlDestino = '/panel.html'){
+    constructor(modelo, urlDestino = './index.html'){
         this.modelo = modelo;
         this.urlDestino = urlDestino;
     }

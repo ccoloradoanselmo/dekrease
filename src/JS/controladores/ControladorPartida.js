@@ -1,35 +1,41 @@
-export default class ControladorPartida
-{
-    constructor(modelo)
-    {
-        this.modelo=modelo;
+export default class ControladorPartida {
+    constructor(modelo) {
+        this.modelo = modelo;
     }
 
-    async cargarPartida()
-    {
-        const partida=await this.modelo.cargarPartida();
-        const jornada=Number(partida?.jornadaActual);
-
-        if(!Number.isInteger(jornada) || jornada<1)
-        {
-            throw new Error("La partida no tiene una jornada válida.");
-        }
-
-        return partida;
+    prepararJornada() {
+        return this.modelo.cargarEstado('cargarJornada');
     }
 
-    async consultarDecision(problema)
-    {
-        const partida=await this.cargarPartida();
-        return partida.decisiones?.[partida.jornadaActual]?.[problema] ?? "";
+    cargarDespacho() {
+        return this.modelo.cargarEstado('estadoActual');
     }
 
-    async firmarDecision(problema,decision)
-    {
-        const partida=await this.cargarPartida();
-        partida.decisiones ??= {};
-        partida.decisiones[partida.jornadaActual] ??= {};
-        partida.decisiones[partida.jornadaActual][problema]=decision;
-        this.modelo.guardarPartida(partida);
+    async cargarSecuencia() {
+        const estado = await this.modelo.cargarEstado('cogerSecuencia');
+        if (estado.estado !== 'secuencia') return estado;
+        if (!estado.dialogos.length) throw new Error('Secuencia vacía');
+        estado.escenas = estado.dialogos.map(fila => ({
+            personaje: fila.personaje,
+            dialogo: fila.textoDialogo,
+            imagen: './resources/img/' + fila.imagen
+        }));
+        return estado;
+    }
+
+    consultarDecision(idProblema) {
+        return this.modelo.consultarDecision(idProblema);
+    }
+
+    firmarDecision(idDecision) {
+        return this.modelo.enviar('firmarDecision', { idDecision });
+    }
+
+    entregarProblema(idProblema) {
+        return this.modelo.enviar('entregarProblema', { idProblema });
+    }
+
+    terminarSecuencia() {
+        return this.modelo.enviar('terminarSecuencia');
     }
 }

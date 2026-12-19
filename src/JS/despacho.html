@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./app.js"></script>
+    <!-- <script type="module" src="./vistas/VistaNavegacion.js"></script> -->
 </head>
 <body>
     <button id="btn_config" class="btn_config_icon" type="button"
@@ -18,16 +19,15 @@
         <img id="fondoMesa" src="resources/img/fondoDespacho.gif"
             alt="" draggable="false">
 
+        <div id="entrega" hidden>
+            <span aria-live="polite">↑ Entregar expediente · <b>0/3</b></span>
+        </div>
         <button id="papelContexto" class="papel" type="button" aria-haspopup="dialog">
-            <img src="resources/img/infografia_vivienda_extremadura.png"
-                alt="Infografía de vivienda. Los habitantes se quejan de los altos precios de los alquileres."
-                draggable="false">
+            <img alt="Documento de contexto" draggable="false">
         </button>
 
         <button id="papelGrafica" class="papel" type="button" aria-haspopup="dialog">
-            <img src="resources/img/grafica_vivienda_extremadura.png"
-                alt="Gráfica de vivienda en Extremadura. De 40 en 2025 a 100 en 2026."
-                draggable="false">
+            <img alt="Segundo documento" draggable="false">
         </button>
 
         <button id="sobre" type="button" aria-haspopup="dialog">
@@ -121,30 +121,25 @@
         <button type="button" aria-label="Volver a la mesa"><img alt=""></button>
     </dialog>
 
-    <!-- Problema provisional de vivienda -->
+    <dialog id="avisoDespacho">
+        <p></p>
+        <a href="./jornada.html">Volver a cargar la jornada</a>
+    </dialog>
     <dialog id="capaDecisiones" aria-labelledby="tituloResolucion">
-        <form id="hojaDecisiones" data-problema="vivienda">
+        <form id="hojaDecisiones">
             <section id="resolucion">
                 <header>
                     <h2>Junta de Extremadura</h2>
                     <img src="resources/img/Escudo_de_Extremadura.webp" alt="">
                 </header>
                 <h3 id="tituloResolucion">Resolución</h3>
-                <p>Doce familias pueden perder su vivienda este mes. El ayuntamiento solo tiene presupuesto para una medida.</p>
+                <p id="descripcionProblema"></p>
                 <p id="medidaElegida" aria-live="polite"></p>
                 <button id="firmar" type="submit" disabled>Firmar</button>
             </section>
 
             <section id="medidas" aria-labelledby="preguntaMedidas">
                 <h3 id="preguntaMedidas">¿Qué medidas vas a tomar?</h3>
-                <label><input type="radio" name="decision" value="alquiler" required>
-                    Conceder ayudas al alquiler</label>
-                <label><input type="radio" name="decision" value="alojamiento">
-                    Ofrecer alojamiento temporal</label>
-                <label><input type="radio" name="decision" value="mediacion">
-                    Mediar con los propietarios</label>
-                <label><input type="radio" name="decision" value="rehabilitacion">
-                    Rehabilitar pisos municipales</label>
             </section>
             <button id="cerrarHoja" type="button">← Volver a la mesa</button>
         </form>

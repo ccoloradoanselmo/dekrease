@@ -534,6 +534,10 @@ main {
 }
 
 /* ===== Cómo jugar ===== */
+#how_to_play_overlay {
+    display: flex;
+}
+
 .explicacion-panel {
     width: min(100%, 64rem);
     font-size: 1.125rem;
