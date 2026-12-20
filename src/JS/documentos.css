@@ -24,6 +24,7 @@
     background: transparent;
 }
 
+/* Ajustamos la hoja para que se pueda leer al abrirla */
 #lectorPapel img {
     display: block;
     width: auto;
@@ -39,6 +40,7 @@
     color: var(--crema);
 }
 
+/* Separamos el documento que se firma de las medidas disponibles */
 #hojaDecisiones {
     display: grid;
     grid-template-columns: 46fr 54fr;
@@ -158,6 +160,7 @@
 #cerrarHoja.continuar { background: var(--rojo-burdeos); }
 #cerrarHoja.continuar:hover { background: var(--rojo-burdeos-brillo); }
 
+/* En pantallas estrechas colocamos las medidas debajo del documento */
 @media (max-width: 46rem) {
     #hojaDecisiones { grid-template-columns: 1fr; gap: 1rem; }
     #resolucion { gap: 0.5rem; padding: 1rem; }

@@ -1,4 +1,5 @@
 /* ===== Tabletas en horizontal ===== */
+/* Reducimos el espacio entre controles para aprovechar la altura de la pantalla */
 @media (orientation: landscape) and (48rem <= width <= 86rem) and (30rem <= height <= 40.625rem) {
     .config-panel,
     #final_result {

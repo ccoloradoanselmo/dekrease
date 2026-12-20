@@ -1,4 +1,5 @@
 /* ===== Variables de color ===== */
+/* Estos colores se comparten para mantener el mismo aspecto en todas las pantallas */
 :root {
     --verde-petroleo: #142E2C;
     --verde-petroleo-brillo: #1a3d39;
@@ -37,6 +38,7 @@ body {
     cursor: url("resources/img/Cursor_pixelado.png") 16 16, auto;
 }
 
+/* El cursor cambia mientras hacemos clic */
 :active, :active *, dialog:active::backdrop {
     cursor: url("resources/img/clic_enzacendido.png") 16 16, auto;
 }

@@ -2,8 +2,9 @@ import { limpiarJornada } from '../modelos/ModeloPartida.js';
 
 // Esta vista recoge los datos del jugador y muestra la respuesta que recibe del controlador.
 class VistaLogin {
-    constructor(controlador){
+    constructor(controlador, registro = false){
         this.controlador = controlador;
+        this.registro = registro;
     }
 
     async init(){
@@ -12,15 +13,11 @@ class VistaLogin {
         this.inputUsuario  = document.getElementById('login_username');
         this.inputPassword = document.getElementById('login_password');
         this.btnSubmit     = document.getElementById('btn_login_submit');
-        this.signupLink    = document.getElementById('login_signup_link');
 
         if (!this.form || !this.btnSubmit) {
             console.error('No existe #login_form o #btn_login_submit');
             return;
         }
-
-        // El botón es de tipo button. Al pulsarlo llamamos directamente al mismo método que usa el formulario.
-        this.btnSubmit.addEventListener('click', () => this.onSubmit());
 
         // Si el navegador envía el formulario, evitamos que recargue la página y borre lo que se ha escrito.
         this.form.addEventListener('submit', (e) => {
@@ -30,6 +27,8 @@ class VistaLogin {
     }
 
     async onSubmit(){
+        // Evitamos enviar dos veces los mismos datos si el jugador pulsa varias veces
+        if (this.btnSubmit.disabled) return;
         // Un nuevo intento empieza sin el aviso anterior y con el botón bloqueado para evitar otro clic.
         this.limpiarError();
 
@@ -40,6 +39,11 @@ class VistaLogin {
 
         try {
             // Esperamos la respuesta antes de cambiar de pantalla. Si algo falla, el jugador puede corregir sus datos aquí.
+            // Al crear una cuenta volvemos al acceso sin iniciar la partida
+            if (this.registro) {
+                this.irA(await this.controlador.registrarUsuario(datos));
+                return;
+            }
             const redirectUrl = await this.controlador.iniciarSesion(datos);
 
             // La pestaña puede conservar datos de otra cuenta. Los quitamos antes de entrar al menú.
@@ -80,10 +84,15 @@ class VistaLogin {
         this.errorBox.hidden = true;
     }
 
+    // El texto del mismo formulario cambia al entrar o al crear una cuenta
     deshabilitarBoton(estado){
         // El texto del botón indica si todavía estamos esperando una respuesta.
         this.btnSubmit.disabled = estado;
-        this.btnSubmit.textContent = estado ? 'Entrando…' : 'Iniciar sesión';
+        if (this.registro) {
+            this.btnSubmit.textContent = estado ? 'Registrando…' : 'Registrarse';
+        } else {
+            this.btnSubmit.textContent = estado ? 'Entrando…' : 'Iniciar sesión';
+        }
     }
 
     irA(url){

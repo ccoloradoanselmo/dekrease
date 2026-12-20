@@ -5,6 +5,7 @@ export default class VistaJornada
         this.controlador=controlador;
     }
 
+    // Anunciamos la jornada antes de llevar al jugador a su mesa
     async iniciar(carga)
     {
         let titulo=document.getElementById("tituloJornada");

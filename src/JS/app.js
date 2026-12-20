@@ -21,11 +21,15 @@ const path = window.location.pathname;
 const fileName = path.split('/').pop() || 'index.html';
 
 const modeloLogin = new ModeloLogin();
+// Preparamos solo la pantalla que ha abierto el jugador
 if (fileName === 'index.html') {
     new VistaInicio().init(modeloLogin, new VistaAjuste());
-} else if (fileName === 'login.html') {
-    await new VistaLogin(new ControladorLogin(modeloLogin)).init();
+} else if (fileName === 'login.html' || fileName === 'registro.html') {
+    // Usamos el mismo formulario para crear una cuenta y para entrar
+    const registro = fileName === 'registro.html';
+    await new VistaLogin(new ControladorLogin(modeloLogin), registro).init();
 } else {
+    // Mientras llega la partida mostramos un aviso si la espera se alarga
     const carga = new VistaCarga();
     carga.programar(fileName === 'jornada.html' && !new URLSearchParams(location.search).has('continuar'));
     try {
@@ -39,18 +43,22 @@ if (fileName === 'index.html') {
 }
 
 async function iniciarJuego(carga) {
+    // Comprobamos la cuenta activa antes de recuperar una partida
     const idUsuario = await modeloLogin.cogerId();
+    // Al cambiar de cuenta quitamos las referencias a la partida anterior del navegador
     if (idUsuario === null || sessionStorage.getItem('usuarioJornada') !== String(idUsuario)) {
         limpiarJornada();
     }
     if (idUsuario !== null) sessionStorage.setItem('usuarioJornada', String(idUsuario));
 
+    // Para entrar en una partida primero hay que identificarse
     if (idUsuario === null && ['jornada.html', 'secuencia.html', 'despacho.html', 'final.html'].includes(fileName)) {
         window.location.replace('./login.html');
         return;
     }
     new VistaAjuste().init(idUsuario);
 
+    // Cada pantalla recibe las herramientas que necesita para funcionar
     switch (fileName) {
         case 'final.html':
             let final = new VistaFinal(new ControladorFinal(new ModeloFinal()));

@@ -25,6 +25,7 @@ export default class VistaInicio {
                         return;
                     }
 
+                    // Cada uno de estos botones abre una parte distinta del juego
                     if (boton.id === 'btn_home_start') window.location.href = './jornada.html';
                     if (boton.id === 'btn_home_context') ayuda.showModal();
                     if (boton.id === 'btn_home_settings') {

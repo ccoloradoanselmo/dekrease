@@ -1,4 +1,5 @@
 /* Pantalla de carga compartida */
+/* El aviso ocupa toda la pantalla y mantiene el dibujo centrado durante la espera */
 .pantalla_carga[open] {
     position: fixed;
     inset: 0;
@@ -20,6 +21,7 @@
     overscroll-behavior: contain;
 }
 
+/* Limitamos el espacio del dibujo para que quepa incluso si hay poco espacio */
 .pantalla_carga img {
     max-width: 90vw;
     max-height: 36vh;

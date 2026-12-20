@@ -10,6 +10,7 @@
         radial-gradient(ellipse at center, var(--verde-petroleo), #0c201e 80%);
 }
 
+/* El acceso y el registro comparten la misma zona para el logo y el formulario */
 #login_layout {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -71,6 +72,7 @@
     background: var(--rojo-burdeos-brillo);
 }
 
+/* Resaltamos el campo o control elegido al avanzar con el teclado */
 #login_form :focus-visible {
     outline: 0.125rem solid var(--dorado-ocre);
     outline-offset: 0.125rem;

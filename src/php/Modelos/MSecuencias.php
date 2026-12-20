@@ -3,6 +3,7 @@ require_once __DIR__.'/conexion.php';
 
 class MSecuencias extends conexion
 {
+    // Ordenamos las frases con sus ilustraciones para contar la historia en el orden previsto
     public function cogerSecuencia($idSecuencia)
     {
         $stmt = $this->conx->prepare('SELECT d.textoDialogo, d.personaje, d.orden, i.imagen
@@ -13,6 +14,7 @@ class MSecuencias extends conexion
         return $stmt->get_result();
     }
 
+    // Damos prioridad a las escenas ligadas a las decisiones del jugador y sorteamos los empates
     public function cogerIdSecuencia($jornada, $puntos, $idPartida)
     {
         // Sin requisitos o con al menos una decisión coincidente de esta partida.

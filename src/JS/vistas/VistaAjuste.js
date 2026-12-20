@@ -21,6 +21,7 @@ class VistaAjuste {
         else panel.style.display = 'flex';
     }
 
+    // Cada jugador conserva sus propios ajustes aunque comparta el navegador
     crearConfig(idUsuario) {
 
 

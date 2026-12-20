@@ -25,6 +25,7 @@
                 <div id="login_divider" class="config-divider" aria-hidden="true"></div>
             </header>
 
+            <!-- Datos de acceso para entrar con una cuenta existente -->
             <form id="login_form">
                 <label for="login_username">Usuario</label>
                 <input id="login_username" type="text" autocomplete="username">
@@ -32,10 +33,11 @@
                 <label for="login_password">Contraseña</label>
                 <input id="login_password" type="password" autocomplete="current-password">
 
-                <button id="btn_login_submit" class="btn_config" type="button">Iniciar sesión</button>
+                <button id="btn_login_submit" class="btn_config" type="submit">Iniciar sesión</button>
             </form>
 
-            <p id="login_signup">¿No tienes cuenta? <a id="login_signup_link" role="link" aria-disabled="true">Regístrate</a></p>
+            <!-- Acceso al registro para quien juega por primera vez -->
+            <p id="login_signup">¿No tienes cuenta? <a id="login_signup_link" href="./registro.html">Regístrate</a></p>
         </section>
     </main>
     <script type="module" src="./app.js"></script>

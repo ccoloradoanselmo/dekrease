@@ -61,6 +61,7 @@ class MDecision extends conexion
 
     */
     // Obtener una decisión concreta
+    // Consultamos el expediente y los puntos de la medida elegida
     public function obtenerDecision($idDecision)
     {
         $idDecision = (int) $idDecision;
@@ -72,6 +73,7 @@ class MDecision extends conexion
     }
 
     // Obtener las decisiones de un problema
+    // Buscamos las opciones que puede elegir el jugador al abrir el sobre
     public function obtenerDecisionesProblema($idProblema)
     {
         $idProblema = (int) $idProblema;
@@ -97,6 +99,7 @@ class MDecision extends conexion
     }
 
     // Obtener las decisiones tomadas en una partida
+    // Contamos con las firmas guardadas para recuperar el progreso de la partida
     public function obtenerDecisionesPartida($idPartida)
     {
         $idPartida = (int) $idPartida;

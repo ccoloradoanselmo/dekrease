@@ -3,6 +3,7 @@ body {
     background: #142e2c;
 }
 
+/* El video cubre la pantalla aunque haya que recortar los bordes */
 #videoJornada {
     display: block;
     width: 100%;

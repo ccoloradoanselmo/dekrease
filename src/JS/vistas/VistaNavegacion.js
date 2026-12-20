@@ -1,5 +1,6 @@
 // Estas medidas solo se activan al crear una instancia de la vista. La llamada del final está comentada.
 class VistaNavegacion {
+    // Preparamos los avisos y controles para evitar que el jugador salga por accidente
     constructor() {
         this.evitarRecarga();
         this.evitarRetroceso();

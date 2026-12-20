@@ -1,3 +1,4 @@
+// Esperamos medio segundo antes del aviso habitual y lo mantenemos al menos dos segundos si aparece
 const DURACION_MINIMA = 2000;
 const UMBRAL_CARGA = 500;
 

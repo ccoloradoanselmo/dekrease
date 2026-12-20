@@ -31,6 +31,7 @@
     background: transparent;
 }
 
+/* Las dos ilustraciones se leen una al lado de la otra */
 .explicacion-imagenes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -47,6 +48,7 @@
     border: 0.125rem solid var(--dorado-ocre);
 }
 
+/* Si falta espacio colocamos las ilustraciones una debajo de la otra */
 @media (max-width: 48rem) {
     .explicacion-imagenes {
         grid-template-columns: 1fr;

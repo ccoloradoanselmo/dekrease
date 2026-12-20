@@ -37,10 +37,12 @@
     padding: 0.25rem 0.5rem;
 }
 
+/* Alternamos el fondo de las filas para seguir cada nombre hasta sus puntos */
 .ranking-table tbody tr:nth-child(odd) {
     background: var(--verde-petroleo);
 }
 
+/* Destacamos al jugador que encabeza la lista */
 .ranking-table tbody tr:first-child {
     color: var(--dorado-ocre);
 }

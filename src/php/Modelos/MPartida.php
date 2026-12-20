@@ -9,9 +9,11 @@ class MPartida extends conexion
     {
         $modelo = new MDecision($this->conx);
         $decision = $modelo->obtenerDecision($idDecision);
+        // La medida elegida debe pertenecer al expediente de la mesa
         if (!$decision || $decision['idProblema'] != $problema) {
             throw new DomainException('Decisión ajena al expediente activo.');
         }
+        // Una firma repetida no puede cambiar la medida ni sumar puntos otra vez
         if ($previa) {
             if ($previa != $idDecision) throw new DomainException('Ya existe una firma.');
             return;
@@ -34,8 +36,10 @@ class MPartida extends conexion
         return $this->conx->insert_id;
     }
 
+    // Mostramos hasta diez jugadores con su mejor partida terminada
     public function obtenerRanking()
     {
+        // En caso de empate va primero la cuenta con el identificador menor
         $sql = "SELECT u.nombre, MAX(p.puntos) AS puntos
                 FROM partidas p
                 JOIN usuarios u ON p.idUsuario = u.idUsuario
@@ -66,6 +70,7 @@ class MPartida extends conexion
     {
         $idUsuario = (int) $idUsuario;
 
+        // Las cinco primeras jornadas corresponden a partidas en curso
         $sql = "SELECT * FROM partidas
                 WHERE idUsuario = $idUsuario
                 AND jornadaActual <= 5
@@ -82,6 +87,7 @@ class MPartida extends conexion
         $idUsuario = (int) $idUsuario;
         $idPartida = (int) $idPartida;
 
+        // Al pasar de la quinta jornada a la sexta la partida queda cerrada
         $sql = "UPDATE partidas
                 SET jornadaActual = jornadaActual + 1
                 WHERE idPartida = $idPartida AND idUsuario = $idUsuario

@@ -33,6 +33,7 @@ dialog#config-overlay {
     max-height: calc(100dvh - 2.5rem);
 }
 
+/* La mesa ocupa la pantalla y sirve de referencia para colocar los documentos */
 #despacho {
     position: fixed;
     inset: 0;
@@ -64,6 +65,7 @@ dialog#config-overlay {
     filter: drop-shadow(6px 7px 0 rgb(0 0 0 / 40%));
 }
 
+/* Recuadro que recibe los papeles y el sobre */
 #entrega {
     position: absolute;
     right: 4%;
@@ -124,6 +126,7 @@ dialog#config-overlay {
     filter: drop-shadow(6px 7px 0 rgb(0 0 0 / 50%)) drop-shadow(0 0 10px var(--dorado-ocre-brillo));
 }
 
+/* Las motas que aparecen al caer los papeles dejan pasar los clics */
 .polvo {
     position: absolute;
     background-color: #EDE0BB;

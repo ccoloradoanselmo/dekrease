@@ -25,9 +25,11 @@
         <img id="fondoMesa" src="resources/img/fondoDespacho.gif"
             alt="" draggable="false">
 
+        <!-- Zona donde se dejan los dos papeles y el sobre tras firmar -->
         <div id="entrega" hidden>
             <span aria-live="polite">↑ Entregar expediente · <b>0/3</b></span>
         </div>
+        <!-- Documentos que el jugador puede mover y consultar -->
         <button id="papelContexto" class="papel" type="button" aria-haspopup="dialog">
             <img alt="Documento de contexto" draggable="false">
         </button>
@@ -43,6 +45,7 @@
 
     </main>
 
+    <!-- Ajustes disponibles sin abandonar la mesa -->
     <dialog id="config-overlay" class="config-panel" aria-labelledby="tituloAjustes">
         <header class="config-header">
             <span class="config-icon">⚙️</span>
@@ -123,6 +126,7 @@
         </footer>
     </dialog>
 
+    <!-- Vista ampliada del documento elegido -->
     <dialog id="lectorPapel" aria-label="Documento ampliado">
         <button type="button" aria-label="Volver a la mesa"><img alt=""></button>
     </dialog>
@@ -131,6 +135,7 @@
         <p></p>
         <a href="./jornada.html">Volver a cargar la jornada</a>
     </dialog>
+    <!-- Hoja donde el jugador elige una medida y confirma su firma -->
     <dialog id="capaDecisiones" aria-labelledby="tituloResolucion">
         <form id="hojaDecisiones">
             <section id="resolucion">

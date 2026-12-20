@@ -11,6 +11,15 @@ class ControladorLogin {
         this.urlDestino = urlDestino;
     }
 
+    // Al crear la cuenta volvemos al formulario de acceso para que el jugador entre con sus datos
+    async registrarUsuario(datos) {
+        if (!datos.usuario || !datos.password) {
+            throw new Error('Usuario y contraseña son obligatorios');
+        }
+        await this.modelo.registrar(datos.usuario, datos.password);
+        return './login.html';
+    }
+
     // Devuelve la URL a la que hay que navegar (o lanza error si falla)
     async iniciarSesion(datos){
         // Validación mínima de negocio: campos obligatorios.

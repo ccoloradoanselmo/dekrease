@@ -26,6 +26,7 @@ export default class VistaFinal {
         await imagen.decode().catch(() => { imagen.hidden = true; });
     }
 
+    // El puesto depende del orden de la lista que recibimos
     mostrarRanking(fin) {
         const tabla = document.getElementById('ranking_entries');
         tabla.replaceChildren();
@@ -37,6 +38,7 @@ export default class VistaFinal {
             fila.insertCell().textContent = jugador.puntos;
         });
 
+        // La fila personal muestra los puntos de esta partida aunque el jugador tenga un mejor resultado
         document.getElementById('player_name').textContent = fin.nombre;
         document.getElementById('player_score').textContent = fin.puntos;
     }

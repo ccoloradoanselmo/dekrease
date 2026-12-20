@@ -10,6 +10,7 @@
     place-items: center;
 }
 
+/* El anuncio empieza oculto y se hace visible al entrar en la pantalla */
 #tituloJornada {
     font-family: "Pixelify Sans", monospace;
     font-size: min(10vw, 80px);

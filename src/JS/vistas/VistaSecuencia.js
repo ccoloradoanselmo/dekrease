@@ -14,6 +14,7 @@ export default class VistaSecuencia {
         this.fase = "cargando";
     }
 
+    // Recuperamos la escena pendiente antes de mostrar la primera imagen
     async iniciar(carga) {
         // Buscamos los ajustes de esta cuenta en el navegador. Si falta alguno, usamos el valor 100.
         const cookies = Object.fromEntries(document.cookie.split("; ").map(c => c.split("=")));
@@ -170,6 +171,7 @@ export default class VistaSecuencia {
     }
 
     async avanzar() {
+        // En vertical esperamos a que el jugador gire la pantalla para seguir leyendo
         if (this.vertical.matches) return;
         // Algunos navegadores esperan al primer toque del jugador para permitir el sonido.
         if (this.audio?.state === "suspended") this.audio.resume();

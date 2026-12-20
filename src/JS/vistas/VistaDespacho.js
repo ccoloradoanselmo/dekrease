@@ -27,6 +27,7 @@ export default class VistaDespacho {
         });
     }
 
+    // Al abrir el despacho recuperamos los expedientes que quedan por resolver
     async iniciar(carga) {
         let despacho = document.getElementById("despacho");
         let objetos = despacho.querySelectorAll(".papel, #sobre");
@@ -142,6 +143,7 @@ export default class VistaDespacho {
         }
     }
 
+    // El sobre permite elegir una medida y firmarla antes de entregar los papeles
     prepararSobre() {
         let sobre = document.getElementById("sobre");
         let imagen = document.getElementById("imagenSobre");
@@ -299,6 +301,7 @@ export default class VistaDespacho {
         elemento.style.top = (z.offsetTop + (z.offsetHeight - elemento.offsetHeight) / 2 + margen) + "px";
     }
 
+    // Tras la entrega comprobamos si queda otro expediente o toca ver la historia
     async avanzar() {
         this.zona.hidden = true;
         // Hacemos que los tres objetos salgan juntos y esperamos a que desaparezcan antes de reutilizarlos.

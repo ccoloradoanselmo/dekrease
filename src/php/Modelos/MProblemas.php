@@ -156,6 +156,7 @@ class problemas extends conexion
     }*/
 
     /*Funcion par acoger las imagenes de un prpblema (si tiene dos filas en la tabla probelams_imagenes se cogen ahi) */
+    // Recuperamos las ilustraciones que se muestran en los papeles de la mesa
     public function obtenerImagenes($id)
     {
         $consulta=$this->conx->prepare("SELECT imagen FROM problemas_imagenes WHERE idProblema=?"); 
@@ -173,6 +174,7 @@ class problemas extends conexion
         return $nombres;
     }
 
+    // Buscamos expedientes que el jugador no haya resuelto en esta partida
     public function obtenerProblemasDisponibles($idPartida)
     {
         $idPartida = (int) $idPartida;

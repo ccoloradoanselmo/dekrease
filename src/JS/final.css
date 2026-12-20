@@ -13,6 +13,7 @@
     padding: clamp(0.75rem, 3vw, 2rem) 1rem;
 }
 
+/* El desenlace y la tabla de puntos comparten la pantalla */
 #final_layout {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -21,6 +22,7 @@
     overflow-wrap: anywhere;
 }
 
+/* Si falta espacio la tabla pasa debajo de la historia */
 @media (max-width: 48rem) {
     #final_layout {
         grid-template-columns: minmax(0, 1fr);
@@ -71,6 +73,7 @@
 }
 
 /* ===== Movimiento reducido ===== */
+/* Ocultamos el fondo animado si el jugador prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
     #final_screen .bg-video {
         display: none;

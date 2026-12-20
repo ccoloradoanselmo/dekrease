@@ -26,6 +26,7 @@
     transform: translateY(0.125rem);
 }
 
+/* El control de inicio de partida ocupa el primer lugar bajo el logo */
 #btn_home_start {
     top: 20rem;
     background: var(--rojo-burdeos);

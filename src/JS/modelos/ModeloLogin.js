@@ -4,6 +4,19 @@
 // - devuelve datos puros
 // NO toca el DOM ni decide navegación.
 class ModeloLogin {
+    // Enviamos los datos de la cuenta nueva y esperamos que se confirme el alta
+    async registrar(nombre, password) {
+        const res = await fetch('../php/index.php?c=CUsuario&m=guardarUsuario', {
+            method: 'POST',
+            body: new URLSearchParams({ nombre, password })
+        });
+        const datos = await res.json().catch(() => null);
+        if (!res.ok || datos?.registrado !== true) {
+            throw new Error(datos?.mensaje || 'No se pudo completar el registro');
+        }
+    }
+
+    // Averiguamos si alguien sigue conectado en este navegador
     async cogerId() {
         const res = await fetch('../php/index.php?c=CUsuario&m=cogerId', { cache: 'no-store' });
         if (res.status === 401) return null;
@@ -12,6 +25,7 @@ class ModeloLogin {
         return Number.isInteger(id) && id > 0 ? id : null;
     }
 
+    // Pedimos al servidor que cierre el acceso de la cuenta actual
     async cerrarSesion() {
         const res = await fetch('../php/index.php?c=CUsuario&m=cerrarSesion', { method: 'POST' });
         if (!res.ok) throw new Error('No se pudo cerrar la sesión');

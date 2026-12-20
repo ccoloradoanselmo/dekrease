@@ -28,6 +28,7 @@
     color: var(--crema);
 }
 
+/* La flecha avisa al jugador de que puede pasar a la frase siguiente */
 #dialog_next {
     position: absolute;
     bottom: 0.75rem;

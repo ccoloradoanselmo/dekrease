@@ -45,6 +45,7 @@
     background: var(--dorado-ocre);
 }
 
+/* Un adorno marca el centro de la raya bajo el encabezado */
 .config-divider::after {
     content: "";
     position: absolute;
@@ -128,6 +129,7 @@
     box-shadow: inset 0 -0.1875rem 0 rgba(0, 0, 0, 0.25);
 }
 
+/* El mando que se arrastra necesita reglas distintas en cada navegador */
 .setting-content input[type="range"]::-webkit-slider-thumb {
     appearance: none;
     -webkit-appearance: none;

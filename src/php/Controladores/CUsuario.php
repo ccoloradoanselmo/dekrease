@@ -55,7 +55,6 @@ class CUsuario
             return ['mensaje' => 'No se pudo registrar el usuario. Es posible que el nombre ya exista.'];
         }
 
-        header('Location: login.html');
-        exit;
+        return ['registrado' => true];
     }
 }
