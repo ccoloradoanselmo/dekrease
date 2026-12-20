@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="css/admin.css">
     <title>Problemas | Dekrease</title>
 </head>
-<body class="lista_problemas">
+<body class="lista_tarjetas lista_problemas">
     <header>
         <a href="index.php">← Inicio</a>
         <a class="boton btn-primario" href="Vistas/formularioAnadir.php">Añadir problema</a>
@@ -37,7 +37,7 @@
                     //agrupo los enlaces en un p para que no me salgan al lado de las img sino encima
                     $total=$fila["totalDecisiones"];
                     $color=$total == 0 ? 'btn-eliminar' : 'btn-primario';
-                    echo '<p class="acciones_problema">';
+                    echo '<p class="acciones_tarjeta">';
                     echo '<a class="boton '.$color.'" href="index.php?c=CDecision&amp;m=listar&amp;idProblema='.$id.'">Decisiones ('.$total.')</a> ';
                     echo '<a class="boton" href="index.php?c=CProblemas&amp;m=formularioM&amp;id='.$id.'">Modificar</a> ';
                     echo '<a class="boton btn-eliminar" href="index.php?c=CProblemas&amp;m=formularioB&amp;id='.$id.'">Eliminar</a>';

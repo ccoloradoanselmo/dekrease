@@ -26,7 +26,10 @@ class MSecuencias extends conexion{
     }
 
     function listarSecuencias(){
-        $sql="SELECT * FROM secuencias";
+        $sql="SELECT s.*,
+                     (SELECT COUNT(*) FROM dialogos d WHERE d.idSecuencia = s.idSecuencia) AS totalDialogos
+              FROM secuencias s
+              ORDER BY s.jornada, s.idSecuencia";
         return $this->conx->query($sql);
     }
 
