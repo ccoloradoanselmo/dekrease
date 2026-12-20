@@ -1,0 +1,34 @@
+/* ===== Estilos compartidos ===== */
+/* El video queda al fondo para que los controles sigan delante */
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.btn_home,
+.btn_config,
+.btn_ranking {
+    font-family: inherit;
+    color: var(--crema);
+    border: 0.1875rem solid var(--marron-madera);
+}
+
+.config-overlay,
+#config-overlay::backdrop,
+#final_overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85));
+}
+
+/* Los ajustes y la tabla de puntos comparten el mismo marco */
+.config-panel,
+.ranking-box {
+    background: linear-gradient(var(--verde-petroleo-brillo), var(--verde-petroleo));
+    color: var(--crema);
+    border: 0.25rem solid var(--marron-madera);
+    box-shadow: 0 0 0 0.1875rem #101c1b, inset 0 0 0 0.125rem var(--dorado-ocre), 0.5rem 0.5rem 0 rgba(0, 0, 0, 0.5);
+}
+

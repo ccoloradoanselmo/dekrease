@@ -1,0 +1,84 @@
+/* ===== Pantalla de inicio ===== */
+#img_logo {
+    position: absolute;
+    top: 10rem;
+    left: 2.5rem;
+    width: min(28.125rem, 90%);
+    height: auto;
+}
+
+/* Botones de inicio */
+.btn_home {
+    position: absolute;
+    left: 6.625rem;
+    width: 20rem;
+    height: 3.75rem;
+    font-size: 1.25rem;
+    background: var(--verde-apagado);
+    transition: transform 0.08s;
+}
+
+.btn_home:hover {
+    transform: translateY(-0.25rem);
+}
+
+.btn_home:active {
+    transform: translateY(0.125rem);
+}
+
+/* El control de inicio de partida ocupa el primer lugar bajo el logo */
+#btn_home_start {
+    top: 20rem;
+    background: var(--rojo-burdeos);
+}
+
+#btn_home_start:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+
+#btn_home_context {
+    top: 24.375rem;
+}
+
+#btn_home_settings {
+    top: 28.75rem;
+}
+
+#btn_home_logout {
+    top: 33.125rem;
+}
+
+#btn_home_logout:hover,
+#btn_home_settings:hover {
+    background: var(--verde-apagado-brillo);
+}
+
+/* Menú de inicio en tabletas de poca altura */
+@media (orientation: landscape) and (48rem <= width <= 86rem) and (30rem <= height <= 38rem) {
+    #img_logo {
+        top: 5%;
+        max-height: 27%;
+        object-fit: contain;
+    }
+
+    .btn_home {
+        height: min(3.75rem, 13%);
+    }
+
+    #btn_home_start {
+        top: 35%;
+    }
+
+    #btn_home_context {
+        top: 50%;
+    }
+
+    #btn_home_settings {
+        top: 65%;
+    }
+
+    #btn_home_logout {
+        top: 80%;
+    }
+}
+

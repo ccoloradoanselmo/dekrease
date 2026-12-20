@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final de partida | Dekrease</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./compartidos.css">
+    <link rel="stylesheet" href="./configuracion.css">
+    <link rel="stylesheet" href="./ranking.css">
+    <link rel="stylesheet" href="./final.css">
+    <link rel="stylesheet" href="./tabletas.css">
+    <link rel="stylesheet" href="./carga.css">
+</head>
+<body id="final_screen">
+    <video id="background_video" class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+        <source src="./resources/videos/background_home.mp4" type="video/mp4">
+    </video>
+
+    <main id="final_overlay">
+        <div id="final_layout">
+            <!-- Desenlace con la imagen y el texto que cierran la historia -->
+            <section id="final_result" class="config-panel" aria-labelledby="final-title">
+                <header id="final_header" class="config-header">
+                    <h1 id="final-title">Final de partida</h1>
+                    <div id="final_divider" class="config-divider"></div>
+                </header>
+
+                <img id="final_image" alt="">
+                <h2 id="final_sequence_title"></h2>
+                <p id="final_text"></p>
+            </section>
+
+            <!-- Mejores resultados con una sola entrada por jugador -->
+            <section id="ranking_box" class="ranking-box">
+                <h2>🏆 TOP 10</h2>
+                <table id="ranking_table" class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Jugador</th>
+                            <th>Puntos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking_entries"></tbody>
+                </table>
+                <!-- Resultado de esta partida aunque no figure entre las diez mejores -->
+                <div id="ranking_personal" class="ranking-personal">
+                    <h3>TU PARTIDA</h3>
+                    <div id="ranking_position" class="ranking-position">
+                        <span id="player_name"></span>
+                        <span id="player_score"></span>
+                    </div>
+                </div>
+                <a id="btn_ranking_back" class="btn_ranking" href="./index.html">⬅ Volver al menú</a>
+            </section>
+        </div>
+    </main>
+    <script type="module" src="./app.js"></script>
+</body>
+</html>

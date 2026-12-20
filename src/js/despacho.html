@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despacho | DEKREASE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./compartidos.css">
+    <link rel="stylesheet" href="./configuracion.css">
+    <link rel="stylesheet" href="./tabletas.css">
+    <link rel="stylesheet" href="./despacho.css">
+    <link rel="stylesheet" href="./documentos.css">
+    <link rel="stylesheet" href="./carga.css">
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./vistas/VistaNavegacion.js"></script>
+</head>
+<body>
+    <button id="btn_config" class="btn_config_icon" type="button"
+        aria-label="Ajustes" aria-haspopup="dialog" aria-controls="config-overlay">⚙️</button>
+
+    <main id="despacho">
+
+        <img id="fondoMesa" src="resources/img/fondoDespacho.gif"
+            alt="" draggable="false">
+
+        <!-- Zona donde se dejan los dos papeles y el sobre tras firmar -->
+        <div id="entrega" hidden>
+            <span aria-live="polite">↑ Entregar expediente · <b>0/3</b></span>
+        </div>
+        <!-- Documentos que el jugador puede mover y consultar -->
+        <button id="papelContexto" class="papel" type="button" aria-haspopup="dialog">
+            <img alt="Documento de contexto" draggable="false">
+        </button>
+
+        <button id="papelGrafica" class="papel" type="button" aria-haspopup="dialog">
+            <img alt="Segundo documento" draggable="false">
+        </button>
+
+        <button id="sobre" type="button" aria-haspopup="dialog">
+            <img id="imagenSobre" src="resources/img/Sobre_cerrado.png"
+                alt="Abrir decisiones" draggable="false">
+        </button>
+
+    </main>
+
+    <!-- Ajustes disponibles sin abandonar la mesa -->
+    <dialog id="config-overlay" class="config-panel" aria-labelledby="tituloAjustes">
+        <header class="config-header">
+            <span class="config-icon">⚙️</span>
+            <h1 id="tituloAjustes">CONFIGURACIÓN</h1>
+            <div class="config-divider"></div>
+        </header>
+
+        <section class="config-section">
+            <h2>SONIDO</h2>
+
+            <div class="config-row">
+                <span class="setting-icon">🔊</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vol_general">Volumen general</label>
+                        <span id="spGeneral">100%</span>
+                    </div>
+                    <input type="range" id="vol_general" min="0" max="100" style="--progress: 100%">
+                </div>
+            </div>
+
+            <div class="config-row">
+                <span class="setting-icon">🎵</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vol_musica">Volumen de la música</label>
+                        <span id="spMusica">70%</span>
+                    </div>
+                    <input type="range" id="vol_musica" min="0" max="100" style="--progress: 70%">
+                </div>
+            </div>
+
+            <div class="config-row">
+                <span class="setting-icon">🔉</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vol_efectos">Volumen de los efectos</label>
+                        <span id="spEfectos">80%</span>
+                    </div>
+                    <input type="range" id="vol_efectos" min="0" max="100" style="--progress: 80%">
+                </div>
+            </div>
+        </section>
+
+        <section class="config-section">
+            <h2>JUGABILIDAD</h2>
+
+            <div class="config-row">
+                <span class="setting-icon">💬</span>
+
+                <div class="setting-content">
+                    <div class="setting-label">
+                        <label for="vel_texto">Velocidad de texto</label>
+                    </div>
+
+                    <input type="range" id="vel_texto" min="0" max="100" step="50" value="50" style="--progress: 50%">
+
+                    <div id="text_speed_labels">
+                        <span>Lenta</span>
+                        <span>Normal</span>
+                        <span>Rápida</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="config_footer">
+            <button type="button" class="btn_config" id="btn_config_reset">
+                ↺ Restablecer valores
+            </button>
+
+            <button type="button" class="btn_config" id="btn_config_back">
+                ⬅ Volver al despacho
+            </button>
+        </footer>
+    </dialog>
+
+    <!-- Vista ampliada del documento elegido -->
+    <dialog id="lectorPapel" aria-label="Documento ampliado">
+        <button type="button" aria-label="Volver a la mesa"><img alt=""></button>
+    </dialog>
+
+    <dialog id="avisoDespacho">
+        <p></p>
+        <a href="./jornada.html">Volver a cargar la jornada</a>
+    </dialog>
+    <!-- Hoja donde el jugador elige una medida y confirma su firma -->
+    <dialog id="capaDecisiones" aria-labelledby="tituloResolucion">
+        <form id="hojaDecisiones">
+            <section id="resolucion">
+                <header>
+                    <h2>Junta de Extremadura</h2>
+                    <img src="resources/img/Escudo_de_Extremadura.webp" alt="">
+                </header>
+                <h3 id="tituloResolucion">Resolución</h3>
+                <p id="descripcionProblema"></p>
+                <p id="medidaElegida" aria-live="polite"></p>
+                <button id="firmar" type="submit" disabled>Firmar</button>
+            </section>
+
+            <section id="medidas" aria-labelledby="preguntaMedidas">
+                <h3 id="preguntaMedidas">¿Qué medidas vas a tomar?</h3>
+            </section>
+            <button id="cerrarHoja" type="button">← Volver a la mesa</button>
+        </form>
+    </dialog>
+</body>
+</html>
