@@ -34,6 +34,19 @@ class MPartida extends conexion
         return $this->conx->insert_id;
     }
 
+    public function obtenerRanking()
+    {
+        $sql = "SELECT u.nombre, MAX(p.puntos) AS puntos
+                FROM partidas p
+                JOIN usuarios u ON p.idUsuario = u.idUsuario
+                WHERE p.jornadaActual = 6
+                GROUP BY u.idUsuario, u.nombre
+                ORDER BY puntos DESC, u.idUsuario ASC
+                LIMIT 10";
+
+        return $this->conx->query($sql)->fetch_all(MYSQLI_ASSOC);
+    }
+
     // Listar las partidas del usuario
     public function listarPartidas($idUsuario)
     {

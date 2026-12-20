@@ -1,0 +1,192 @@
+/* ===== Menú de configuración ===== */
+
+.config-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+}
+
+.config-panel {
+    width: min(100%, 45rem);
+    max-height: 100%;
+    padding: 1.25rem 1.5625rem;
+    overflow-y: auto;
+}
+
+/* Encabezado y separador */
+.config-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5625rem;
+    text-align: center;
+}
+
+#config_icon {
+    font-size: 2rem;
+}
+
+.config-header h1 {
+    font-size: 2.125rem;
+    text-shadow: 0.1875rem 0.1875rem 0 #101c1b;
+}
+
+.config-divider {
+    position: relative;
+    width: 85%;
+    height: 0.1875rem;
+    margin: auto;
+    background: var(--dorado-ocre);
+}
+
+.config-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--dorado-ocre);
+    border: 0.1875rem solid var(--verde-petroleo);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Secciones de configuración */
+.config-section {
+    position: relative;
+    padding: 1.375rem 0.9375rem 0.9375rem;
+    margin-bottom: 1.375rem;
+    border: 0.125rem solid var(--verde-apagado);
+    border-bottom-color: var(--marron-madera);
+    background: rgba(54, 86, 83, 0.25);
+}
+
+.config-section h2 {
+    position: absolute;
+    top: -0.9375rem;
+    left: 0.9375rem;
+    padding: 0.1875rem 1.125rem;
+    font-size: 1.375rem;
+    color: var(--dorado-ocre);
+    background: var(--verde-petroleo);
+    border: 0.125rem solid var(--marron-madera);
+}
+
+/* Opciones de configuración */
+.config-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+}
+
+.config-row:last-child {
+    margin-bottom: 0;
+}
+
+.setting-icon {
+    width: 2.8125rem;
+    flex-shrink: 0;
+    font-size: 1.75rem;
+    text-align: center;
+}
+
+.setting-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.setting-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.375rem;
+    font-size: 1.25rem;
+}
+
+.setting-label span {
+    color: var(--dorado-ocre);
+    flex-shrink: 0;
+}
+
+/* Controles deslizantes */
+.setting-content input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.875rem;
+    background: linear-gradient(to right, var(--dorado-ocre) 0%, var(--dorado-ocre) var(--progress, 50%), #0c201e var(--progress, 50%), #0c201e 100%);
+    border: 0.1875rem solid #101c1b;
+    box-shadow: inset 0 -0.1875rem 0 rgba(0, 0, 0, 0.25);
+}
+
+.setting-content input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.4375rem;
+    height: 1.5625rem;
+    background: var(--crema);
+    border: 0.1875rem solid var(--marron-madera);
+    box-shadow: inset -0.1875rem -0.1875rem 0 var(--dorado-ocre), 0.125rem 0.1875rem 0 #101c1b;
+    cursor: inherit;
+}
+
+.setting-content input[type="range"]::-moz-range-thumb {
+    width: 1.0625rem;
+    height: 1.1875rem;
+    background: var(--crema);
+    border: 0.1875rem solid var(--marron-madera);
+    border-radius: 0;
+    box-shadow: inset -0.1875rem -0.1875rem 0 var(--dorado-ocre), 0.125rem 0.1875rem 0 #101c1b;
+    cursor: inherit;
+}
+
+#text_speed_labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Botones de configuración */
+#config_footer {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn_config {
+    flex: 1;
+    min-width: 0;
+    height: 2.8125rem;
+    font-size: 1.25rem;
+    background: var(--verde-apagado);
+    box-shadow: inset 0 0.125rem 0 var(--verde-apagado-brillo), 0 0.25rem 0 #101c1b;
+    transition: transform 0.08s;
+}
+
+.btn_config:hover {
+    background: var(--verde-apagado-brillo);
+    transform: translateY(-0.125rem);
+}
+
+.btn_config:active {
+    transform: translateY(0.125rem);
+}
+
+#btn_config_back {
+    background: var(--rojo-burdeos);
+    box-shadow: inset 0 0.125rem 0 var(--rojo-burdeos-brillo), 0 0.25rem 0 #101c1b;
+}
+
+#btn_config_back:hover {
+    background: var(--rojo-burdeos-brillo);
+}
+

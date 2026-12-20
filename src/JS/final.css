@@ -1,0 +1,79 @@
+/* ===== Final de partida ===== */
+#final_screen .bg-video {
+    z-index: 0;
+}
+
+#final_overlay {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    height: auto;
+    min-height: 100%;
+    padding: clamp(0.75rem, 3vw, 2rem) 1rem;
+}
+
+#final_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    width: min(100%, 90rem);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+    #final_layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+#final_result {
+    width: 100%;
+    max-height: none;
+    padding-block: 1.5rem;
+    text-align: center;
+}
+
+#final_image {
+    width: 100%;
+    max-height: 44vh;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#final_layout .btn_ranking {
+    display: grid;
+    place-items: center;
+    margin-top: 1rem;
+    text-decoration: none;
+}
+
+#final_result h2 {
+    margin: 1rem 0 0.375rem;
+    color: var(--dorado-ocre);
+    font-size: 1.75rem;
+}
+
+#final_result p {
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+#final_layout .ranking-box {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-height: none;
+}
+
+#final_layout .btn_ranking:disabled {
+    background: var(--rojo-burdeos);
+}
+
+/* ===== Movimiento reducido ===== */
+@media (prefers-reduced-motion: reduce) {
+    #final_screen .bg-video {
+        display: none;
+    }
+}
+

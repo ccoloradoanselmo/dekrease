@@ -41,4 +41,4 @@ class VistaNavegacion {
     }
 }
 
-// new VistaNavegacion();
+new VistaNavegacion();

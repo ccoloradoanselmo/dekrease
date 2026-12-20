@@ -7,7 +7,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./compartidos.css">
+    <link rel="stylesheet" href="./configuracion.css">
+    <link rel="stylesheet" href="./ranking.css">
+    <link rel="stylesheet" href="./final.css">
+    <link rel="stylesheet" href="./tabletas.css">
+    <link rel="stylesheet" href="./carga.css">
 </head>
 <body id="final_screen">
     <video id="background_video" class="bg-video" autoplay muted loop playsinline aria-hidden="true">
@@ -23,9 +29,30 @@
                 </header>
 
                 <img id="final_image" alt="">
-                <h2 id="final_score"></h2>
+                <h2 id="final_sequence_title"></h2>
                 <p id="final_text"></p>
-                <a class="btn_ranking" href="./index.html">Volver al menú</a>
+            </section>
+
+            <section id="ranking_box" class="ranking-box">
+                <h2>🏆 TOP 10</h2>
+                <table id="ranking_table" class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Jugador</th>
+                            <th>Puntos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking_entries"></tbody>
+                </table>
+                <div id="ranking_personal" class="ranking-personal">
+                    <h3>TU PARTIDA</h3>
+                    <div id="ranking_position" class="ranking-position">
+                        <span id="player_name"></span>
+                        <span id="player_score"></span>
+                    </div>
+                </div>
+                <a id="btn_ranking_back" class="btn_ranking" href="./index.html">⬅ Volver al menú</a>
             </section>
         </div>
     </main>

@@ -1,0 +1,49 @@
+/* ===== Variables de color ===== */
+:root {
+    --verde-petroleo: #142E2C;
+    --verde-petroleo-brillo: #1a3d39;
+    --verde-apagado: #365653;
+    --verde-apagado-brillo: #4a6f6b;
+    --rojo-burdeos: #842E35;
+    --rojo-burdeos-brillo: #a83a45;
+    --dorado-ocre: #D5A34B;
+    --dorado-ocre-brillo: #e8c06b;
+    --crema: #EDE0BB;
+    --marron-madera: #845638;
+}
+
+/* ===== Estilos base ===== */
+html {
+    font-size: 100%;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: "Pixelify Sans", monospace;
+}
+
+body {
+    background: var(--verde-petroleo);
+}
+
+*, dialog::backdrop {
+    cursor: url("resources/img/Cursor_pixelado.png") 16 16, auto;
+}
+
+:active, :active *, dialog:active::backdrop {
+    cursor: url("resources/img/clic_enzacendido.png") 16 16, auto;
+}
+
+main {
+    height: 100%;
+    position: relative;
+    padding-left: 2.5rem;
+}
+

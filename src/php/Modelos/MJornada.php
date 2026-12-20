@@ -128,11 +128,15 @@ class MJornada extends MPartida
 
     private function resultado($usuario)
     {
-        $fin = $this->fila("SELECT p.puntos,s.descripcion,s.idSecuencia FROM partidas p
+        $fin = $this->fila("SELECT p.puntos,u.nombre,s.descripcion,s.idSecuencia FROM partidas p
+            JOIN usuarios u ON p.idUsuario = u.idUsuario
             JOIN secuencias s ON s.jornada=5 AND p.puntos BETWEEN s.inicioRango AND s.finRango
             WHERE p.idUsuario=$usuario AND p.jornadaActual=6 ORDER BY p.idPartida DESC LIMIT 1");
         if (!$fin) return ['estado'=>'menu'];
         $filas = (new MSecuencias($this->conx))->cogerSecuencia($fin['idSecuencia'])->fetch_all(MYSQLI_ASSOC);
-        return $fin + ['ultimo'=>end($filas)];
+        return $fin + [
+            'ultimo' => end($filas),
+            'ranking' => $this->obtenerRanking()
+        ];
     }
 }

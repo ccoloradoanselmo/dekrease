@@ -1,0 +1,51 @@
+/* ===== Cuadro de diálogo ===== */
+#dialog_box {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5625rem;
+    transform: translateX(-50%);
+    width: 95%;
+    min-height: 11.25rem;
+    padding: 1.25rem 1.875rem 2.1875rem;
+    background: rgba(0, 0, 0, 0.75);
+    color: var(--crema);
+    border-radius: 0.875rem;
+    z-index: 5;
+    font-family: "Pixelify Sans", monospace;
+}
+
+#dialog_name {
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--dorado-ocre);
+    margin-bottom: 0.75rem;
+}
+
+#dialog_text {
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--crema);
+}
+
+#dialog_next {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 1.5625rem;
+    font-size: 2rem;
+    color: var(--crema);
+    animation: bounce 0.8s steps(1) infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-0.3125rem);
+    }
+}
+
