@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/admin.css">
+    <link rel="stylesheet" href="../src/JS/style.css">
 </head>
 <body id="login_screen">
     <main id="login_layout">

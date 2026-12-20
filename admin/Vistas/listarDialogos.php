@@ -18,6 +18,7 @@ $dialogos = $resultado[1];
 
     <main class="contenedor-dialogos">
 
+        <a href="index.php?c=CSecuencias&amp;m=listar#secuencia-<?= (int) $secuencia['idSecuencia'] ?>">← Volver a las secuencias</a>
         <h1>Diálogos de la secuencia</h1>
 
         <section class="informacion-secuencia">
@@ -135,7 +136,7 @@ $dialogos = $resultado[1];
 
         </section>
 
-        <a href="index.php?c=CSecuencias&m=listar">
+        <a href="index.php?c=CSecuencias&amp;m=listar#secuencia-<?= (int) $secuencia['idSecuencia'] ?>">
             Volver a las secuencias
         </a>
 
