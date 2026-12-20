@@ -119,6 +119,59 @@ nav a:hover,
 }
 
 /* ---------- 7. Formularios y fichas del listado ---------- */
+.lista_problemas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1400px;
+    align-content: start;
+}
+
+.lista_problemas > header,
+.lista_problemas > h1 {
+    grid-column: 1 / -1;
+}
+
+.lista_problemas > div {
+    min-width: 0;
+    margin: 0;
+    scroll-margin-top: 20px;
+}
+
+.lista_problemas > div:target {
+    outline: 2px solid var(--ocre);
+}
+
+.lista_problemas > header,
+.lista_decisiones h2,
+.acciones_problema {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.acciones_problema .boton {
+    flex: auto;
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+}
+
+.lista_decisiones h1 {
+    margin: 16px 0;
+}
+
+.lista_decisiones span { white-space: nowrap; }
+.lista_decisiones .positivo { color: #94dfac; }
+.lista_decisiones .negativo { color: #ff9a9e; }
+
+.formulario_decision input,
+.formulario_decision textarea {
+    margin-bottom: 14px;
+}
+
 form,
 body > div {
     margin: 18px 0;
@@ -389,6 +442,14 @@ body > p {
 }
 
 /* ---------- 17. Responsive ---------- */
+@media (max-width: 1050px) {
+    .lista_problemas { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .lista_problemas { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 640px) {
     body { padding: 20px 12px 48px; }
     h1 { font-size: 1.5rem; }
@@ -454,6 +515,12 @@ form > button[type="submit"]:hover {
     background: var(--burdeos-claro);
     border-color: var(--burdeos-claro);
 }
+
+.formulario_decision .btn-primario {
+    background: var(--ocre);
+    border-color: var(--marron-madera);
+}
+.formulario_decision .btn-primario:hover { background: var(--ocre-claro); }
 
 /* El enlace "Cancelar" junto al botón de borrar */
 form > a {

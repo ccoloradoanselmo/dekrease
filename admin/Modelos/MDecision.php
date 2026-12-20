@@ -1,64 +1,53 @@
 <?php
-
-require_once "conexion.php";
+require_once __DIR__.'/conexion.php';
 
 class MDecision extends conexion
 {
-    // Listar todas las decisiones
-    public function listarDecisiones()
+    public function obtenerProblema($idProblema)
     {
-        $sql = "SELECT * FROM decisiones";
-
-        return $this->conx->query($sql)->fetch_all(MYSQLI_ASSOC);
+        $consulta = $this->conx->prepare("SELECT idProblema, descripcion FROM problemas WHERE idProblema = ?");
+        $consulta->bind_param("i", $idProblema);
+        $consulta->execute();
+        return $consulta->get_result()->fetch_assoc();
     }
 
-    public function listarProblemas()
+    public function listarDecisiones($idProblema)
     {
-        return $this->conx->query("SELECT idProblema, descripcion FROM problemas ORDER BY idProblema")
-                          ->fetch_all(MYSQLI_ASSOC);
+        $consulta = $this->conx->prepare("SELECT * FROM decisiones WHERE idProblema = ? ORDER BY idDecision");
+        $consulta->bind_param("i", $idProblema);
+        $consulta->execute();
+        return $consulta->get_result()->fetch_all(MYSQLI_ASSOC);
     }
 
-    public function guardar($id, $problema, $nombre, $puntos, $descripcion)
+    public function obtenerDecision($id, $idProblema)
     {
-        $id = (int) $id;
-        $problema = (int) $problema;
-        $puntos = (int) $puntos;
-        $this->conx->set_charset('utf8mb4');
-        $nombre = $this->conx->real_escape_string($nombre);
-        $descripcion = $this->conx->real_escape_string($descripcion);
+        $consulta = $this->conx->prepare("SELECT * FROM decisiones WHERE idDecision = ? AND idProblema = ?");
+        $consulta->bind_param("ii", $id, $idProblema);
+        $consulta->execute();
+        return $consulta->get_result()->fetch_assoc();
+    }
 
-        if ($id && $this->obtenerDecision($id)) {
-            $sql = "UPDATE decisiones SET idProblema=$problema, nombre='$nombre',
-                    puntos=$puntos, descripcion='$descripcion' WHERE idDecision=$id";
-            $operacion = 'modificado';
+    public function guardar($id, $idProblema, $nombre, $puntos, $descripcion)
+    {
+        if ($id == 0) {
+            $consulta = $this->conx->prepare("INSERT INTO decisiones (idProblema, nombre, puntos, descripcion)
+                                             VALUES (?, ?, ?, ?)");
+            $consulta->bind_param("isis", $idProblema, $nombre, $puntos, $descripcion);
         } else {
-            $sql = "INSERT INTO decisiones (idProblema, nombre, puntos, descripcion)
-                    VALUES ($problema, '$nombre', $puntos, '$descripcion')";
-            $operacion = 'insertado';
+            // Al editar, la decisión sigue perteneciendo al mismo problema.
+            $consulta = $this->conx->prepare("UPDATE decisiones SET nombre = ?, puntos = ?, descripcion = ?
+                                             WHERE idDecision = ? AND idProblema = ?");
+            $consulta->bind_param("sisii", $nombre, $puntos, $descripcion, $id, $idProblema);
         }
-
-        if (!$this->conx->query($sql)) {
-            return false;
-        }
-        return $operacion;
+        return $consulta->execute();
     }
 
-    public function eliminar($id)
+    public function eliminar($id, $idProblema)
     {
-        $id = (int) $id;
-        $this->conx->query("DELETE FROM decisiones WHERE idDecision=$id");
-        return $this->conx->affected_rows === 1;
-    }
-
-    // Obtener una decisión concreta
-    public function obtenerDecision($idDecision)
-    {
-        $idDecision = (int) $idDecision;
-
-        $sql = "SELECT * FROM decisiones
-                WHERE idDecision = $idDecision";
-
-        return $this->conx->query($sql)->fetch_assoc();
+        $consulta = $this->conx->prepare("DELETE FROM decisiones WHERE idDecision = ? AND idProblema = ?");
+        $consulta->bind_param("ii", $id, $idProblema);
+        $consulta->execute();
+        return $consulta->affected_rows === 1;
     }
 
     // Obtener las decisiones de un problema
