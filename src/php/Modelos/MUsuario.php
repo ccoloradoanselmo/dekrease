@@ -15,4 +15,31 @@ class MUsuario extends conexion
         unset($usuario['contrasenia']);
         return $usuario;
     }
+
+    public function registrar($nombre, $password){
+        try {
+
+            $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+
+            $stmt = $this->conx->prepare(
+                'INSERT INTO usuarios (nombre, contrasenia)
+                VALUES (?, ?)'
+            );
+
+            $stmt->bind_param('ss', $nombre, $hash);
+
+            $resultado = $stmt->execute();
+
+            $stmt->close();
+
+            return $resultado;
+
+        } catch (mysqli_sql_exception $e) {
+
+            error_log('Error al registrar usuario: ' . $e->getMessage());
+
+            return false;
+        }
+    }
+
 }
